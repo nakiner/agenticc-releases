@@ -341,7 +341,7 @@ Held-out set:
 - **Held-out set:** the margins are smaller. agenticc cost 35% less than Claude Code and 12%
   less than Codex CLI on Sol; on Astra Codex CLI was 6% cheaper ($1.13 against $1.19), and
   agenticc took 8% less time.
-- **Hermes** cost 6 to 11 times what agenticc did; it ran in its owner's full profile (above).
+- **Hermes** cost 6 to 10 times what agenticc did per task set; it ran in its owner's full profile (above).
 
 ## Raw results
 
