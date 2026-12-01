@@ -231,12 +231,19 @@ Parsing a dotted key with a pathological number of parts (for example `a.a.a....
 
 ## Results
 
-Measured together on 28 Nov 2026, at medium effort, three runs per task, one at a time:
-agenticc at commit `47fa2736` (0.8.4 with the fixes of the 27 Nov review), Claude Code
-2.1.323, Codex CLI 0.168.0 and Hermes v0.23.4. Codex CLI ran in a home of its own, without
+Measured on 30 Nov 2026 at medium effort, three runs per task, one at a time:
+agenticc at commit `6e9eaf0c`, Claude Code 2.1.323, Codex CLI 0.168.0 and Hermes v0.23.5.
+Every task was graded in an offline container. Codex CLI ran in a home of its own, without
 its user's memories, skills and config. Hermes ran in its owner's default profile, with its
 memories, skills, toolsets and MCP servers, so its requests are larger than a fresh
 install's.
+
+A first round that morning found two regressions in agenticc (the project suite ran twice
+per turn on macOS, and GPT 6.2 had no context-window entry). After the fixes agenticc was
+measured again in the afternoon. Claude Code's, Codex CLI's and Hermes's own-task rows on
+Opus and Sol are from the morning round; every other row is from the afternoon. One
+agenticc run on Astra (`summary-on-cached-conversation`) was rerun on 1 Dec with the same
+binary, because the provider left a request unanswered and its cost was incomplete.
 
 Each cell is passed runs · median time · median cost. **All** sums the medians.
 
@@ -246,26 +253,26 @@ Seven own tasks:
 
 | Task | agenticc | Claude Code |
 | --- | --- | --- |
-| `config-port` | 3/3 · 10 s · $0.036 | 3/3 · 12 s · $0.082 |
-| `strip-line-ending` | 3/3 · 8 s · $0.029 | 3/3 · 9 s · $0.072 |
-| `mcp-added-tools` | 3/3 · 65 s · $0.316 | 3/3 · 185 s · $0.374 |
-| `verifier-checks-default` | 3/3 · 49 s · $0.231 | 3/3 · 68 s · $0.313 |
-| `local-launcher-scope` | 3/3 · 53 s · $0.195 | 3/3 · 182 s · $0.304 |
-| `summary-on-cached-conversation` | 3/3 · 329 s · $1.322 | 3/3 · 546 s · $1.432 |
-| `workspace-resource-fencing` | 3/3 · 200 s · $0.803 | 3/3 · 212 s · $0.973 |
-| **All** | **$2.93** · 21/21 · 713 s · 79 requests | **$3.55** · 21/21 · 1214 s · 90 requests |
+| `config-port` | 3/3 · 11 s · $0.035 | 3/3 · 12 s · $0.081 |
+| `strip-line-ending` | 3/3 · 10 s · $0.028 | 3/3 · 9 s · $0.071 |
+| `mcp-added-tools` | 3/3 · 66 s · $0.274 | 3/3 · 217 s · $0.396 |
+| `verifier-checks-default` | 3/3 · 51 s · $0.217 | 3/3 · 82 s · $0.297 |
+| `local-launcher-scope` | 3/3 · 52 s · $0.171 | 3/3 · 115 s · $0.333 |
+| `summary-on-cached-conversation` | 3/3 · 337 s · $1.183 | 1/3 · 523 s · $1.630 |
+| `workspace-resource-fencing` | 3/3 · 220 s · $0.839 | 3/3 · 336 s · $1.068 |
+| **All** | **$2.75** · 21/21 · 746 s · 74 requests | **$3.88** · 19/21 · 1294 s · 106 requests |
 
 Held-out set:
 
 | Task | agenticc | Claude Code |
 | --- | --- | --- |
-| `pflag-count-invalid-value` | 3/3 · 14 s · $0.054 | 3/3 · 14 s · $0.106 |
-| `pflag-short-dash-value` | 3/3 · 21 s · $0.083 | 3/3 · 26 s · $0.156 |
-| `semver-range-and` | 3/3 · 51 s · $0.217 | 3/3 · 53 s · $0.249 |
-| `toml-eof-error-line` | 3/3 · 36 s · $0.164 | 3/3 · 39 s · $0.239 |
-| `toml-inline-table-comma` | 3/3 · 41 s · $0.177 | 3/3 · 36 s · $0.203 |
-| `tomli-key-parts-limit` | 3/3 · 27 s · $0.106 | 3/3 · 25 s · $0.156 |
-| **All** | **$0.80** · 18/18 · 190 s · 37 requests | **$1.11** · 18/18 · 193 s · 38 requests |
+| `pflag-count-invalid-value` | 3/3 · 16 s · $0.053 | 3/3 · 18 s · $0.117 |
+| `pflag-short-dash-value` | 3/3 · 20 s · $0.071 | 3/3 · 33 s · $0.184 |
+| `semver-range-and` | 3/3 · 52 s · $0.172 | 3/3 · 56 s · $0.277 |
+| `toml-eof-error-line` | 3/3 · 44 s · $0.207 | 3/3 · 38 s · $0.232 |
+| `toml-inline-table-comma` | 3/3 · 36 s · $0.133 | 3/3 · 33 s · $0.181 |
+| `tomli-key-parts-limit` | 3/3 · 26 s · $0.107 | 3/3 · 24 s · $0.145 |
+| **All** | **$0.74** · 18/18 · 195 s · 34 requests | **$1.14** · 18/18 · 202 s · 40 requests |
 
 ### GPT 6.2 Sol
 
@@ -273,26 +280,26 @@ Seven own tasks:
 
 | Task | agenticc | Codex CLI | Hermes |
 | --- | --- | --- | --- |
-| `config-port` | 3/3 · 16 s · $0.028 | 3/3 · 26 s · $0.033 | 3/3 · 51 s · $0.258 |
-| `strip-line-ending` | 3/3 · 11 s · $0.024 | 3/3 · 18 s · $0.022 | 3/3 · 21 s · $0.139 |
-| `mcp-added-tools` | 3/3 · 129 s · $0.198 | 3/3 · 434 s · $0.482 | 3/3 · 506 s · $1.280 |
-| `verifier-checks-default` | 3/3 · 80 s · $0.130 | 3/3 · 482 s · $0.401 | 3/3 · 485 s · $1.146 |
-| `local-launcher-scope` | 3/3 · 150 s · $0.122 | 1/3 · 150 s · $0.191 | 3/3 · 128 s · $0.890 |
-| `summary-on-cached-conversation` | 3/3 · 570 s · $0.886 | 3/3 · 612 s · $0.904 | 3/3 · 888 s · $7.747 |
-| `workspace-resource-fencing` | 3/3 · 296 s · $0.361 | 3/3 · 364 s · $0.539 | 3/3 · 438 s · $3.838 |
-| **All** | **$1.75** · 21/21 · 1252 s · 83 requests | **$2.57** · 19/21 · 2085 s · 187 requests | **$15.30** · 21/21 · 2518 s · 116 requests |
+| `config-port` | 3/3 · 19 s · $0.029 | 3/3 · 49 s · $0.055 | 3/3 · 47 s · $0.221 |
+| `strip-line-ending` | 3/3 · 12 s · $0.031 | 3/3 · 21 s · $0.029 | 3/3 · 19 s · $0.140 |
+| `mcp-added-tools` | 3/3 · 190 s · $0.228 | 3/3 · 548 s · $0.555 | 3/3 · 542 s · $1.998 |
+| `verifier-checks-default` | 3/3 · 106 s · $0.151 | 3/3 · 468 s · $0.408 | 3/3 · 454 s · $1.294 |
+| `local-launcher-scope` | 3/3 · 104 s · $0.113 | 2/3 · 155 s · $0.168 | 1/3 · 178 s · $1.134 |
+| `summary-on-cached-conversation` | 3/3 · 577 s · $0.680 | 3/3 · 614 s · $0.965 | 3/3 · 740 s · $6.971 |
+| `workspace-resource-fencing` | 3/3 · 412 s · $0.500 | 3/3 · 356 s · $0.591 | 3/3 · 408 s · $3.750 |
+| **All** | **$1.73** · 21/21 · 1420 s · 74 requests | **$2.77** · 20/21 · 2210 s · 199 requests | **$15.51** · 19/21 · 2388 s · 122 requests |
 
 Held-out set:
 
 | Task | agenticc | Codex CLI | Hermes |
 | --- | --- | --- | --- |
-| `pflag-count-invalid-value` | 3/3 · 22 s · $0.031 | 3/3 · 34 s · $0.043 | 3/3 · 33 s · $0.246 |
-| `pflag-short-dash-value` | 3/3 · 34 s · $0.057 | 3/3 · 56 s · $0.087 | 3/3 · 49 s · $0.328 |
-| `semver-range-and` | 3/3 · 74 s · $0.093 | 3/3 · 45 s · $0.063 | 3/3 · 46 s · $0.379 |
-| `toml-eof-error-line` | 3/3 · 52 s · $0.079 | 3/3 · 65 s · $0.109 | 3/3 · 68 s · $0.807 |
-| `toml-inline-table-comma` | 3/3 · 44 s · $0.072 | 3/3 · 53 s · $0.089 | 3/3 · 58 s · $0.677 |
-| `tomli-key-parts-limit` | 3/3 · 50 s · $0.071 | 3/3 · 43 s · $0.054 | 3/3 · 39 s · $0.528 |
-| **All** | **$0.40** · 18/18 · 275 s · 33 requests | **$0.45** · 18/18 · 297 s · 46 requests | **$2.96** · 18/18 · 293 s · 50 requests |
+| `pflag-count-invalid-value` | 3/3 · 27 s · $0.032 | 3/3 · 38 s · $0.059 | 3/3 · 33 s · $0.239 |
+| `pflag-short-dash-value` | 3/3 · 33 s · $0.071 | 3/3 · 55 s · $0.087 | 3/3 · 44 s · $0.310 |
+| `semver-range-and` | 3/3 · 48 s · $0.065 | 3/3 · 52 s · $0.066 | 3/3 · 52 s · $0.322 |
+| `toml-eof-error-line` | 3/3 · 66 s · $0.104 | 3/3 · 53 s · $0.103 | 3/3 · 67 s · $0.638 |
+| `toml-inline-table-comma` | 3/3 · 50 s · $0.077 | 3/3 · 50 s · $0.085 | 3/3 · 69 s · $0.508 |
+| `tomli-key-parts-limit` | 3/3 · 38 s · $0.067 | 3/3 · 41 s · $0.069 | 3/3 · 45 s · $0.380 |
+| **All** | **$0.41** · 18/18 · 261 s · 30 requests | **$0.47** · 18/18 · 290 s · 48 requests | **$2.40** · 18/18 · 311 s · 51 requests |
 
 ### GPT 6.2 Astra
 
@@ -300,54 +307,55 @@ Seven own tasks:
 
 | Task | agenticc | Codex CLI | Hermes |
 | --- | --- | --- | --- |
-| `config-port` | 3/3 · 16 s · $0.100 | 3/3 · 22 s · $0.121 | 3/3 · 21 s · $0.462 |
-| `strip-line-ending` | 3/3 · 12 s · $0.094 | 3/3 · 19 s · $0.117 | 3/3 · 18 s · $0.451 |
-| `mcp-added-tools` | 3/3 · 77 s · $0.390 | 3/3 · 343 s · $1.068 | 3/3 · 314 s · $5.238 |
-| `verifier-checks-default` | 3/3 · 69 s · $0.325 | 3/3 · 358 s · $1.039 | 3/3 · 334 s · $3.635 |
-| `local-launcher-scope` | 3/3 · 62 s · $0.270 | 3/3 · 66 s · $0.297 | 3/3 · 64 s · $1.411 |
-| `summary-on-cached-conversation` | 3/3 · 399 s · $1.589 | 3/3 · 520 s · $2.769 | 3/3 · 996 s · $22.647 |
-| `workspace-resource-fencing` | 3/3 · 270 s · $0.992 | 3/3 · 363 s · $1.690 | 2/3 · 317 s · $8.902 |
-| **All** | **$3.76** · 21/21 · 905 s · 61 requests | **$7.10** · 21/21 · 1691 s · 172 requests | **$42.75** · 20/21 · 2065 s · 102 requests |
+| `config-port` | 3/3 · 17 s · $0.101 | 3/3 · 22 s · $0.081 | 3/3 · 23 s · $0.459 |
+| `strip-line-ending` | 3/3 · 16 s · $0.094 | 3/3 · 21 s · $0.078 | 3/3 · 23 s · $0.451 |
+| `mcp-added-tools` | 3/3 · 86 s · $0.455 | 3/3 · 397 s · $1.136 | 3/3 · 350 s · $4.177 |
+| `verifier-checks-default` | 3/3 · 68 s · $0.323 | 3/3 · 302 s · $0.913 | 3/3 · 179 s · $3.354 |
+| `local-launcher-scope` | 3/3 · 56 s · $0.254 | 3/3 · 70 s · $0.220 | 3/3 · 64 s · $1.360 |
+| `summary-on-cached-conversation` | 3/3 · 447 s · $1.931 | 3/3 · 652 s · $3.286 | 3/3 · 950 s · $21.470 |
+| `workspace-resource-fencing` | 3/3 · 310 s · $1.331 | 3/3 · 340 s · $1.561 | 3/3 · 395 s · $12.239 |
+| **All** | **$4.49** · 21/21 · 1002 s · 73 requests | **$7.27** · 21/21 · 1804 s · 174 requests | **$43.51** · 21/21 · 1983 s · 105 requests |
 
 Held-out set:
 
 | Task | agenticc | Codex CLI | Hermes |
 | --- | --- | --- | --- |
-| `pflag-count-invalid-value` | 3/3 · 27 s · $0.123 | 3/3 · 42 s · $0.144 | 3/3 · 34 s · $0.785 |
-| `pflag-short-dash-value` | 3/3 · 30 s · $0.158 | 3/3 · 50 s · $0.190 | 3/3 · 39 s · $0.958 |
-| `semver-range-and` | 3/3 · 50 s · $0.284 | 3/3 · 52 s · $0.186 | 3/3 · 47 s · $1.280 |
-| `toml-eof-error-line` | 3/3 · 63 s · $0.292 | 3/3 · 60 s · $0.310 | 3/3 · 63 s · $1.837 |
-| `toml-inline-table-comma` | 3/3 · 34 s · $0.182 | 3/3 · 54 s · $0.194 | 3/3 · 50 s · $1.181 |
-| `tomli-key-parts-limit` | 3/3 · 32 s · $0.166 | 3/3 · 36 s · $0.137 | 3/3 · 43 s · $1.141 |
-| **All** | **$1.20** · 18/18 · 236 s · 26 requests | **$1.16** · 18/18 · 294 s · 48 requests | **$7.18** · 18/18 · 277 s · 46 requests |
+| `pflag-count-invalid-value` | 3/3 · 27 s · $0.135 | 3/3 · 34 s · $0.130 | 3/3 · 34 s · $0.788 |
+| `pflag-short-dash-value` | 3/3 · 34 s · $0.166 | 3/3 · 43 s · $0.168 | 3/3 · 36 s · $0.961 |
+| `semver-range-and` | 3/3 · 48 s · $0.240 | 3/3 · 43 s · $0.209 | 3/3 · 44 s · $1.289 |
+| `toml-eof-error-line` | 3/3 · 48 s · $0.272 | 3/3 · 50 s · $0.299 | 3/3 · 72 s · $2.475 |
+| `toml-inline-table-comma` | 3/3 · 39 s · $0.222 | 3/3 · 41 s · $0.178 | 3/3 · 43 s · $1.159 |
+| `tomli-key-parts-limit` | 3/3 · 28 s · $0.160 | 3/3 · 32 s · $0.142 | 3/3 · 38 s · $1.209 |
+| **All** | **$1.19** · 18/18 · 223 s · 27 requests | **$1.13** · 18/18 · 243 s · 46 requests | **$7.88** · 18/18 · 268 s · 47 requests |
 
 ### What the numbers say
 
-- **Passes:** agenticc passed all 117 of its runs and Claude Code all 39 of its. Codex CLI
-  failed two of its three runs of `local-launcher-scope` on Sol: it finished, but its fix
-  did not pass the hidden test. Hermes failed one run of `workspace-resource-fencing` on
-  Astra.
-- **Seven own tasks:** agenticc cost 17% less than Claude Code on Opus 5.5 and took 41% less
-  time; against Codex CLI it cost 32% less on Sol and 47% less on Astra, and took 40% and
-  46% less time. Most of the gap to Codex CLI is in the two medium tasks, where Codex CLI
-  made 31 to 42 requests to agenticc's 6 to 10.
-- **Held-out set:** the margins are smaller. agenticc cost 28% less than Claude Code and 11%
-  less than Codex CLI on Sol; on Astra Codex CLI was 3% cheaper ($1.16 against $1.20), and
-  agenticc took 20% less time.
+- **Passes:** agenticc passed all 117 of its runs. Claude Code failed two of its three runs
+  of `summary-on-cached-conversation`: its fix added a message after the summary request,
+  which the hidden test forbids. Codex CLI failed one and Hermes two of their three runs of
+  `local-launcher-scope` on Sol.
+- **Seven own tasks:** agenticc cost 29% less than Claude Code on Opus 5.5 and took 42% less
+  time; against Codex CLI it cost 38% less on both Sol and Astra, and took 36% and 44% less
+  time. Most of the gap to Codex CLI is in the two medium tasks, where Codex CLI made 31 to
+  46 requests to agenticc's 6 to 10.
+- **Held-out set:** the margins are smaller. agenticc cost 35% less than Claude Code and 12%
+  less than Codex CLI on Sol; on Astra Codex CLI was 6% cheaper ($1.13 against $1.19), and
+  agenticc took 8% less time.
 - **Hermes** cost 6 to 11 times what agenticc did; it ran in its owner's full profile (above).
 
 ## Raw results
 
 [`results/`](results/) holds one JSON file per model and task set, with every agent's cells:
 runs, passed runs, median time, requests and median cost with its low and high.
-`runs-28nov-47fa2736.csv` has every single run (312 of them) with its tokens: fresh input,
-cache write, cache read and output.
+`runs-30nov.csv` has every single run (312 of them) with its tokens: fresh input, cache
+write, cache read and output, and whether its cost is complete.
 
 ## Limits
 
 - Thirteen tasks, all repairs graded by a hidden test: seven from agenticc's own history,
   which agenticc may have been tuned against, and six from other projects (five Go, one
   Python). Nothing here measures greenfield work, TypeScript or very long sessions.
-- Three runs per task. Times move with the provider's speed on the day and with the
-  machine's load, so compare time only within one table; costs are steadier.
+- Three runs per task. On 30 Nov the other agents' own-task rows on Opus and Sol ran in the
+  morning and agenticc's in the afternoon. Times move with the provider's speed through the
+  day and with the machine's load, so compare time only within one table; costs are steadier.
 - Cost is at list price. A subscription login is not billed this way.
