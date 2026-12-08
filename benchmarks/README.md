@@ -255,7 +255,7 @@ Each cell is passed runs · sum of per-task median times · sum of per-task medi
 | Opus 5.5 | 7 own | 20/21 · 738 s · $2.56 | Claude Code 21/21 · 1159 s · $2.87 | round 1 | −11% | −36% |
 | Opus 5.5 | 6 held-out | 18/18 · 178 s · $0.68 | Claude Code 18/18 · 186 s · $0.78 | round 1 | −13% | −4% |
 | GPT 6.2 Sol | 7 own | 21/21 · 1319 s · $1.35 | Codex CLI 19/21 · 1837 s · $2.55 | same run | −47% | −28% |
-| GPT 6.2 Sol | 6 held-out | 18/18 · 247 s · $0.29 | Codex CLI 18/18 · 298 s · $0.45 | same run | −36% | −17% |
+| GPT 6.2 Sol | 6 held-out | 18/18 · 247 s · $0.29 | Codex CLI 18/18 · 298 s · $0.45 | same run | −35% | −17% |
 | GPT 6.2 Astra | 7 own | 21/21 · 837 s · $2.62 | Codex CLI 21/21 · 1555 s · $6.61 | round 1 | −60% | −46% |
 | GPT 6.2 Astra | 6 held-out | 18/18 · 198 s · $0.69 | Codex CLI 18/18 · 271 s · $1.37 | round 1 | −50% | −27% |
 | gemini-4-neon (agy) | 7 own | 21/21 · 1631 s · $4.11 | agy 21/21 · 2050 s · $5.84 | same run | −30% | −20% |
@@ -270,6 +270,110 @@ Hermes, round 1, on Nous's defaults:
 | GPT 6.2 Astra | 7 own | 21/21 · 1992 s · $40.19 |
 | GPT 6.2 Astra | 6 held-out | 18/18 · 269 s · $6.45 |
 
+### By model, all 13 tasks
+
+| Model | agenticc | Other agent | Time | Cost | New input tokens | Cached input tokens | Output tokens |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Opus 5.5 | 38/39 · 916 s · $3.24 | Claude Code 39/39 · 1345 s · $3.65 | -32% | -11% | -4% | -31% | -6% |
+| GPT 6.2 Sol | 39/39 · 1567 s · $1.63 | Codex CLI 37/39 · 2135 s · $2.99 | -27% | -45% | -18% | -71% | -27% |
+| GPT 6.2 Astra | 39/39 · 1035 s · $3.30 | Codex CLI 39/39 · 1827 s · $7.99 | -43% | -59% | -43% | -79% | -41% |
+| gemini-4-neon | 39/39 · 2266 s · $5.79 | agy 39/39 · 2778 s · $8.04 | -18% | -28% | -35% | -59% | -8% |
+| **All four** | 155/156 · 5784 s · $13.96 | the four 154/156 · 8084 s · $22.67 | -28% | -38% | -28% | -64% | -14% |
+
+### Every task
+
+Task medians of three runs. Dates are as in the table by task set above.
+
+| Model | Task | agenticc | Other agent | Time | Cost |
+| --- | --- | --- | --- | --- | --- |
+| Opus 5.5 | `config-port` | 3/3 · 10 s · $0.033 | Claude Code 3/3 · 12 s · $0.056 | -12% | -42% |
+| Opus 5.5 | `local-launcher-scope` | 3/3 · 43 s · $0.155 | Claude Code 3/3 · 131 s · $0.271 | -68% | -43% |
+| Opus 5.5 | `mcp-added-tools` | 3/3 · 61 s · $0.242 | Claude Code 3/3 · 125 s · $0.264 | -51% | -8% |
+| Opus 5.5 | `strip-line-ending` | 3/3 · 8 s · $0.027 | Claude Code 3/3 · 8 s · $0.047 | -2% | -43% |
+| Opus 5.5 | `summary-on-cached-conversation` | 2/3 · 362 s · $1.161 | Claude Code 3/3 · 580 s · $1.257 | -38% | -8% |
+| Opus 5.5 | `verifier-checks-default` | 3/3 · 53 s · $0.213 | Claude Code 3/3 · 73 s · $0.242 | -27% | -12% |
+| Opus 5.5 | `workspace-resource-fencing` | 3/3 · 201 s · $0.734 | Claude Code 3/3 · 231 s · $0.730 | -13% | +1% |
+| Opus 5.5 | `pflag-count-invalid-value` | 3/3 · 16 s · $0.049 | Claude Code 3/3 · 17 s · $0.073 | -9% | -34% |
+| Opus 5.5 | `pflag-short-dash-value` | 3/3 · 24 s · $0.082 | Claude Code 3/3 · 28 s · $0.112 | -15% | -27% |
+| Opus 5.5 | `semver-range-and` | 3/3 · 40 s · $0.138 | Claude Code 3/3 · 46 s · $0.179 | -13% | -23% |
+| Opus 5.5 | `toml-eof-error-line` | 3/3 · 41 s · $0.189 | Claude Code 3/3 · 34 s · $0.161 | +22% | +18% |
+| Opus 5.5 | `toml-inline-table-comma` | 3/3 · 33 s · $0.123 | Claude Code 3/3 · 34 s · $0.138 | -3% | -11% |
+| Opus 5.5 | `tomli-key-parts-limit` | 3/3 · 25 s · $0.095 | Claude Code 3/3 · 26 s · $0.116 | -6% | -18% |
+| GPT 6.2 Sol | `config-port` | 3/3 · 18 s · $0.026 | Codex CLI 3/3 · 48 s · $0.055 | -62% | -53% |
+| GPT 6.2 Sol | `local-launcher-scope` | 3/3 · 152 s · $0.095 | Codex CLI 1/3 · 133 s · $0.145 | +14% | -35% |
+| GPT 6.2 Sol | `mcp-added-tools` | 3/3 · 142 s · $0.142 | Codex CLI 3/3 · 495 s · $0.576 | -71% | -75% |
+| GPT 6.2 Sol | `strip-line-ending` | 3/3 · 12 s · $0.011 | Codex CLI 3/3 · 18 s · $0.030 | -34% | -65% |
+| GPT 6.2 Sol | `summary-on-cached-conversation` | 3/3 · 578 s · $0.625 | Codex CLI 3/3 · 566 s · $0.914 | +2% | -32% |
+| GPT 6.2 Sol | `verifier-checks-default` | 3/3 · 79 s · $0.090 | Codex CLI 3/3 · 232 s · $0.357 | -66% | -75% |
+| GPT 6.2 Sol | `workspace-resource-fencing` | 3/3 · 337 s · $0.358 | Codex CLI 3/3 · 344 s · $0.471 | -2% | -24% |
+| GPT 6.2 Sol | `pflag-count-invalid-value` | 3/3 · 29 s · $0.021 | Codex CLI 3/3 · 34 s · $0.048 | -16% | -56% |
+| GPT 6.2 Sol | `pflag-short-dash-value` | 3/3 · 41 s · $0.049 | Codex CLI 3/3 · 56 s · $0.059 | -26% | -18% |
+| GPT 6.2 Sol | `semver-range-and` | 3/3 · 39 s · $0.043 | Codex CLI 3/3 · 50 s · $0.074 | -22% | -42% |
+| GPT 6.2 Sol | `toml-eof-error-line` | 3/3 · 60 s · $0.085 | Codex CLI 3/3 · 66 s · $0.122 | -8% | -31% |
+| GPT 6.2 Sol | `toml-inline-table-comma` | 3/3 · 45 s · $0.061 | Codex CLI 3/3 · 47 s · $0.084 | -4% | -27% |
+| GPT 6.2 Sol | `tomli-key-parts-limit` | 3/3 · 33 s · $0.029 | Codex CLI 3/3 · 45 s · $0.059 | -28% | -51% |
+| GPT 6.2 Astra | `config-port` | 3/3 · 17 s · $0.043 | Codex CLI 3/3 · 22 s · $0.081 | -21% | -47% |
+| GPT 6.2 Astra | `local-launcher-scope` | 3/3 · 58 s · $0.155 | Codex CLI 3/3 · 68 s · $0.254 | -15% | -39% |
+| GPT 6.2 Astra | `mcp-added-tools` | 3/3 · 63 s · $0.256 | Codex CLI 3/3 · 367 s · $1.355 | -83% | -81% |
+| GPT 6.2 Astra | `strip-line-ending` | 3/3 · 14 s · $0.038 | Codex CLI 3/3 · 20 s · $0.108 | -29% | -65% |
+| GPT 6.2 Astra | `summary-on-cached-conversation` | 3/3 · 377 s · $1.179 | Codex CLI 3/3 · 497 s · $2.671 | -24% | -56% |
+| GPT 6.2 Astra | `verifier-checks-default` | 3/3 · 61 s · $0.169 | Codex CLI 3/3 · 306 s · $0.939 | -80% | -82% |
+| GPT 6.2 Astra | `workspace-resource-fencing` | 3/3 · 246 s · $0.776 | Codex CLI 3/3 · 275 s · $1.206 | -11% | -36% |
+| GPT 6.2 Astra | `pflag-count-invalid-value` | 3/3 · 25 s · $0.065 | Codex CLI 3/3 · 39 s · $0.171 | -36% | -62% |
+| GPT 6.2 Astra | `pflag-short-dash-value` | 3/3 · 27 s · $0.086 | Codex CLI 3/3 · 48 s · $0.196 | -43% | -56% |
+| GPT 6.2 Astra | `semver-range-and` | 3/3 · 36 s · $0.146 | Codex CLI 3/3 · 51 s · $0.302 | -30% | -52% |
+| GPT 6.2 Astra | `toml-eof-error-line` | 3/3 · 50 s · $0.181 | Codex CLI 3/3 · 56 s · $0.340 | -11% | -47% |
+| GPT 6.2 Astra | `toml-inline-table-comma` | 3/3 · 31 s · $0.099 | Codex CLI 3/3 · 44 s · $0.179 | -30% | -45% |
+| GPT 6.2 Astra | `tomli-key-parts-limit` | 3/3 · 30 s · $0.111 | Codex CLI 3/3 · 34 s · $0.185 | -11% | -40% |
+| gemini-4-neon | `config-port` | 3/3 · 58 s · $0.114 | agy 3/3 · 56 s · $0.119 | +4% | -5% |
+| gemini-4-neon | `local-launcher-scope` | 3/3 · 142 s · $0.368 | agy 3/3 · 177 s · $0.506 | -20% | -27% |
+| gemini-4-neon | `mcp-added-tools` | 3/3 · 177 s · $0.463 | agy 3/3 · 228 s · $0.621 | -22% | -25% |
+| gemini-4-neon | `strip-line-ending` | 3/3 · 32 s · $0.053 | agy 3/3 · 31 s · $0.067 | +5% | -21% |
+| gemini-4-neon | `summary-on-cached-conversation` | 3/3 · 553 s · $1.395 | agy 3/3 · 784 s · $2.063 | -29% | -32% |
+| gemini-4-neon | `verifier-checks-default` | 3/3 · 144 s · $0.379 | agy 3/3 · 201 s · $0.567 | -28% | -33% |
+| gemini-4-neon | `workspace-resource-fencing` | 3/3 · 525 s · $1.336 | agy 3/3 · 574 s · $1.899 | -9% | -30% |
+| gemini-4-neon | `pflag-count-invalid-value` | 3/3 · 42 s · $0.102 | agy 3/3 · 47 s · $0.120 | -12% | -15% |
+| gemini-4-neon | `pflag-short-dash-value` | 3/3 · 77 s · $0.201 | agy 3/3 · 101 s · $0.266 | -23% | -25% |
+| gemini-4-neon | `semver-range-and` | 3/3 · 127 s · $0.361 | agy 3/3 · 164 s · $0.479 | -23% | -24% |
+| gemini-4-neon | `toml-eof-error-line` | 3/3 · 182 s · $0.486 | agy 3/3 · 201 s · $0.663 | -10% | -27% |
+| gemini-4-neon | `toml-inline-table-comma` | 3/3 · 116 s · $0.270 | agy 3/3 · 105 s · $0.335 | +10% | -19% |
+| gemini-4-neon | `tomli-key-parts-limit` | 3/3 · 91 s · $0.258 | agy 3/3 · 110 s · $0.339 | -17% | -24% |
+
+Token columns are as each agent reports them. Of the 52 model-and-task cells agenticc took
+longer in six and cost more in two:
+
+- Time: Opus `toml-eof-error-line`; Sol `local-launcher-scope` and
+  `summary-on-cached-conversation` (2%); agy `config-port`, `strip-line-ending` (2 s and
+  1 s) and `toml-inline-table-comma`.
+- Cost: Opus `toml-eof-error-line` and `workspace-resource-fencing` (under 1%).
+- Run again on the same day (round 6, three runs), the Sol and agy tasks were ahead
+  (`summary-on-cached-conversation` was not run again), and the two Opus tasks were level
+  with Claude Code: 49 s · $0.195 against 43 s · $0.191, and 203 s · $0.775 against
+  205 s · $0.735, with the runs of the two agents overlapping.
+
+### Round 6 (8 Dec): the tasks where agenticc was behind, again on the same day
+
+The six tasks where agenticc was slower or dearer in the table above (except Sol's
+`summary-on-cached-conversation`, 2% slower and cheaper), three runs each, agenticc at
+`ab6cbde2` and the other agent in the same suite run. Task medians; agy prices computed as
+above.
+
+| Model | Task | agenticc | Other agent |
+| --- | --- | --- | --- |
+| GPT 6.2 Sol | `local-launcher-scope` | 2/3 · 142 s · $0.142 | Codex CLI 1/3 · 157 s · $0.215 |
+| gemini-4-neon (agy) | `toml-inline-table-comma` | 3/3 · 106 s · $0.28 | agy 3/3 · 123 s · $0.36 |
+| gemini-4-neon (agy) | `config-port` | 3/3 · 40 s · $0.10 | agy 3/3 · 56 s · $0.14 |
+| gemini-4-neon (agy) | `strip-line-ending` | 3/3 · 27 s · $0.05 | agy 3/3 · 32 s · $0.07 |
+| Opus 5.5 | `toml-eof-error-line` | 3/3 · 49 s · $0.195 | Claude Code 3/3 · 43 s · $0.191 |
+| Opus 5.5 | `workspace-resource-fencing` | 3/3 · 203 s · $0.775 | Claude Code 3/3 · 205 s · $0.735 |
+
+- The Sol and agy tasks are ahead on the same day; they had been behind by run-to-run spread.
+- The two Opus tasks are level with Claude Code: within 6 s, and 2% and 5% dearer, with the
+  three runs of each agent overlapping ($0.71 to $0.87 against $0.66 to $0.80 on the long
+  task). agenticc wrote more new tokens there (62k to 68k against 50k to 57k) and read
+  fewer cached ones.
+- `local-launcher-scope` fails for both agents on Sol (a hidden test's helper signature).
+
 ### What the numbers say
 
 - **Passes:** agenticc passed 155 of the 156 runs in the table. The one failure, on Opus,
@@ -278,8 +382,11 @@ Hermes, round 1, on Nous's defaults:
   in round 5. In round 1 Codex CLI and Hermes failed all three of their runs of
   `local-launcher-scope` on Sol: each changed the signature of a test helper the hidden
   tests call.
+- **All four models, 13 tasks each:** agenticc cost 38% less than the other agents
+  ($13.96 against $22.67) and took 28% less time (5784 s against 8084 s), with 28% fewer new
+  input tokens and 64% fewer cached ones.
 - **Cost:** agenticc was cheaper than the other agent in all eight sets: 11% and 13% below
-  Claude Code on Opus, 36% to 60% below Codex CLI on GPT 6.2, and 24% to 30% below agy on
+  Claude Code on Opus, 35% to 60% below Codex CLI on GPT 6.2, and 24% to 30% below agy on
   the same model and transport. In round 5 agenticc cost more on no task.
 - **Time:** agenticc took less time in all eight sets, 4% (Opus held-out) to 46% (Astra own).
   Times move with the provider's speed through the day; the Sol and agy rows were measured
@@ -310,7 +417,9 @@ both.
 
 Round 5 ran again the four sets that were slower or dearer in round 4, on the same agent
 code and with the other agent beside it. They were 16% to 24% faster with about the same
-number of requests a task: the round 4 times were the provider's speed that day.
+number of requests a task: the round 4 times were the provider's speed that day. Round 6
+(8 Dec, `ab6cbde2`) ran the six tasks still behind once more beside the other agent: the
+Sol and agy tasks came out ahead, the two Opus tasks level (above).
 
 ## 30 Nov 2026 cohort, per task
 
@@ -434,7 +543,7 @@ Held-out set:
 every agent's cells (runs, passed runs, median time, requests and median cost with its low
 and high), and `runs-30nov.csv` with every single run (312 of them) and its tokens: fresh
 input, cache write, cache read and output, and whether its cost is complete. The December
-rounds are given above as sums of per-task medians.
+rounds are given above as task medians and their sums.
 
 ## Limits
 

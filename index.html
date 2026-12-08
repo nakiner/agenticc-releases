@@ -292,52 +292,72 @@ footer a { color: var(--muted); }
 
     <section id="benchmarks">
       <h2>Benchmarks</h2>
-      <p class="section-lede">Seven Go repair tasks from agenticc's own history and six bug fixes from other open-source projects, each graded by a hidden test the agent never sees, in an offline container, with the same model, account and harness for every agent. Bars show the cost of each task set at list price, the sum of per-task medians over three runs; the figure beside each bar is cost and time. agenticc passed 155 of these 156 runs.</p>
+      <p class="section-lede">Seven Go repair tasks from agenticc's own history and six bug fixes from other open-source projects, each graded by a hidden test the agent never sees, in an offline container, with the same model, account and harness for every agent. Bars show the median cost of each of the seven own tasks over three runs at list price, and the sum for the held-out set; the figure beside each bar is cost and time. agenticc passed 155 of these 156 runs.</p>
       <div class="stats">
-        <div class="stat"><span class="stat-n">$2.56 <small>vs $2.87</small></span><span class="stat-l">seven tasks on Opus 5.5: agenticc against Claude Code, 11% less cost and 36% less time</span></div>
-        <div class="stat"><span class="stat-n">$1.35 <small>vs $2.55</small></span><span class="stat-l">on GPT 6.2 Sol: agenticc against Codex CLI in the same run, 47% less cost and 28% less time</span></div>
-        <div class="stat"><span class="stat-n">$2.62 <small>vs $6.61</small></span><span class="stat-l">on GPT 6.2 Astra: agenticc against Codex CLI, 60% less cost and 46% less time</span></div>
+        <div class="stat"><span class="stat-n">$13.96 <small>vs $22.67</small></span><span class="stat-l">13 tasks on four models: agenticc against the provider's own agent, 38% less cost and 28% less time</span></div>
+        <div class="stat"><span class="stat-n">$3.24 <small>vs $3.65</small></span><span class="stat-l">on Opus 5.5: agenticc against Claude Code, 11% less cost and 32% less time</span></div>
+        <div class="stat"><span class="stat-n">$1.63 <small>vs $2.99</small></span><span class="stat-l">on GPT 6.2 Sol: agenticc against Codex CLI in the same run, 45% less cost and 27% less time</span></div>
       </div>
       <div class="two bench">
         <div class="card">
           <div class="panel-head"><h3>Opus 5.5</h3><div class="legend"><span class="key a"><i></i>agenticc</span><span class="key b"><i></i>Claude Code</span></div></div>
-          <div class="bars" style="--max:6.61">
-            <div class="task"><span class="bar-name">7 own tasks <em>20/21 and 21/21 passed</em></span><div class="gbar a"><span class="bar"><i style="--v:2.56"></i></span><span class="bar-val">$2.56 · 738 s</span></div><div class="gbar b"><span class="bar"><i style="--v:2.87"></i></span><span class="bar-val">$2.87 · 1159 s</span></div></div>
+          <div class="bars" style="--max:2.671">
+            <div class="task"><span class="bar-name">config-port <em>short</em></span><div class="gbar a"><span class="bar"><i style="--v:0.033"></i></span><span class="bar-val">$0.03 · 10 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.056"></i></span><span class="bar-val">$0.06 · 12 s</span></div></div>
+            <div class="task"><span class="bar-name">strip-line-ending <em>short</em></span><div class="gbar a"><span class="bar"><i style="--v:0.027"></i></span><span class="bar-val">$0.03 · 8 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.047"></i></span><span class="bar-val">$0.05 · 8 s</span></div></div>
+            <div class="task"><span class="bar-name">mcp-added-tools <em>medium</em></span><div class="gbar a"><span class="bar"><i style="--v:0.242"></i></span><span class="bar-val">$0.24 · 61 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.264"></i></span><span class="bar-val">$0.26 · 125 s</span></div></div>
+            <div class="task"><span class="bar-name">verifier-checks-default <em>medium</em></span><div class="gbar a"><span class="bar"><i style="--v:0.213"></i></span><span class="bar-val">$0.21 · 53 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.242"></i></span><span class="bar-val">$0.24 · 73 s</span></div></div>
+            <div class="task"><span class="bar-name">local-launcher-scope <em>long</em></span><div class="gbar a"><span class="bar"><i style="--v:0.155"></i></span><span class="bar-val">$0.15 · 43 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.271"></i></span><span class="bar-val">$0.27 · 131 s</span></div></div>
+            <div class="task"><span class="bar-name">summary-on-cached-conversation <em>long</em></span><div class="gbar a"><span class="bar"><i style="--v:1.161"></i></span><span class="bar-val">$1.16 · 362 s</span></div><div class="gbar b"><span class="bar"><i style="--v:1.257"></i></span><span class="bar-val">$1.26 · 580 s</span></div></div>
+            <div class="task"><span class="bar-name">workspace-resource-fencing <em>long</em></span><div class="gbar a"><span class="bar"><i style="--v:0.734"></i></span><span class="bar-val">$0.73 · 201 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.73"></i></span><span class="bar-val">$0.73 · 231 s</span></div></div>
+            <div class="task"><span class="bar-name">6 held-out tasks <em>sum</em></span><div class="gbar a"><span class="bar"><i style="--v:0.68"></i></span><span class="bar-val">$0.68 · 178 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.78"></i></span><span class="bar-val">$0.78 · 186 s</span></div></div>
           </div>
-          <div class="bars" style="--max:2.20; margin-top:14px">
-            <div class="task"><span class="bar-name">6 held-out tasks <em>all passed</em></span><div class="gbar a"><span class="bar"><i style="--v:0.68"></i></span><span class="bar-val">$0.68 · 178 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.78"></i></span><span class="bar-val">$0.78 · 186 s</span></div></div>
-          </div>
-          <p class="bench-note">agenticc on 7 December, Claude Code on 4–5 December. agenticc's one failed run wrote "do not call tools" where the hidden test wants "Do not call tools".</p>
+          <div class="totals"><span class="tot a"><b>$3.24</b> agenticc · 916 s · 38/39</span><span class="tot b"><b>$3.65</b> Claude Code · 1345 s · 39/39</span></div>
+          <p class="bench-note">All 13 tasks in the totals. agenticc on 7 December, Claude Code on 4 December. agenticc's one failed run wrote "do not call tools" where the hidden test wants "Do not call tools". The two tasks where it was behind, run again beside Claude Code on 8 December, came out level.</p>
         </div>
         <div class="card">
           <div class="panel-head"><h3>GPT 6.2 Sol</h3><div class="legend"><span class="key a"><i></i>agenticc</span><span class="key b"><i></i>Codex CLI</span></div></div>
-          <div class="bars" style="--max:6.61">
-            <div class="task"><span class="bar-name">7 own tasks <em>21/21 and 19/21 passed</em></span><div class="gbar a"><span class="bar"><i style="--v:1.35"></i></span><span class="bar-val">$1.35 · 1319 s</span></div><div class="gbar b"><span class="bar"><i style="--v:2.55"></i></span><span class="bar-val">$2.55 · 1837 s</span></div></div>
+          <div class="bars" style="--max:2.671">
+            <div class="task"><span class="bar-name">config-port <em>short</em></span><div class="gbar a"><span class="bar"><i style="--v:0.026"></i></span><span class="bar-val">$0.03 · 18 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.055"></i></span><span class="bar-val">$0.06 · 48 s</span></div></div>
+            <div class="task"><span class="bar-name">strip-line-ending <em>short</em></span><div class="gbar a"><span class="bar"><i style="--v:0.011"></i></span><span class="bar-val">$0.01 · 12 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.03"></i></span><span class="bar-val">$0.03 · 18 s</span></div></div>
+            <div class="task"><span class="bar-name">mcp-added-tools <em>medium</em></span><div class="gbar a"><span class="bar"><i style="--v:0.142"></i></span><span class="bar-val">$0.14 · 142 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.576"></i></span><span class="bar-val">$0.58 · 495 s</span></div></div>
+            <div class="task"><span class="bar-name">verifier-checks-default <em>medium</em></span><div class="gbar a"><span class="bar"><i style="--v:0.09"></i></span><span class="bar-val">$0.09 · 79 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.357"></i></span><span class="bar-val">$0.36 · 232 s</span></div></div>
+            <div class="task"><span class="bar-name">local-launcher-scope <em>long</em></span><div class="gbar a"><span class="bar"><i style="--v:0.095"></i></span><span class="bar-val">$0.10 · 152 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.145"></i></span><span class="bar-val">$0.14 · 133 s</span></div></div>
+            <div class="task"><span class="bar-name">summary-on-cached-conversation <em>long</em></span><div class="gbar a"><span class="bar"><i style="--v:0.625"></i></span><span class="bar-val">$0.62 · 578 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.914"></i></span><span class="bar-val">$0.91 · 566 s</span></div></div>
+            <div class="task"><span class="bar-name">workspace-resource-fencing <em>long</em></span><div class="gbar a"><span class="bar"><i style="--v:0.358"></i></span><span class="bar-val">$0.36 · 337 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.471"></i></span><span class="bar-val">$0.47 · 344 s</span></div></div>
+            <div class="task"><span class="bar-name">6 held-out tasks <em>sum</em></span><div class="gbar a"><span class="bar"><i style="--v:0.29"></i></span><span class="bar-val">$0.29 · 247 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.45"></i></span><span class="bar-val">$0.45 · 298 s</span></div></div>
           </div>
-          <div class="bars" style="--max:2.20; margin-top:14px">
-            <div class="task"><span class="bar-name">6 held-out tasks <em>all passed</em></span><div class="gbar a"><span class="bar"><i style="--v:0.29"></i></span><span class="bar-val">$0.29 · 247 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.45"></i></span><span class="bar-val">$0.45 · 298 s</span></div></div>
-          </div>
-          <p class="bench-note">Both agents in the same run, 7–8 December, so both saw the same provider speed.</p>
+          <div class="totals"><span class="tot a"><b>$1.63</b> agenticc · 1567 s · 39/39</span><span class="tot b"><b>$2.99</b> Codex CLI · 2135 s · 37/39</span></div>
+          <p class="bench-note">All 13 tasks in the totals. Both agents in the same run, 7–8 December. Codex CLI failed two of its three runs of local-launcher-scope.</p>
         </div>
         <div class="card">
           <div class="panel-head"><h3>GPT 6.2 Astra</h3><div class="legend"><span class="key a"><i></i>agenticc</span><span class="key b"><i></i>Codex CLI</span></div></div>
-          <div class="bars" style="--max:6.61">
-            <div class="task"><span class="bar-name">7 own tasks <em>all passed</em></span><div class="gbar a"><span class="bar"><i style="--v:2.62"></i></span><span class="bar-val">$2.62 · 837 s</span></div><div class="gbar b"><span class="bar"><i style="--v:6.61"></i></span><span class="bar-val">$6.61 · 1555 s</span></div></div>
+          <div class="bars" style="--max:2.671">
+            <div class="task"><span class="bar-name">config-port <em>short</em></span><div class="gbar a"><span class="bar"><i style="--v:0.043"></i></span><span class="bar-val">$0.04 · 17 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.081"></i></span><span class="bar-val">$0.08 · 22 s</span></div></div>
+            <div class="task"><span class="bar-name">strip-line-ending <em>short</em></span><div class="gbar a"><span class="bar"><i style="--v:0.038"></i></span><span class="bar-val">$0.04 · 14 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.108"></i></span><span class="bar-val">$0.11 · 20 s</span></div></div>
+            <div class="task"><span class="bar-name">mcp-added-tools <em>medium</em></span><div class="gbar a"><span class="bar"><i style="--v:0.256"></i></span><span class="bar-val">$0.26 · 63 s</span></div><div class="gbar b"><span class="bar"><i style="--v:1.355"></i></span><span class="bar-val">$1.35 · 367 s</span></div></div>
+            <div class="task"><span class="bar-name">verifier-checks-default <em>medium</em></span><div class="gbar a"><span class="bar"><i style="--v:0.169"></i></span><span class="bar-val">$0.17 · 61 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.939"></i></span><span class="bar-val">$0.94 · 306 s</span></div></div>
+            <div class="task"><span class="bar-name">local-launcher-scope <em>long</em></span><div class="gbar a"><span class="bar"><i style="--v:0.155"></i></span><span class="bar-val">$0.15 · 58 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.254"></i></span><span class="bar-val">$0.25 · 68 s</span></div></div>
+            <div class="task"><span class="bar-name">summary-on-cached-conversation <em>long</em></span><div class="gbar a"><span class="bar"><i style="--v:1.179"></i></span><span class="bar-val">$1.18 · 377 s</span></div><div class="gbar b"><span class="bar"><i style="--v:2.671"></i></span><span class="bar-val">$2.67 · 497 s</span></div></div>
+            <div class="task"><span class="bar-name">workspace-resource-fencing <em>long</em></span><div class="gbar a"><span class="bar"><i style="--v:0.776"></i></span><span class="bar-val">$0.78 · 246 s</span></div><div class="gbar b"><span class="bar"><i style="--v:1.206"></i></span><span class="bar-val">$1.21 · 275 s</span></div></div>
+            <div class="task"><span class="bar-name">6 held-out tasks <em>sum</em></span><div class="gbar a"><span class="bar"><i style="--v:0.69"></i></span><span class="bar-val">$0.69 · 198 s</span></div><div class="gbar b"><span class="bar"><i style="--v:1.37"></i></span><span class="bar-val">$1.37 · 271 s</span></div></div>
           </div>
-          <div class="bars" style="--max:2.20; margin-top:14px">
-            <div class="task"><span class="bar-name">6 held-out tasks <em>all passed</em></span><div class="gbar a"><span class="bar"><i style="--v:0.69"></i></span><span class="bar-val">$0.69 · 198 s</span></div><div class="gbar b"><span class="bar"><i style="--v:1.37"></i></span><span class="bar-val">$1.37 · 271 s</span></div></div>
-          </div>
-          <p class="bench-note">agenticc on 7 December, Codex CLI on 4–5 December.</p>
+          <div class="totals"><span class="tot a"><b>$3.30</b> agenticc · 1035 s · 39/39</span><span class="tot b"><b>$7.99</b> Codex CLI · 1827 s · 39/39</span></div>
+          <p class="bench-note">All 13 tasks in the totals. agenticc on 7 December, Codex CLI on 5 December. Both passed every run.</p>
         </div>
         <div class="card">
           <div class="panel-head"><h3>Gemini 4 Neon</h3><div class="legend"><span class="key a"><i></i>agenticc on agy</span><span class="key b"><i></i>Antigravity CLI</span></div></div>
-          <div class="bars" style="--max:6.61">
-            <div class="task"><span class="bar-name">7 own tasks <em>all passed</em></span><div class="gbar a"><span class="bar"><i style="--v:4.11"></i></span><span class="bar-val">$4.11 · 1631 s</span></div><div class="gbar b"><span class="bar"><i style="--v:5.84"></i></span><span class="bar-val">$5.84 · 2050 s</span></div></div>
+          <div class="bars" style="--max:2.671">
+            <div class="task"><span class="bar-name">config-port <em>short</em></span><div class="gbar a"><span class="bar"><i style="--v:0.114"></i></span><span class="bar-val">$0.11 · 58 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.119"></i></span><span class="bar-val">$0.12 · 56 s</span></div></div>
+            <div class="task"><span class="bar-name">strip-line-ending <em>short</em></span><div class="gbar a"><span class="bar"><i style="--v:0.053"></i></span><span class="bar-val">$0.05 · 32 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.067"></i></span><span class="bar-val">$0.07 · 31 s</span></div></div>
+            <div class="task"><span class="bar-name">mcp-added-tools <em>medium</em></span><div class="gbar a"><span class="bar"><i style="--v:0.463"></i></span><span class="bar-val">$0.46 · 177 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.621"></i></span><span class="bar-val">$0.62 · 228 s</span></div></div>
+            <div class="task"><span class="bar-name">verifier-checks-default <em>medium</em></span><div class="gbar a"><span class="bar"><i style="--v:0.379"></i></span><span class="bar-val">$0.38 · 144 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.567"></i></span><span class="bar-val">$0.57 · 201 s</span></div></div>
+            <div class="task"><span class="bar-name">local-launcher-scope <em>long</em></span><div class="gbar a"><span class="bar"><i style="--v:0.368"></i></span><span class="bar-val">$0.37 · 142 s</span></div><div class="gbar b"><span class="bar"><i style="--v:0.506"></i></span><span class="bar-val">$0.51 · 177 s</span></div></div>
+            <div class="task"><span class="bar-name">summary-on-cached-conversation <em>long</em></span><div class="gbar a"><span class="bar"><i style="--v:1.395"></i></span><span class="bar-val">$1.40 · 553 s</span></div><div class="gbar b"><span class="bar"><i style="--v:2.063"></i></span><span class="bar-val">$2.06 · 784 s</span></div></div>
+            <div class="task"><span class="bar-name">workspace-resource-fencing <em>long</em></span><div class="gbar a"><span class="bar"><i style="--v:1.336"></i></span><span class="bar-val">$1.34 · 525 s</span></div><div class="gbar b"><span class="bar"><i style="--v:1.899"></i></span><span class="bar-val">$1.90 · 574 s</span></div></div>
+            <div class="task"><span class="bar-name">6 held-out tasks <em>sum</em></span><div class="gbar a"><span class="bar"><i style="--v:1.68"></i></span><span class="bar-val">$1.68 · 635 s</span></div><div class="gbar b"><span class="bar"><i style="--v:2.2"></i></span><span class="bar-val">$2.20 · 728 s</span></div></div>
           </div>
-          <div class="bars" style="--max:2.20; margin-top:14px">
-            <div class="task"><span class="bar-name">6 held-out tasks <em>all passed</em></span><div class="gbar a"><span class="bar"><i style="--v:1.68"></i></span><span class="bar-val">$1.68 · 635 s</span></div><div class="gbar b"><span class="bar"><i style="--v:2.20"></i></span><span class="bar-val">$2.20 · 728 s</span></div></div>
-          </div>
-          <p class="bench-note">The same model through the same Antigravity sign-in, in the same run. agenticc uses agy only as the model and its own tools for the work. Antigravity reports no price, so both are priced from their reported tokens at Gemini's API list price.</p>
+          <div class="totals"><span class="tot a"><b>$5.79</b> agenticc · 2266 s · 39/39</span><span class="tot b"><b>$8.04</b> Antigravity CLI · 2778 s · 39/39</span></div>
+          <p class="bench-note">All 13 tasks in the totals. The same model through the same Antigravity sign-in, in the same run, 7–8 December. agenticc uses agy only as the model and its own tools for the work. Antigravity reports no price, so both are priced from their reported tokens at Gemini's API list price.</p>
         </div>
       </div>
       <div class="card" style="margin-top:16px">
@@ -357,7 +377,7 @@ footer a { color: var(--muted); }
         </table></div>
         <p class="bench-note">Sums of the per-task median cost, with passed runs. The held-out set is six bug fixes from other open-source projects. Hermes ran on 4–5 December on Nous's default configuration.</p>
       </div>
-      <p class="bench-note" style="margin-top:16px">Measured from 4 to 8 December 2026 at medium effort, three runs per task, one at a time on an otherwise idle machine. agenticc at commit 61306e66 (7 December), and on GPT 6.2 Sol and Gemini 4 Neon at d5e5a0e3 (7–8 December, the same agent code), run beside Codex CLI and Antigravity CLI. Claude Code, Codex CLI on Astra and Hermes ran on 4–5 December, so times on those rows carry three days of provider speed; costs are steadier. Bars of one task set share a scale across the panels. The seven own tasks come from agenticc's history, so the numbers describe these tasks, not every codebase. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">The tasks, every round and the raw results →</a></p>
+      <p class="bench-note" style="margin-top:16px">Measured from 4 to 8 December 2026 at medium effort, three runs per task, one at a time on an otherwise idle machine. agenticc at commit 61306e66 (7 December), and on GPT 6.2 Sol and Gemini 4 Neon at d5e5a0e3 (7–8 December, the same agent code), run beside Codex CLI and Antigravity CLI. Claude Code, Codex CLI on Astra and Hermes ran on 4–5 December, so times on those rows carry three days of provider speed; costs are steadier. On 8 December, at ab6cbde2, the tasks where agenticc was still slower or dearer were run again beside the other agent: on Sol and Gemini they came out ahead, on Opus level. The four panels share one scale. The seven own tasks come from agenticc's history, so the numbers describe these tasks, not every codebase. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">The tasks, every round and the raw results →</a></p>
     </section>
 
     <section id="setup">
