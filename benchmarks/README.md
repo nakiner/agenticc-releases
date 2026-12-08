@@ -8,9 +8,10 @@ task is graded by a test the agent never sees, run after it exits; a task passes
 test passes. Cost is computed from the tokens each agent reported, at the model's list price.
 Time is the agent process from start to exit.
 
-There are two sets. The seven own tasks are Go repairs from agenticc's history: two are small
-standalone functions, the other five are real bugs and one removed feature, worked on in
-agenticc's repository at the commit before the fix (about 1,500 to 3,400 files), so they look
+There are two task sets, run on Opus 5.5, GPT 6.2 Sol, GPT 6.2 Astra and, since December,
+Gemini 4 Neon through Antigravity CLI. The seven own tasks are Go repairs from agenticc's
+history: two are small standalone functions, the other five are real bugs and one removed
+feature, worked on in agenticc's repository at the commit before the fix (about 1,500 to 3,400 files), so they look
 like everyday work in a large codebase. That repository is not public, so its code is not
 published here; the prompts are, exactly as the agents received them. The held-out set is six
 bug fixes from other open-source projects (MIT and BSD licensed), outside the history
@@ -229,7 +230,91 @@ Parsing a dotted key with a pathological number of parts (for example `a.a.a....
 
 </details>
 
-## Results
+## Latest results (4-8 Dec 2026)
+
+The build being released, measured in five rounds from 4 to 8 Dec 2026 with the same
+harness, tasks and settings as before: medium effort, three runs per task, both task sets,
+graded in an offline container, one job at a time on an otherwise idle machine. The table
+takes agenticc from round 4 (7 Dec, commit `61306e66`) and, where it was run, from round 5
+(7-8 Dec, commit `d5e5a0e3`, the same agent code as round 4), in which the provider's own
+agent ran in the same suite as agenticc, so both saw the same provider speed. Claude Code,
+Codex CLI on Astra and Hermes were last measured in round 1 (4-5 Dec). Hermes ran on Nous's
+default configuration, without its owner's skills, memories or MCP servers.
+
+**gemini-4-neon** runs through Google's Antigravity CLI (agy) in both arms: agenticc drives
+it as a model transport (`acp:agy`, agy's own tools off, every read, edit and command an
+agenticc tool), against `agy -p` itself on its default configuration. Antigravity is a
+subscription and reports no price, so its costs are the reported tokens at the API list
+price of `gemini-4-neon` on Google's pricing page of 8 Dec 2026 ($3.00 a million input
+tokens, $0.15 cached input, $15.00 output). Both agents are priced by the same rule.
+
+Each cell is passed runs · sum of per-task median times · sum of per-task median costs.
+
+| Model | Task set | agenticc | Other agent | When the other agent ran | Cost | Time |
+| --- | --- | --- | --- | --- | --- | --- |
+| Opus 5.5 | 7 own | 20/21 · 738 s · $2.56 | Claude Code 21/21 · 1159 s · $2.87 | round 1 | −11% | −36% |
+| Opus 5.5 | 6 held-out | 18/18 · 178 s · $0.68 | Claude Code 18/18 · 186 s · $0.78 | round 1 | −13% | −4% |
+| GPT 6.2 Sol | 7 own | 21/21 · 1319 s · $1.35 | Codex CLI 19/21 · 1837 s · $2.55 | same run | −47% | −28% |
+| GPT 6.2 Sol | 6 held-out | 18/18 · 247 s · $0.29 | Codex CLI 18/18 · 298 s · $0.45 | same run | −36% | −17% |
+| GPT 6.2 Astra | 7 own | 21/21 · 837 s · $2.62 | Codex CLI 21/21 · 1555 s · $6.61 | round 1 | −60% | −46% |
+| GPT 6.2 Astra | 6 held-out | 18/18 · 198 s · $0.69 | Codex CLI 18/18 · 271 s · $1.37 | round 1 | −50% | −27% |
+| gemini-4-neon (agy) | 7 own | 21/21 · 1631 s · $4.11 | agy 21/21 · 2050 s · $5.84 | same run | −30% | −20% |
+| gemini-4-neon (agy) | 6 held-out | 18/18 · 635 s · $1.68 | agy 18/18 · 728 s · $2.20 | same run | −24% | −13% |
+
+Hermes, round 1, on Nous's defaults:
+
+| Model | Task set | Hermes |
+| --- | --- | --- |
+| GPT 6.2 Sol | 7 own | 18/21 · 2426 s · $14.57 |
+| GPT 6.2 Sol | 6 held-out | 18/18 · 303 s · $2.36 |
+| GPT 6.2 Astra | 7 own | 21/21 · 1992 s · $40.19 |
+| GPT 6.2 Astra | 6 held-out | 18/18 · 269 s · $6.45 |
+
+### What the numbers say
+
+- **Passes:** agenticc passed 155 of the 156 runs in the table. The one failure, on Opus,
+  wrote "do not call tools" in the summary request of `summary-on-cached-conversation`,
+  where the hidden test accepts only "Do not call tools". Codex CLI on Sol failed two runs
+  in round 5. In round 1 Codex CLI and Hermes failed all three of their runs of
+  `local-launcher-scope` on Sol: each changed the signature of a test helper the hidden
+  tests call.
+- **Cost:** agenticc was cheaper than the other agent in all eight sets: 11% and 13% below
+  Claude Code on Opus, 36% to 60% below Codex CLI on GPT 6.2, and 24% to 30% below agy on
+  the same model and transport. In round 5 agenticc cost more on no task.
+- **Time:** agenticc took less time in all eight sets, 4% (Opus held-out) to 46% (Astra own).
+  Times move with the provider's speed through the day; the Sol and agy rows were measured
+  side by side, the others three days apart.
+- **Tokens on agy:** with the same model and transport, agenticc sent about 40% fewer new
+  input tokens and read less than half as many cached ones as agy.
+- **Hermes** cost 8 to 15 times what agenticc did per task set.
+- **Since 30 Nov:** on the same tasks and models agenticc's cost fell 7% and 8% on Opus,
+  22% and 29% on Sol and 42% on both Astra sets.
+
+### Rounds of 4-8 Dec, agenticc only
+
+The same sets across the five rounds, sums of per-task medians. Rounds 2 and 3 tried
+`read_file` answers with more than the range and prompt wording that asked for several reads
+and searches in one call; requests grew by a third without fewer rounds, so round 4 undid
+both.
+
+| Model | Task set | Round 1 (`4effd9bd`) | Round 2 (`bc4a586b`) | Round 3 (`fd20006f`) | Round 4 (`61306e66`) | Round 5 (`d5e5a0e3`) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Opus 5.5 | 7 own | 21/21 · 812 s · $3.09 | 21/21 · 720 s · $2.79 | 21/21 · 755 s · $2.92 | 20/21 · 738 s · $2.56 | – |
+| Opus 5.5 | 6 held-out | 18/18 · 194 s · $0.77 | 18/18 · 166 s · $0.62 | 18/18 · 179 s · $0.70 | 18/18 · 178 s · $0.68 | – |
+| GPT 6.2 Sol | 7 own | 21/21 · 1203 s · $1.52 | 21/21 · 1289 s · $1.43 | 21/21 · 1320 s · $1.41 | 20/21 · 1327 s · $1.37 | 21/21 · 1319 s · $1.35 |
+| GPT 6.2 Sol | 6 held-out | 18/18 · 256 s · $0.32 | 18/18 · 232 s · $0.29 | 18/18 · 230 s · $0.29 | 18/18 · 295 s · $0.36 | 18/18 · 247 s · $0.29 |
+| GPT 6.2 Astra | 7 own | 21/21 · 1006 s · $3.10 | 21/21 · 910 s · $2.98 | 21/21 · 947 s · $2.97 | 21/21 · 837 s · $2.62 | – |
+| GPT 6.2 Astra | 6 held-out | 18/18 · 214 s · $0.98 | 18/18 · 179 s · $0.73 | 18/18 · 202 s · $0.72 | 18/18 · 198 s · $0.69 | – |
+| gemini-4-neon (agy) | 7 own | 21/21 · 1738 s · $4.53 | 21/21 · 1648 s | 21/21 · 1683 s · $4.17 | 21/21 · 1940 s · $4.18 | 21/21 · 1631 s · $4.11 |
+| gemini-4-neon (agy) | 6 held-out | 18/18 · 688 s · $1.78 | 18/18 · 672 s | 18/18 · 670 s · $1.79 | 18/18 · 832 s · $1.70 | 18/18 · 635 s · $1.68 |
+
+Round 5 ran again the four sets that were slower or dearer in round 4, on the same agent
+code and with the other agent beside it. They were 16% to 24% faster with about the same
+number of requests a task: the round 4 times were the provider's speed that day.
+
+## 30 Nov 2026 cohort, per task
+
+The previous cohort, with per-task cells and every run published in [`results/`](results/).
 
 Measured on 30 Nov 2026 at medium effort, three runs per task, one at a time:
 agenticc at commit `6e9eaf0c`, Claude Code 2.1.323, Codex CLI 0.168.0 and Hermes v0.23.5.
@@ -345,17 +430,21 @@ Held-out set:
 
 ## Raw results
 
-[`results/`](results/) holds one JSON file per model and task set, with every agent's cells:
-runs, passed runs, median time, requests and median cost with its low and high.
-`runs-30nov.csv` has every single run (312 of them) with its tokens: fresh input, cache
-write, cache read and output, and whether its cost is complete.
+[`results/`](results/) holds the 30 Nov cohort: one JSON file per model and task set, with
+every agent's cells (runs, passed runs, median time, requests and median cost with its low
+and high), and `runs-30nov.csv` with every single run (312 of them) and its tokens: fresh
+input, cache write, cache read and output, and whether its cost is complete. The December
+rounds are given above as sums of per-task medians.
 
 ## Limits
 
 - Thirteen tasks, all repairs graded by a hidden test: seven from agenticc's own history,
   which agenticc may have been tuned against, and six from other projects (five Go, one
   Python). Nothing here measures greenfield work, TypeScript or very long sessions.
-- Three runs per task. On 30 Nov the other agents' own-task rows on Opus and Sol ran in the
-  morning and agenticc's in the afternoon. Times move with the provider's speed through the
-  day and with the machine's load, so compare time only within one table; costs are steadier.
-- Cost is at list price. A subscription login is not billed this way.
+- Three runs per task. In December only the Sol and agy rows ran both agents in the same
+  run; Claude Code, Codex CLI on Astra and Hermes ran three days before agenticc's round 4.
+  On 30 Nov the other agents' own-task rows on Opus and Sol ran in the morning and
+  agenticc's in the afternoon. Times move with the provider's speed through the day and with
+  the machine's load, so compare time only within one table; costs are steadier.
+- Cost is at list price. A subscription login is not billed this way. The agy prices are
+  computed from reported tokens, since Antigravity reports none.
