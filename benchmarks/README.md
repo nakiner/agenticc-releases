@@ -421,6 +421,44 @@ number of requests a task: the round 4 times were the provider's speed that day.
 (8 Dec, `ab6cbde2`) ran the six tasks still behind once more beside the other agent: the
 Sol and agy tasks came out ahead, the two Opus tasks level (above).
 
+## 11-12 Dec 2026: the 0.9.1 code, agenticc only
+
+agenticc against itself while 0.9.1 was built: five own tasks (`strip-line-ending`,
+`verifier-checks-default`, `local-launcher-scope`, `mcp-added-tools`,
+`workspace-resource-fencing`), three runs each (Opus 5.5: two), medium effort. No other agent
+was run, so the comparisons above stand. Sums of per-task medians; agy reports no cost.
+
+On 11 Dec the branch that became 0.9.1 against the 0.9.0 code, the two builds of a model one
+after the other:
+
+| Model | Passed, 0.9.0 → branch | Time | Cost |
+| --- | --- | --- | --- |
+| GPT 6.2 Sol (Codex) | 14/15 → 15/15 | 736 → 667 s (-9%) | $0.748 → $0.639 (-15%) |
+| GPT 6.2 Astra (Codex) | 15/15 → 15/15 | 413 → 402 s (-3%) | $1.429 → $1.447 (+1%) |
+| gemini-4-neon (agy) | 15/15 → 15/15 | 948 → 864 s (-9%) | n/a |
+| Opus 5.5 | 10/10 → 10/10 | 396 → 363 s (-8%) | $1.475 → $1.410 (-4%) |
+
+On 12 Dec the merged branch, a day after the branch above, so a few percent either way is
+the day:
+
+| Model | Passed | Time | Cost |
+| --- | --- | --- | --- |
+| GPT 6.2 Sol (Codex) | 14/15 | 702 s (+5%) | $0.671 (+5%) |
+| GPT 6.2 Astra (Codex) | 15/15 | 403 s | $1.502 (+4%) |
+| gemini-4-neon (agy) | 15/15 | 785 s (-9%) | n/a |
+| Opus 5.5 | 10/10 | 416 s (+15%) | $1.502 (+7%) |
+
+- Sol's one failure is `local-launcher-scope`, which fails about one run in eight on any
+  build (the model changes a test helper's signature).
+- The merged build alone moved as much between two runs on Sol on 12 Dec (42 requests and
+  $0.639, then 45 and $0.671). Every request is 230 to 410 tokens larger with 0.9.1's tool
+  descriptions, cached after the first.
+- A new task, `status-page-layout` (a page with three visible faults, and a look at a
+  screenshot from a headless browser), passed 3/3 on Sol (61 s, $0.057), Opus 5.5 (23 s,
+  $0.067) and agy (60 s). On macOS a browser cannot start inside the command sandbox and an
+  unattended run has nobody to approve it outside, so every run checked the markup another
+  way and said no screenshot was taken.
+
 ## 30 Nov 2026 cohort, per task
 
 The previous cohort, with per-task cells and every run published in [`results/`](results/).
