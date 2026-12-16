@@ -366,7 +366,7 @@ footer a { color: var(--muted); }
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <a class="pill" href="#new"><span class="dot"></span><span id="version-label">Version 0.9.1</span><span class="tag">What's new →</span></a>
+          <a class="pill" href="#new"><span class="dot"></span><span id="version-label">Version 0.9.2</span><span class="tag">What's new →</span></a>
           <h1>The coding agent that <span class="grad">asks first</span><br><span class="soft">and costs less.</span></h1>
           <p class="lede">agenticc works in your own repositories from a terminal chat, a CLI or a Mac app. Every write and command waits for your yes, runs in the operating system's sandbox, and lands in a journal you can rewind. On the same model, it did the same graded work for <b style="color:var(--ink)">38% less</b> than the providers' own agents.</p>
 
@@ -569,20 +569,20 @@ footer a { color: var(--muted); }
   <!-- ===================== NEW ===================== -->
   <section id="new">
     <div class="wrap">
-      <p class="kicker">What's new · 0.9.1 · 13 Dec 2026</p>
-      <h2>Fewer rounds, fewer waits, fewer surprises.</h2>
-      <p class="sub-lede">0.9.1 comes from reading real sessions round by round, and removing the rounds and the seconds the agent did not need.</p>
+      <p class="kicker">What's new · 0.9.2 · 16 Dec 2026</p>
+      <h2>Linux, taken seriously.</h2>
+      <p class="sub-lede">0.9.2 comes from running agenticc on a Linux server for days: every tool on the PATH, every check, every provider, and two benchmarks.</p>
       <div class="new-grid">
-        <div class="new wide reveal"><span class="stat">One card</span><h3>A plan asks once, before anything runs</h3><p>A <code class="mono">run_plan</code> shows every step that would ask, with all its arguments, on one approval card. A no runs nothing, where steps used to ask one by one while earlier ones had already run.</p></div>
-        <div class="new reveal"><span class="stat">−11 to 19%<small>cost</small></span><h3>One kept socket for OpenAI and Codex</h3><p>Rounds of a conversation go over one WebSocket and send only what was added. A socket that fails is remembered, so rounds go straight to HTTP.</p></div>
-        <div class="new reveal"><span class="stat">1–13 s<small>a run</small></span><h3>Checks run while the model writes</h3><p>Project tests and linters start as soon as the last edit lands, and no longer restart after every edit: 15 edit rounds now run a slow suite twice, not 15 times.</p></div>
-        <div class="new reveal"><span class="stat">55 KB<small>one write</small></span><h3>Large files rewritten in one go</h3><p>A file longer than one read can now be replaced once it has been read in parts. Before, a 55 KB page cost three times its tokens and twice the time.</p></div>
-        <div class="new reveal"><span class="stat">18–25 s<small>saved a turn</small></span><h3>Huge folders no longer stall</h3><p>A folder of more than 100,000 entries that is not a Git repository starts its turn in under a second.</p></div>
-        <div class="new reveal"><span class="stat">−20%<small>steps</small></span><h3>Antigravity, warmed up</h3><p>agy starts before your first message and is shared by every model; separate reads replace batched plans: a fifth fewer steps, 10% less time.</p></div>
-        <div class="new reveal"><span class="stat">$</span><h3>Your Claude subscription shows its cost</h3><p>Turns on the Claude Code binary are priced from what it reports, and the receipt names one-hour cache writes.</p></div>
-        <div class="new reveal"><span class="stat">11 ms</span><h3>A calmer Changes panel</h3><p>Five or more windows no longer fight over file watches; the listing after <code class="mono">npm install</code> takes 11 ms where it took 235.</p></div>
+        <div class="new wide reveal"><span class="stat">Any PATH</span><h3>Your Linux tools work inside the sandbox</h3><p>Go from snap, nvm, Volta, pyenv, uv, pipx, SDKMAN, Homebrew and Nix: every folder of your <code class="mono">PATH</code> is mounted read-only with the tree its programs load from, never your home or a credential. Commands of one session share their <code class="mono">/tmp</code>, and runtimes that reserve memory up front (Deno, the JVM, the race detector) start.</p></div>
+        <div class="new reveal"><span class="stat">42/63<small>at max</small></span><h3>Terminal-Bench 4.1</h3><p>GPT 6.3 Astra at max passed 42 of the 63 CPU tasks (66.7%), one attempt each, at $2.13 a task at list price. The published Codex run scores 68.2%.</p></div>
+        <div class="new reveal"><span class="stat">−28%<small>time</small></span><h3>Faster than each model's own agent</h3><p>Against Claude Code, Codex CLI and agy on Opus 5.5, GPT 6.3 Astra and gemini-4-neon, on Linux: 117 of 117 runs passed, in 28% less time and 26% lower cost.</p></div>
+        <div class="new reveal"><span class="stat">SSE</span><h3>Legacy MCP servers connect</h3><p>A server declared <code class="mono">"type": "sse"</code> is reached over the HTTP+SSE transport of MCP 2024-11-05, as Claude Code and Codex accept it.</p></div>
+        <div class="new reveal"><span class="stat">1 command</span><h3>An API key without the desktop app</h3><p><code class="mono">agenticc auth key &lt;provider&gt;</code> stores a key on a headless install, custom endpoints included.</p></div>
+        <div class="new reveal"><span class="stat">agy</span><h3>Antigravity and Gemini CLI on Linux</h3><p>Both connections start and run on Linux, as on macOS.</p></div>
+        <div class="new reveal"><span class="stat">Honest</span><h3>Checks that need a sandbox of their own</h3><p>Tests that start a nested sandbox the host refuses are listed apart as blocked, never counted as passes; any other failure stays a failure.</p></div>
+        <div class="new reveal"><span class="stat">−3 s<small>a check</small></span><h3>Quicker checks on Linux</h3><p>Go checks no longer hash the toolchain's source tree around every run, and checks that passed on a tree are not run again on it.</p></div>
       </div>
-      <p class="note" style="margin-top:18px">Also: build caches kept within their 10 GiB disk budget behind the session, and tools callable by name without a search round. <a href="https://github.com/nakiner/agenticc-releases/releases/latest">Full release notes →</a></p>
+      <p class="note" style="margin-top:18px">Also: long reasoning replies kept whole, <code class="mono">--remote</code> on csh hosts, and many fixes to the terminal chat, the browser UI and the GitHub Action. <a href="https://github.com/nakiner/agenticc-releases/releases/latest">Full release notes →</a></p>
     </div>
   </section>
 
@@ -685,7 +685,7 @@ footer a { color: var(--muted); }
 
 <footer>
   <div class="wrap">
-    <span>agenticc <span id="foot-version">0.9.1</span> · MIT license</span>
+    <span>agenticc <span id="foot-version">0.9.2</span> · MIT license</span>
     <span><a href="https://github.com/nakiner/agenticc-releases/releases">All releases</a> · <a href="https://github.com/nakiner/agenticc-releases/releases/latest/download/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Benchmarks</a></span>
   </div>
 </footer>
@@ -942,7 +942,7 @@ footer a { color: var(--muted); }
     tracks.appendChild(row);
   });
 
-  // ---------- latest release from GitHub; the page keeps 0.9.1 without an answer ----------
+  // ---------- latest release from GitHub; the page keeps 0.9.2 without an answer ----------
   fetch('https://api.github.com/repos/nakiner/agenticc-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rel) {

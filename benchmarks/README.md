@@ -242,7 +242,7 @@ Codex CLI on Astra and Hermes were last measured in round 1 (4-5 Dec). Hermes ra
 default configuration, without its owner's skills, memories or MCP servers.
 
 **gemini-4-neon** runs through Google's Antigravity CLI (agy) in both arms: agenticc drives
-it as a model transport (`acp:agy`, agy's own tools off, every read, edit and command an
+it as a model transport (`agy:acp`, agy's own tools off, every read, edit and command an
 agenticc tool), against `agy -p` itself on its default configuration. Antigravity is a
 subscription and reports no price, so its costs are the reported tokens at the API list
 price of `gemini-4-neon` on Google's pricing page of 8 Dec 2026 ($3.00 a million input
