@@ -8,8 +8,8 @@ task is graded by a test the agent never sees, run after it exits; a task passes
 test passes. Cost is computed from the tokens each agent reported, at the model's list price.
 Time is the agent process from start to exit.
 
-There are two task sets, run on Opus 5.5, GPT 6.2 Sol, GPT 6.2 Astra and, since December,
-Gemini 4 Neon through Antigravity CLI. The seven own tasks are Go repairs from agenticc's
+There are two task sets, run on Opus 5.5, GPT 6.3 Astra and Gemini 4 Neon for 0.9.2, and on
+GPT 6.2 Sol, GPT 6.2 Astra and Hermes in earlier rounds. The seven own tasks are Go repairs from agenticc's
 history: two are small standalone functions, the other five are real bugs and one removed
 feature, worked on in agenticc's repository at the commit before the fix (about 1,500 to 3,400 files), so they look
 like everyday work in a large codebase. That repository is not public, so its code is not
@@ -230,7 +230,258 @@ Parsing a dotted key with a pathological number of parts (for example `a.a.a....
 
 </details>
 
-## Latest results (4-8 Dec 2026)
+## Latest results (15-16 Dec 2026, 0.9.2)
+
+The full cohort for 0.9.2, run on Linux (Ubuntu, 96 processors) against the agent each model
+ships with: Claude Code on Opus 5.5, Codex CLI on GPT 6.3 Astra, agy on gemini-4-neon. Each
+figure is the sum of per-task medians of three runs (seven own tasks, six held-out); passed
+runs are out of the runs that were graded. "Time" and "Cost" are agenticc against the other
+agent: -28% is 28% less. Every pair is agenticc and the other agent in the same suite run,
+on the same day, one model per CPU set (`taskset`), so the three models ran side by side.
+
+- **Build.** agenticc `1f0cbe3c`, the 0.9.2 code before its final review fixes, for every cell. The cells of
+  `workspace-resource-fencing` were run again on `03ca6a71`, below.
+- **Settings.** Medium effort everywhere, each provider's own context window.
+- **Not run for 0.9.2:** GPT 6.2 Sol and Hermes. Their latest results are in the 4-8 Dec section below;
+  GPT 6.3 Astra replaces GPT 6.2 Astra.
+- **Cost.** What the agent reported for Opus and Astra. agy reports no price, so
+  gemini-4-neon is priced from its reported tokens at the list price used on 8 Dec ($3.00 a
+  million input tokens, $0.15 cached input, $15.00 output).
+- **Network outage.** Gemini cells cut by the network outage of 15 Dec (agy
+  `loadCodeAssist: EOF` from 18:43 UTC) were moved aside unscored and run again whole; no
+  cut run is counted.
+- **The other agents' misses.** Claude Code failed one run each of
+  `summary-on-cached-conversation` and `workspace-resource-fencing`. The one agy miss
+  (`summary-on-cached-conversation`) is agy refusing the run's settings (`--effort is not
+  supported for model "gemini-4-neon"`), not a wrong answer.
+- **Where agenticc is behind**, of 39 task cells: time on Opus `workspace-resource-fencing`
+  (+6%), `semver-range-and` (+9%) and `tomli-key-parts-limit` (+7%), Astra
+  `summary-on-cached-conversation` (+24%) and gemini `toml-inline-table-comma` (+46%); cost
+  on Opus `mcp-added-tools` (+3%), `workspace-resource-fencing` (+20%) and `semver-range-and`
+  (+1%). It passes every run; no cell has fewer passes than the other agent.
+
+### By task set
+
+| Model | Task set | agenticc | Other agent | Time | Cost |
+| --- | --- | --- | --- | --- | --- |
+| Opus 5.5 | 7 own | 21/21 · 720 s · $2.81 | Claude Code 19/21 · 974 s · $2.89 | -26% | -3% |
+| Opus 5.5 | 6 held-out | 18/18 · 166 s · $0.65 | Claude Code 18/18 · 194 s · $0.82 | -15% | -20% |
+| GPT 6.3 Astra | 7 own | 21/21 · 793 s · $2.91 | Codex CLI 21/21 · 1357 s · $4.75 | -42% | -39% |
+| GPT 6.3 Astra | 6 held-out | 18/18 · 180 s · $0.71 | Codex CLI 18/18 · 234 s · $0.86 | -23% | -18% |
+| gemini-4-neon | 7 own | 21/21 · 1376 s · $4.71 | agy 20/21 · 1865 s · $6.78 | -26% | -31% |
+| gemini-4-neon | 6 held-out | 18/18 · 565 s · $1.90 | agy 18/18 · 684 s · $2.28 | -17% | -17% |
+
+### By model, all 13 tasks
+
+| Model | agenticc | Other agent | Time | Cost | New input | Cached input | Output |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Opus 5.5 | 39/39 · 885 s · $3.46 | Claude Code 37/39 · 1168 s · $3.71 | -24% | -7% | -7% | -26% | +2% |
+| GPT 6.3 Astra | 39/39 · 973 s · $3.62 | Codex CLI 39/39 · 1591 s · $5.61 | -39% | -35% | -10% | -68% | -12% |
+| gemini-4-neon | 39/39 · 1941 s · $6.61 | agy 38/39 · 2550 s · $9.06 | -24% | -27% | -35% | -51% | -3% |
+| **All three** | 117/117 · 3799 s · $13.69 | the three 114/117 · 5309 s · $18.38 | -28% | -26% | -27% | -50% | -3% |
+
+### Every task
+
+| Model | Task | agenticc | Other agent | Time | Cost |
+| --- | --- | --- | --- | --- | --- |
+| Opus 5.5 | `config-port` | 3/3 · 9 s · $0.033 | Claude Code 3/3 · 13 s · $0.058 | -30% | -43% |
+| Opus 5.5 | `local-launcher-scope` | 3/3 · 46 s · $0.168 | Claude Code 3/3 · 120 s · $0.239 | -62% | -30% |
+| Opus 5.5 | `mcp-added-tools` | 3/3 · 58 s · $0.292 | Claude Code 3/3 · 155 s · $0.284 | -63% | +3% |
+| Opus 5.5 | `strip-line-ending` | 3/3 · 7 s · $0.027 | Claude Code 3/3 · 9 s · $0.049 | -17% | -46% |
+| Opus 5.5 | `summary-on-cached-conversation` | 3/3 · 318 s · $1.062 | Claude Code 2/3 · 398 s · $1.175 | -20% | -10% |
+| Opus 5.5 | `verifier-checks-default` | 3/3 · 43 s · $0.202 | Claude Code 3/3 · 55 s · $0.226 | -23% | -11% |
+| Opus 5.5 | `workspace-resource-fencing` | 3/3 · 239 s · $1.024 | Claude Code 2/3 · 224 s · $0.854 | +6% | +20% |
+| Opus 5.5 | `pflag-count-invalid-value` | 3/3 · 15 s · $0.057 | Claude Code 3/3 · 20 s · $0.089 | -27% | -36% |
+| Opus 5.5 | `pflag-short-dash-value` | 3/3 · 21 s · $0.081 | Claude Code 3/3 · 30 s · $0.124 | -29% | -35% |
+| Opus 5.5 | `semver-range-and` | 3/3 · 46 s · $0.173 | Claude Code 3/3 · 42 s · $0.171 | +9% | +1% |
+| Opus 5.5 | `toml-eof-error-line` | 3/3 · 30 s · $0.139 | Claude Code 3/3 · 49 s · $0.207 | -38% | -33% |
+| Opus 5.5 | `toml-inline-table-comma` | 3/3 · 30 s · $0.116 | Claude Code 3/3 · 31 s · $0.127 | -3% | -9% |
+| Opus 5.5 | `tomli-key-parts-limit` | 3/3 · 23 s · $0.088 | Claude Code 3/3 · 22 s · $0.103 | +7% | -14% |
+| GPT 6.3 Astra | `config-port` | 3/3 · 14 s · $0.043 | Codex CLI 3/3 · 30 s · $0.084 | -53% | -49% |
+| GPT 6.3 Astra | `local-launcher-scope` | 3/3 · 48 s · $0.184 | Codex CLI 3/3 · 88 s · $0.284 | -45% | -35% |
+| GPT 6.3 Astra | `mcp-added-tools` | 3/3 · 63 s · $0.265 | Codex CLI 3/3 · 318 s · $0.892 | -80% | -70% |
+| GPT 6.3 Astra | `strip-line-ending` | 3/3 · 12 s · $0.037 | Codex CLI 3/3 · 26 s · $0.078 | -55% | -52% |
+| GPT 6.3 Astra | `summary-on-cached-conversation` | 3/3 · 385 s · $1.336 | Codex CLI 3/3 · 312 s · $1.486 | +24% | -10% |
+| GPT 6.3 Astra | `verifier-checks-default` | 3/3 · 45 s · $0.178 | Codex CLI 3/3 · 341 s · $0.788 | -87% | -77% |
+| GPT 6.3 Astra | `workspace-resource-fencing` | 3/3 · 226 s · $0.871 | Codex CLI 3/3 · 242 s · $1.135 | -7% | -23% |
+| GPT 6.3 Astra | `pflag-count-invalid-value` | 3/3 · 23 s · $0.071 | Codex CLI 3/3 · 38 s · $0.112 | -39% | -36% |
+| GPT 6.3 Astra | `pflag-short-dash-value` | 3/3 · 29 s · $0.100 | Codex CLI 3/3 · 37 s · $0.129 | -23% | -22% |
+| GPT 6.3 Astra | `semver-range-and` | 3/3 · 33 s · $0.142 | Codex CLI 3/3 · 42 s · $0.150 | -21% | -5% |
+| GPT 6.3 Astra | `toml-eof-error-line` | 3/3 · 40 s · $0.186 | Codex CLI 3/3 · 51 s · $0.220 | -22% | -16% |
+| GPT 6.3 Astra | `toml-inline-table-comma` | 3/3 · 32 s · $0.114 | Codex CLI 3/3 · 38 s · $0.141 | -17% | -19% |
+| GPT 6.3 Astra | `tomli-key-parts-limit` | 3/3 · 23 s · $0.096 | Codex CLI 3/3 · 28 s · $0.112 | -16% | -15% |
+| gemini-4-neon | `config-port` | 3/3 · 38 s · $0.139 | agy 3/3 · 49 s · $0.177 | -23% | -21% |
+| gemini-4-neon | `local-launcher-scope` | 3/3 · 129 s · $0.414 | agy 3/3 · 173 s · $0.680 | -25% | -39% |
+| gemini-4-neon | `mcp-added-tools` | 3/3 · 145 s · $0.497 | agy 3/3 · 188 s · $0.785 | -23% | -37% |
+| gemini-4-neon | `strip-line-ending` | 3/3 · 20 s · $0.078 | agy 3/3 · 28 s · $0.094 | -28% | -17% |
+| gemini-4-neon | `summary-on-cached-conversation` | 3/3 · 475 s · $1.616 | agy 2/3 · 677 s · $2.347 | -30% | -31% |
+| gemini-4-neon | `verifier-checks-default` | 3/3 · 137 s · $0.467 | agy 3/3 · 245 s · $0.725 | -44% | -35% |
+| gemini-4-neon | `workspace-resource-fencing` | 3/3 · 432 s · $1.493 | agy 3/3 · 505 s · $1.976 | -14% | -24% |
+| gemini-4-neon | `pflag-count-invalid-value` | 3/3 · 36 s · $0.110 | agy 3/3 · 52 s · $0.141 | -30% | -22% |
+| gemini-4-neon | `pflag-short-dash-value` | 3/3 · 68 s · $0.242 | agy 3/3 · 107 s · $0.282 | -36% | -14% |
+| gemini-4-neon | `semver-range-and` | 3/3 · 112 s · $0.397 | agy 3/3 · 138 s · $0.554 | -19% | -28% |
+| gemini-4-neon | `toml-eof-error-line` | 3/3 · 137 s · $0.486 | agy 3/3 · 178 s · $0.616 | -23% | -21% |
+| gemini-4-neon | `toml-inline-table-comma` | 3/3 · 107 s · $0.309 | agy 3/3 · 74 s · $0.322 | +46% | -4% |
+| gemini-4-neon | `tomli-key-parts-limit` | 3/3 · 104 s · $0.356 | agy 3/3 · 136 s · $0.361 | -24% | -2% |
+
+### `workspace-resource-fencing` and the nested sandbox
+
+This task's checks start agenticc's own sandbox inside the sandbox the check runs in, which
+the server's AppArmor refuses. On `1f0cbe3c` every agenticc run of it was graded as passed by
+the harness, while agenticc's own project checks said "failed": the refused nested sandbox
+was counted as a code failure. On `03ca6a71` a test whose failure names the refusal is
+listed apart as blocked ("not judged") and never as a pass. All three models, three runs
+each again:
+
+- Opus graded 3/3, median 252 s and $1.04 (on `1f0cbe3c`: 239 s and $1.02); Astra 3/3,
+  325 s and $1.15 (226 s and $0.87); gemini-4-neon 3/3, 452 s and $1.54 (432 s and $1.49);
+- the two tests that start a nested sandbox (`TestFullToolSetThroughLoop`,
+  `TestShellThroughProductionStack`) are listed as blocked;
+- the check still ends "failed" because of `TestKilledShellJournalsUnknownOutcome`, which
+  fails at once without naming the refusal. The task ships an older agenticc whose sandbox
+  probe does not see the nested refusal; the probe of 0.9.2 does, and the same test skips
+  inside a refusing sandbox. A failure that does not name the refusal is never softened.
+
+
+## Terminal-Bench 4.1 (14-16 Dec 2026)
+
+agenticc on GPT 6.3 Astra through the Harbor adapter, one attempt per task, on a Linux server (six
+trials at a time). Cost is at the API list price ($8 a million input tokens, $0.40 cached
+input, $40 output) from the tokens agenticc reported; the higher rate above 272,000 input
+tokens is left out. Agent time is the agent's own run, without image pulls and grading.
+
+| Run | Passed | Cost per task | Total cost | Cost per pass | Agent time per task | Total agent time | Input tokens | Output tokens |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **max** (as counted) | 42 of 63 (66.7%) | $2.13 (median $1.64) | $134 | $3.19 | 16.7 min (median 10.5) | 17.5 h | 60.3M (91% cached) | 1.67M |
+| high | 37 of 62 (59.7%) | $1.63 (median $1.10) | $101 | $2.73 | 14.0 min (median 7.6) | 14.4 h | 45.9M (89% cached) | 1.15M |
+
+- **Tasks.** Terminal-Bench 4.1 has 66 tasks. Three need a GPU, which our server does not
+  have, and are not run. The other 63 are, at max. The high run is of the first 62: it
+  came before `medical-claims-processing` could run. That task needs an MCP server over the
+  legacy HTTP+SSE transport, which 0.9.2 adds (`"type": "sse"`). agenticc connected and
+  loaded its 39 tools; the model passed the task's engine and reseed checks (17 of 17) and
+  got 6 of its 10 claim decisions wrong, so it scored 0.
+- **Max is two jobs.** The first max job finished 35 tasks before it was stopped; a second
+  job, on a build with the meter fixes, ran the other 27 and four of the 35 again, and the
+  later trial is counted. Three
+  passed both times; `distributed-dedup` failed the first time on an agenticc defect the
+  meter fixes removed ("context does not fit the budget after safe compaction") and passed
+  on the fixed build.
+- **Time.** `ctr-optimization` waits on purpose and takes about 290 minutes at either
+  effort; it is most of the gap between the mean and the median.
+- **High** ran on an older build, before the meter fixes, which compacted needlessly in 19 of
+  50 sessions.
+
+### By category (max)
+
+| Category | Tasks | Max passed | High passed | Max cost per task | Max time per task |
+| --- | --- | --- | --- | --- | --- |
+| Software | 18 | 12 | 9 of 18 | $2.44 | 15.3 min |
+| Science | 14 | 9 | 8 of 14 | $1.66 | 11.5 min |
+| Operations | 9 | 5 | 4 of 8 | $1.99 | 40.7 min |
+| ML | 8 | 5 | 5 of 8 | $3.52 | 14.9 min |
+| Hardware | 5 | 4 | 4 of 5 | $1.34 | 9.1 min |
+| Security | 5 | 4 | 3 of 5 | $1.46 | 9.3 min |
+| Media | 4 | 3 | 4 of 4 | $1.75 | 9.2 min |
+
+### Against the official leaderboard
+
+The leaderboard (Harbor Hub, `terminal-bench/terminal-bench` 4.1.0, updated 14 Dec 2026)
+gives each entry's accuracy with its 95% interval, the tokens and the cost of the whole
+submission. It does not give the number of trials, the time, or how cost is computed (list
+price or billed, which tokens), so its cost is not per task and is not comparable with ours
+directly. Every entry runs all 66 tasks with repeated trials.
+
+| # | Model | Agent | Effort | Accuracy | Tokens | Cost (whole submission) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Copilot Fusion | GitHub Copilot | max | 71.2% ± 2.9 | 3.3B | $2.0k |
+| 2 | GPT 6.3 Astra | Codex | max | 68.2% ± 2.1 | 1.5B | $1.7k |
+| 3 | Opus 5.5 | Claude Code | max | 65.8% ± 3.1 | 8.0B | $4.7k |
+| 3 | Fable 5.2 | Claude Code | max | 65.8% ± 2.8 | 15.7B | $16.5k |
+| 5 | Gemini 4 Carbon | Antigravity CLI | high | 64.5% ± 3.2 | 3.8B | $1.4k |
+| 6 | Sonnet 5.5 | Claude Code | max | 63.9% ± 3.0 | 19.4B | $7.3k |
+| 7 | GPT 6.2 Astra | Codex | max | 62.1% ± 2.3 | 1.1B | $1.4k |
+| 8 | GPT 6.2 Sol | Codex | max | 61.5% ± 2.8 | 1.1B | $349 |
+| 9 | Gemini 4 Neon | Antigravity CLI | xhigh | 61.2% ± 2.8 | 3.2B | $1.9k |
+| — | **GPT 6.3 Astra** | **agenticc** | **max** | **66.7%** (42/63, one attempt, about ±12) | **62.0M** | **$134** (63 tasks, one pass) |
+| — | GPT 6.3 Astra | agenticc | high | 59.7% (37/62, one attempt) | 47.1M | $101 (62 tasks, one pass) |
+
+Published elsewhere for GPT 6.3 Astra: OpenAI's launch post gives 67.3% at $4.40 a task;
+secondary reports of OpenAI's chart give high 65.5% at $2.10 a task, xhigh 64.8% at $2.72,
+medium 62.4% at $1.31 and low 49.7% at $0.68, without the harness or the number of trials.
+Artificial Analysis gives xhigh 66.7% and max 66.2% (mini-swe-agent, all 66 tasks, three
+repeats). Per task at max, agenticc is within about a point of these scores at $2.13, under
+half of the $4.40 OpenAI gives.
+
+### Every task
+
+| Task | Max | High |
+| --- | --- | --- |
+| `atrx-vep-crispr` | pass · 10.2 min · $1.74 | pass · 6.1 min · $1.03 |
+| `batched-eval-parity` | fail · 8.6 min · $1.49 | fail · 10.0 min · $2.63 |
+| `biped-contact-dynamics` | pass · 13.9 min · $1.89 | pass · 9.5 min · $1.47 |
+| `bun-sourcemap-leak` | fail · 8.5 min · $1.30 | fail · 6.9 min · $0.77 |
+| `cad-model` | pass · 4.3 min · $0.64 | pass · 3.2 min · $0.46 |
+| `cargo-flight-dispatch` | fail · 5.5 min · $0.88 | fail · 3.6 min · $0.55 |
+| `coq-block-bound` | pass · 5.1 min · $0.77 | pass · 3.6 min · $0.45 |
+| `ctr-optimization` | pass · 289.6 min · $3.45 | pass · 289.8 min · $3.55 |
+| `cumulative-layout-shift` | pass · 27.3 min · $6.54 | pass · 18.7 min · $3.36 |
+| `data-anonymization` | fail · 13.3 min · $1.64 | fail · 8.1 min · $1.04 |
+| `distributed-dedup` | pass · 20.5 min · $2.36 | pass · 22.9 min · $2.32 |
+| `embedding-drift-monitor` | pass · 6.7 min · $1.02 | pass · 3.3 min · $0.44 |
+| `fin-saccr-rwa` | pass · 10.7 min · $1.61 | pass · 7.0 min · $0.85 |
+| `foodstuff-beta-activity` | fail · 2.6 min · $0.37 | fail · 1.5 min · $0.23 |
+| `formal-crypto` | pass · 15.5 min · $2.23 | pass · 17.3 min · $2.79 |
+| `freecad-impeller` | fail · 10.3 min · $1.28 | fail · 4.2 min · $0.52 |
+| `freecad-platform-drawing` | pass · 4.0 min · $0.62 | pass · 2.9 min · $0.45 |
+| `freecad-spring-clip` | pass · 6.2 min · $0.94 | pass · 4.2 min · $0.65 |
+| `freight-dispatch-shift` | fail · 16.0 min · $2.28 | fail · 14.0 min · $2.26 |
+| `glycan-ms2-elucidation` | fail · 2.0 min · $0.35 | fail · 1.3 min · $0.21 |
+| `gsea-proteomics` | fail · 5.8 min · $0.93 | fail · 3.4 min · $0.48 |
+| `heat-pump-warranty` | pass · 4.2 min · $1.47 | pass · 2.5 min · $0.80 |
+| `hof-topology-interpenetration` | pass · 3.9 min · $1.02 | pass · 3.1 min · $0.62 |
+| `html-js-filter` | pass · 13.6 min · $1.86 | fail · 11.2 min · $1.53 |
+| `interleaved-vigenere` | fail · 7.6 min · $1.11 | fail · 6.4 min · $0.82 |
+| `intrastat-meldung` | fail · 9.4 min · $2.16 | fail · 7.1 min · $1.69 |
+| `ks-solver-cpp` | pass · 16.4 min · $2.21 | fail · 14.6 min · $1.58 |
+| `kv-live-surgery` | pass · 12.4 min · $1.95 | pass · 11.7 min · $1.85 |
+| `lake-temp-glm` | pass · 39.3 min · $5.92 | pass · 18.0 min · $2.80 |
+| `layout-config-recreation` | pass · 15.2 min · $3.51 | pass · 11.3 min · $1.92 |
+| `layout-config-recreation2` | pass · 3.7 min · $0.66 | pass · 2.3 min · $0.43 |
+| `legacy-utility-triage` | pass · 10.5 min · $2.11 | pass · 9.2 min · $1.93 |
+| `live-database-cutover` | pass · 19.4 min · $2.95 | pass · 24.3 min · $5.47 |
+| `medical-claims-processing` | fail · 11.6 min · $2.43 | — |
+| `mp-checkpoint-consolidation` | pass · 10.0 min · $1.40 | pass · 7.2 min · $0.99 |
+| `music-harmony` | fail · 13.7 min · $2.08 | pass · 10.9 min · $1.81 |
+| `mvcc-lsm-compaction` | pass · 3.2 min · $0.49 | fail · 1.5 min · $0.19 |
+| `nextjs-performance` | pass · 12.9 min · $1.92 | pass · 11.1 min · $1.37 |
+| `ontology-kg-querying` | fail · 10.5 min · $2.05 | fail · 9.4 min · $2.23 |
+| `payments-pipeline-fix` | pass · 15.3 min · $2.13 | fail · 16.7 min · $1.78 |
+| `photonic-waveguide-routing` | pass · 13.0 min · $1.44 | pass · 12.7 min · $1.21 |
+| `pretrain-shard-corruption` | pass · 5.3 min · $0.65 | pass · 4.8 min · $0.62 |
+| `production-planning` | pass · 8.5 min · $1.48 | fail · 6.0 min · $0.79 |
+| `protein-autointerp-disulfide` | fail · 14.5 min · $1.10 | fail · 15.7 min · $1.17 |
+| `react-lead-form` | fail · 15.1 min · $2.27 | fail · 12.1 min · $2.12 |
+| `retro-console-soc` | pass · 20.6 min · $3.24 | pass · 16.8 min · $2.83 |
+| `risk-scorer-replay` | pass · 8.4 min · $1.42 | pass · 5.1 min · $0.97 |
+| `roy-polymorph-cn` | fail · 2.8 min · $0.40 | fail · 0.9 min · $0.16 |
+| `rs-archive-clone` | pass · 18.0 min · $3.47 | pass · 20.2 min · $3.99 |
+| `satb-audio-transcription` | pass · 4.1 min · $0.74 | pass · 3.7 min · $0.65 |
+| `session-window-debug` | pass · 8.8 min · $1.16 | pass · 4.1 min · $0.51 |
+| `sglang-qwen-burst` | fail · 36.7 min · $12.89 | fail · 28.2 min · $9.37 |
+| `shadow-relay` | pass · 1.8 min · $0.38 | pass · 2.0 min · $0.43 |
+| `sound-change-cascade` | pass · 4.3 min · $0.78 | pass · 3.5 min · $0.61 |
+| `takens-embedding-lean` | pass · 22.4 min · $3.30 | pass · 23.2 min · $3.17 |
+| `telecom-entity-resolution` | pass · 15.7 min · $3.28 | pass · 11.8 min · $2.33 |
+| `uefi-bootkit` | pass · 8.0 min · $1.71 | pass · 4.8 min · $0.97 |
+| `vba-userform-port` | fail · 24.3 min · $4.80 | fail · 14.3 min · $2.48 |
+| `vf2-speedup-networkx` | pass · 27.3 min · $2.76 | fail · 13.7 min · $2.10 |
+| `vllm-deepseek-streaming` | fail · 37.5 min · $8.05 | fail · 21.3 min · $5.14 |
+| `vpp-loss-divergence` | pass · 5.8 min · $1.27 | pass · 4.5 min · $0.93 |
+| `wal-recovery-ordering` | fail · 9.3 min · $1.34 | fail · 4.7 min · $0.59 |
+| `wdm-design` | pass · 18.3 min · $2.43 | pass · 11.6 min · $1.67 |
+
+## 4-8 Dec 2026: the results of 0.9.1
 
 The build being released, measured in five rounds from 4 to 8 Dec 2026 with the same
 harness, tasks and settings as before: medium effort, three runs per task, both task sets,
@@ -588,8 +839,10 @@ rounds are given above as task medians and their sums.
 - Thirteen tasks, all repairs graded by a hidden test: seven from agenticc's own history,
   which agenticc may have been tuned against, and six from other projects (five Go, one
   Python). Nothing here measures greenfield work, TypeScript or very long sessions.
-- Three runs per task. In December only the Sol and agy rows ran both agents in the same
-  run; Claude Code, Codex CLI on Astra and Hermes ran three days before agenticc's round 4.
+- Three runs per task. For 0.9.2 every pair ran both agents in the same run on one Linux
+  server, the three models side by side on separate CPUs. In the 4-8 Dec rounds only the Sol
+  and agy rows did; Claude Code, Codex CLI on Astra and Hermes ran three days before agenticc's
+  round 4.
   On 30 Nov the other agents' own-task rows on Opus and Sol ran in the morning and
   agenticc's in the afternoon. Times move with the provider's speed through the day and with
   the machine's load, so compare time only within one table; costs are steadier.
