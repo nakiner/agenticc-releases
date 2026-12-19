@@ -242,9 +242,10 @@ agenticc on agy side by side; Claude Code ran in the morning and agenticc's `cla
 in the afternoon, not side by side.
 
 - **Builds.** agenticc `a6f9fd67` for Astra, agy and the Opus API key, `7035b4c7` for Opus
-  through the `claude` binary, `d02494d0` for the Gemini API key. All are on the 0.9.3 branch.
-  The cells the final review's fixes could move were run again on the shipping code
-  (`e07cf789`); see "Final reruns" below.
+  through the `claude` binary. All are on the 0.9.3 branch. The cells the final review's fixes
+  could move were run again on the shipping code (`e07cf789`); see "Final reruns" below. On
+  19 Dec the Gemini API-key lane ran again on `78f839f8`, with the Gemini 4 thinking-level
+  fix, and Opus `workspace-resource-fencing` on `17cefc24`; see "After 0.9.3" below.
 - **Settings.** Medium effort everywhere, each provider's own context window.
 - **Cost.** Opus and Astra: what the agent reported for the run (Claude Code: what the
   `claude` CLI reported). agy and Hermes on Gemini report no price, so every Gemini figure,
@@ -264,6 +265,9 @@ in the afternoon, not side by side.
   Astra `summary-on-cached-conversation` (+14%) and `semver-range-and` (+3%); Gemini
   `semver-range-and` (+1%). Cost only on Opus `workspace-resource-fencing` (+5%), where Claude
   Code passed 2 of 3. agenticc passes every run; no cell has fewer passes than the other agent.
+  The Astra `summary-on-cached-conversation` gap is agenticc's own final check, a fresh
+  `go test` of the task's `internal/loop` (66-68 s in every run), which Codex CLI does not run;
+  it stays. Opus `workspace-resource-fencing` after the 19 Dec fixes: see "After 0.9.3".
 - Tables are made from [`results/runs-18dec-0.9.3.csv`](results/runs-18dec-0.9.3.csv), one row per run.
 
 ### By task set
@@ -344,8 +348,8 @@ Tokens, sum of per-task medians (new input / cached input / output):
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Opus 5.5, API key (`anthropic:env`) | 7 own | 25/27 | 23/27 | 650 s | 65 | 185k / 2,196k / 52k | 16k | $2.23 (1 run unpriced) |
 | Opus 5.5, API key (`anthropic:env`) | 6 held-out | 18/18 | 15/18 | 161 s | 27 | 40k / 293k / 16k | 2k | $0.55 |
-| Gemini 4 Neon, API key (`gemini:env`) | 7 own | 21/21 | 15/21 | 2380 s | 112 | 758k / 9,456k / 275k | 212k | $7.88 |
-| Gemini 4 Neon, API key (`gemini:env`) | 6 held-out | 17/18 | 14/18 | 1018 s | 51 | 318k / 1,172k / 135k | 118k | $3.16 |
+| Gemini 4 Neon, API key (`gemini:env`), 19 Dec | 7 own | 21/21 | 18/21 | 1751 s (1270 s without cap waits) | 88 | 432k / 3,721k / 126k | 81k | $3.76 |
+| Gemini 4 Neon, API key (`gemini:env`), 19 Dec | 6 held-out | 7/7, 1 run a task | 6/7 | 1137 s (545 s without cap waits) | 58 | 207k / 698k / 62k | 50k | $1.66 |
 
 ### Hermes 1.0.7
 
@@ -364,11 +368,9 @@ Tokens, sum of per-task medians (new input / cached input / output):
   the first pass. Its two misses: 1 run of `summary-on-cached-conversation`, and 1 run of
   `verifier-checks-default` whose suite exited 1 before the run was priced, so it is
   unpriced; at least $7.13 was spent over all runs of that lane.
-- **Gemini API-key held-out.** 1 run of `semver-range-and` ended after 10 s on HTTP 429
-  from the key's project ("temporarily rate-limited to prevent exceeding its monthly spending
-  cap"). It is counted as failed and holds no usage. A rerun of that task the same evening,
-  not in the table, passed 1 of 3; the other two ended with provider errors whose cause was
-  not kept. The task passed 2 of 2 on the shipping build (below).
+- **Gemini API key** rows are the 19 Dec lane; see "After 0.9.3" below for what ended some of
+  its runs. The 18 Dec lane (own tasks $7.88, 2380 s; held-out $3.16, 1018 s) is in the git
+  history.
 - **Hermes 1.0.7** uses its own provider routes: `openai-codex` for Astra, the official
   `claude` plugin provider for Opus (it drives the `claude` CLI, like agenticc's
   `claude:sdk`), and `google-ai-ultra` for Gemini. It ran in suites of its own on the same
@@ -391,9 +393,42 @@ thinking budget, so the model's own default applies.
 | | workspace-resource-fencing | 1 | 1/1 | 662 s (was 656) | 32 | 230,220 / 3,902,189 / 75,922 | 51,555 (was ~56,100) | $2.415 |
 | | semver-range-and (held-out) | 2 | 2/2 | 335 s | 8 | 84,470 / 260,656 / 54,124 | – | $1.104 |
 
-"was" is the median of the Gemini API-key lane above. Gemini's $ is priced from the row's
+"was" is the median of the 18 Dec Gemini API-key lane. Gemini's $ is priced from the row's
 tokens as above. Reasoning fell 5-15% on most tasks: this model's own default thinks nearly
-as much as the 16k budget did. Times are about even.
+as much as the 16k budget did. Times are about even. The Gemini rows are superseded by the
+19 Dec lane below, which found why.
+
+### After 0.9.3 (19 Dec 2026, master)
+
+Two gaps were fixed after the release and their cells run again.
+
+- **Gemini on an API key** (`78f839f8`). Gemini 4 takes a named thinking level and answers a
+  thinking budget with HTTP 400. agenticc treated it like Gemini 2.5: at medium it sent
+  nothing, so Gemini 4 Neon thought at its own default, HIGH, while agy runs it at medium.
+  Each effort now sends a level the model takes. Own tasks against 18 Dec: cost $7.88 to
+  $3.76 (-52%), reasoning 212k to 81k tokens (-62%), time 2380 s to 1751 s as measured (-26%),
+  1270 s (-47%) without the waits below. On all 13 tasks, $5.42 against agy's $8.92 and
+  agenticc on agy's $6.25.
+- **What ended or slowed runs on the key.** Its project reached its monthly spending cap
+  during the lane. Before the cap, Google throttled it for about five minutes at a time
+  (HTTP 429, "temporarily rate-limited to prevent exceeding its monthly spending cap"); five
+  runs waited 294-526 s each, 1,904 s in all, measured from each run's journal, and the refused
+  requests cost nothing. After the cap every request was refused (HTTP 429, "exceeded its
+  monthly spending cap"): 11 held-out runs ended on it and are not counted, so the held-out
+  row has one run per task (two for `toml-inline-table-comma`). One own-task run never started
+  (the harness's warm-up check timed out on the loaded host) and was run again. Each run and
+  what ended it is in `runs-19dec.csv`.
+- **Opus `workspace-resource-fencing`** (`17cefc24`). Two fixes: the host no longer sends the
+  model back with a check failure it already sent back unchanged, and when the model's last
+  check run left a check out because an earlier failure ran first, the final verification
+  runs only that check (about 3 s) instead of all of them again (15-19 s). Three runs:
+  3/3 · 219 s · $0.869 against Claude Code's 2/3 · 212 s · $0.835 on 18 Dec (+3% time, +4%
+  cost), inside the spread of Claude Code's own runs (187-218 s, $0.742-0.860). A first rerun
+  with only the first fix gave 227 s and $0.805. The rest of the time is the model's.
+
+| Lane | Task set | Passed | Clean exit | Time | Requests | Tokens (new / cached / out) | Reasoning | $ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Opus 5.5, `claude` login | `workspace-resource-fencing` | 3/3 | 0/3 | 219 s | 20 | 79k / 1,135k / 16.6k | 6.6k | $0.869 |
 
 ### `workspace-resource-fencing` and the nested sandbox
 
@@ -414,7 +449,9 @@ every agent's cells (runs, passed runs, median time with its low and high, reque
 and median cost with its low and high; Gemini cells have no dollar figure, see "Cost"
 above), and `runs-18dec-0.9.3.csv` with every single run and its tokens: fresh input, cache
 read, cache write, output and reasoning, the cost the agent reported, and for Gemini the
-token price in `priced_usd`.
+token price in `priced_usd`. `runs-19dec.csv` holds the 19 Dec reruns after 0.9.3 (Gemini on
+its API key, Opus `workspace-resource-fencing`), with what ended a run and how long it waited
+on HTTP 429; the Gemini API-key JSON files are from that lane.
 
 ## Limits
 

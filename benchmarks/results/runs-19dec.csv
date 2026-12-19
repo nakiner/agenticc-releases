@@ -1,0 +1,44 @@
+lane,attempt,size,task,agent,model,effort,passed,internal_verification,wall_s,requests,input,cached,output,reasoning,cost_usd,build,ended_by,wait_429_s,priced_usd
+gemini-apikey-19dec-default,r1,long,local-launcher-scope,agenticc,gemini-4-neon,medium,True,verified,134.0,7,43228,118529,16205,11645,,78f839f8,,0,0.3905
+gemini-apikey-19dec-default,r1,long,summary-on-cached-conversation,agenticc,gemini-4-neon,medium,True,verified,389.7,21,120293,1342004,34854,20998,,78f839f8,,0,1.085
+gemini-apikey-19dec-default,r1,long,workspace-resource-fencing,agenticc,gemini-4-neon,medium,True,failed,391.5,25,131894,1814943,40516,25926,,78f839f8,,0,1.2757
+gemini-apikey-19dec-default,r1,medium,mcp-added-tools,agenticc,gemini-4-neon,medium,True,verified,138.6,5,45900,76621,16307,12400,,78f839f8,,0,0.3938
+gemini-apikey-19dec-default,r1,medium,verifier-checks-default,agenticc,gemini-4-neon,medium,True,verified,134.2,14,76026,408650,12051,9369,,78f839f8,,0,0.4701
+gemini-apikey-19dec-default,r1,short,config-port,agenticc,gemini-4-neon,medium,True,verified,37.3,3,12161,9233,3617,1949,,78f839f8,,0,0.0921
+gemini-apikey-19dec-default,r1,short,strip-line-ending,agenticc,gemini-4-neon,medium,True,verified,26.9,3,10682,8376,1584,1259,,78f839f8,,0,0.0571
+gemini-apikey-19dec-default,r2,long,local-launcher-scope,agenticc,gemini-4-neon,medium,True,verified,141.7,9,48657,182413,17150,10315,,78f839f8,,0,0.4306
+gemini-apikey-19dec-default,r2,long,summary-on-cached-conversation,agenticc,gemini-4-neon,medium,False,,1378.0,,,,,,,78f839f8,"harness warm-up timeout, task not started",0,
+gemini-apikey-19dec-default,r2,long,workspace-resource-fencing,agenticc,gemini-4-neon,medium,True,failed,398.8,24,122079,1494721,36287,23386,,78f839f8,,0,1.1348
+gemini-apikey-19dec-default,r2,medium,mcp-added-tools,agenticc,gemini-4-neon,medium,True,verified,150.4,11,56575,278013,17624,13782,,78f839f8,,0,0.4758
+gemini-apikey-19dec-default,r2,medium,verifier-checks-default,agenticc,gemini-4-neon,medium,True,verified,116.6,12,54650,330342,10671,8176,,78f839f8,,0,0.3736
+gemini-apikey-19dec-default,r2,short,config-port,agenticc,gemini-4-neon,medium,True,verified,33.1,4,14869,16559,3867,1839,,78f839f8,,0,0.1051
+gemini-apikey-19dec-default,r2,short,strip-line-ending,agenticc,gemini-4-neon,medium,True,verified,17.4,3,10601,8376,1448,1103,,78f839f8,,0,0.0548
+gemini-apikey-19dec-default,r3,long,local-launcher-scope,agenticc,gemini-4-neon,medium,True,verified,155.7,7,41060,108117,12659,8777,,78f839f8,,0,0.3293
+gemini-apikey-19dec-default,r3,long,summary-on-cached-conversation,agenticc,gemini-4-neon,medium,True,verified,878.1,37,145594,2202855,53531,33917,,78f839f8,,299.2,1.5702
+gemini-apikey-19dec-default,r3,long,workspace-resource-fencing,agenticc,gemini-4-neon,medium,True,failed,993.5,40,135806,1627558,41097,23423,,78f839f8,,525.9,1.268
+gemini-apikey-19dec-default,r3,medium,mcp-added-tools,agenticc,gemini-4-neon,medium,True,verified,186.9,12,67925,365981,18923,14774,,78f839f8,,0,0.5425
+gemini-apikey-19dec-default,r3,medium,verifier-checks-default,agenticc,gemini-4-neon,medium,True,verified,135.4,11,52368,281064,11905,9132,,78f839f8,,0,0.3778
+gemini-apikey-19dec-default,r3,short,config-port,agenticc,gemini-4-neon,medium,True,verified,41.3,4,15410,19489,5348,2454,,78f839f8,,0,0.1294
+gemini-apikey-19dec-default,r3,short,strip-line-ending,agenticc,gemini-4-neon,medium,True,verified,16.6,3,10661,8376,1464,1147,,78f839f8,,0,0.0552
+gemini-apikey-19dec-rerun-default,r1,long,summary-on-cached-conversation,agenticc,gemini-4-neon,medium,True,verified,871.5,26,112543,887922,32899,21409,,78f839f8,,486.4,0.9643
+gemini-apikey-19dec-heldout,r1,medium,pflag-count-invalid-value,agenticc,gemini-4-neon,medium,True,verified,321.7,12,10294,12609,2499,1378,,78f839f8,,294.1,0.0703
+gemini-apikey-19dec-heldout,r1,medium,pflag-short-dash-value,agenticc,gemini-4-neon,medium,True,verified,65.6,6,28401,73740,7032,5087,,78f839f8,,0,0.2017
+gemini-apikey-19dec-heldout,r1,medium,semver-range-and,agenticc,gemini-4-neon,medium,True,verified,422.1,14,43565,94418,17783,16003,,78f839f8,,298.2,0.4116
+gemini-apikey-19dec-heldout,r1,medium,toml-eof-error-line,agenticc,gemini-4-neon,medium,True,verified,152.5,10,53930,270172,17417,14049,,78f839f8,,0,0.4636
+gemini-apikey-19dec-heldout,r1,medium,toml-inline-table-comma,agenticc,gemini-4-neon,medium,True,verified,130.5,10,39403,179871,8883,5527,,78f839f8,,0,0.2784
+gemini-apikey-19dec-heldout,r1,medium,tomli-key-parts-limit,agenticc,gemini-4-neon,medium,True,unverified,72.3,7,33960,102492,8652,7207,,78f839f8,,0,0.247
+gemini-apikey-19dec-heldout,r2,medium,pflag-count-invalid-value,agenticc,gemini-4-neon,medium,False,,1.3,1,0,0,0,0,,78f839f8,key spending cap (HTTP 429),0,0.0
+gemini-apikey-19dec-heldout,r2,medium,pflag-short-dash-value,agenticc,gemini-4-neon,medium,False,,298.5,10,0,0,0,0,,78f839f8,key spending cap (HTTP 429),0,0.0
+gemini-apikey-19dec-heldout,r2,medium,semver-range-and,agenticc,gemini-4-neon,medium,False,,365.7,13,26087,29561,12271,12119,,78f839f8,key spending cap (HTTP 429),0,0.2668
+gemini-apikey-19dec-heldout,r2,medium,toml-eof-error-line,agenticc,gemini-4-neon,medium,False,,1.7,1,0,0,0,0,,78f839f8,key spending cap (HTTP 429),0,0.0
+gemini-apikey-19dec-heldout,r2,medium,toml-inline-table-comma,agenticc,gemini-4-neon,medium,True,verified,75.5,8,33766,108696,8844,6144,,78f839f8,,0,0.2503
+gemini-apikey-19dec-heldout,r2,medium,tomli-key-parts-limit,agenticc,gemini-4-neon,medium,False,,2.4,1,0,0,0,0,,78f839f8,key spending cap (HTTP 429),0,0.0
+gemini-apikey-19dec-heldout,r3,medium,pflag-count-invalid-value,agenticc,gemini-4-neon,medium,False,,31.8,,,,,,,78f839f8,key spending cap (HTTP 429),0,
+gemini-apikey-19dec-heldout,r3,medium,pflag-short-dash-value,agenticc,gemini-4-neon,medium,False,,21.9,,,,,,,78f839f8,key spending cap (HTTP 429),0,
+gemini-apikey-19dec-heldout,r3,medium,semver-range-and,agenticc,gemini-4-neon,medium,False,,28.2,,,,,,,78f839f8,key spending cap (HTTP 429),0,
+gemini-apikey-19dec-heldout,r3,medium,toml-eof-error-line,agenticc,gemini-4-neon,medium,False,,44.6,,,,,,,78f839f8,key spending cap (HTTP 429),0,
+gemini-apikey-19dec-heldout,r3,medium,toml-inline-table-comma,agenticc,gemini-4-neon,medium,False,,37.9,,,,,,,78f839f8,key spending cap (HTTP 429),0,
+gemini-apikey-19dec-heldout,r3,medium,tomli-key-parts-limit,agenticc,gemini-4-neon,medium,False,,34.9,,,,,,,78f839f8,key spending cap (HTTP 429),0,
+opus-sdk-19dec-default,r1,long,workspace-resource-fencing,agenticc,claude-opus-5-5,medium,True,failed,221.8,20,81323,1134926,18141,6939,0.9151,17cefc24,,0,
+opus-sdk-19dec-default,r2,long,workspace-resource-fencing,agenticc,claude-opus-5-5,medium,True,failed,217.5,20,73761,964194,16577,6643,0.8194,17cefc24,,0,
+opus-sdk-19dec-default,r3,long,workspace-resource-fencing,agenticc,claude-opus-5-5,medium,True,failed,218.8,23,78558,1209759,15641,6331,0.869,17cefc24,,0,

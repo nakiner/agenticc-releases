@@ -248,6 +248,7 @@ table.t th { text-align: left; font-weight: 600; font-size: 13px; color: var(--m
 table.t td { padding: 11px 14px 11px 0; border-top: 1px solid var(--line); white-space: nowrap; }
 table.t td.a { font-weight: 650; color: var(--ink); }
 table.t td em { font-style: normal; color: var(--faint); font-size: 13px; margin-left: 6px; }
+@media (min-width: 900px) { .table-card table.t td em { display: block; margin: 2px 0 0; } }
 table.t td .x { color: var(--lose); font-weight: 600; }
 
 /* progress */
@@ -499,7 +500,7 @@ footer a { color: var(--muted); }
             </div>
           </div>
           <svg class="dumb" id="dumb" role="img" aria-label="Per-task comparison"></svg>
-          <p class="note">Median of three runs per task, log scale. Pick the lane to compare above: its numbers are labelled, the other lanes stay faint. A blue line means agenticc was lower; an amber one, higher. Hover a row for every lane's passes, time and cost.</p>
+          <p class="note">Median of three runs per task, log scale. Pick the lane to compare above: its numbers are labelled, the other lanes stay faint; the API-key lane puts agenticc on its own API-key client against the provider's agent. A blue line means agenticc was lower; an amber one, higher. Hover a row for every lane's passes, time and cost.</p>
         </div>
       </div>
 
@@ -508,8 +509,8 @@ footer a { color: var(--muted); }
           <h3>Where agenticc was behind</h3>
           <p class="p">Of 39 model-and-task cells on 18 Dec, agenticc was slower in nine and dearer in one. Each one, as measured:</p>
           <ul>
-            <li><span class="t">workspace-resource-fencing<small>Opus 5.5</small></span><span class="r">$0.877 vs $0.835</span><span class="v"><span class="tagv level">behind</span>236 s against 212 s; Claude Code passed 2 of 3</span></li>
-            <li><span class="t">summary-on-cached-conversation<small>GPT 6.3 Astra</small></span><span class="r">$0.885 vs $1.262</span><span class="v"><span class="tagv level">slower</span>304 s against 266 s, and 30% cheaper</span></li>
+            <li><span class="t">workspace-resource-fencing<small>Opus 5.5</small></span><span class="r">$0.877 vs $0.835</span><span class="v"><span class="tagv level">behind</span>236 s against 212 s; Claude Code passed 2 of 3. Run again on 19 Dec after two fixes: 219 s and $0.869, inside the spread of Claude Code's own runs</span></li>
+            <li><span class="t">summary-on-cached-conversation<small>GPT 6.3 Astra</small></span><span class="r">$0.885 vs $1.262</span><span class="v"><span class="tagv level">slower</span>304 s against 266 s, and 30% cheaper: 67 s of it is agenticc's own test run of the changed package, which Codex CLI does not do</span></li>
             <li><span class="t">strip-line-ending<small>Opus 5.5</small></span><span class="r">$0.026 vs $0.050</span><span class="v"><span class="tagv level">slower</span>10 s against 9 s, and half the cost</span></li>
             <li><span class="t">four held-out tasks<small>Opus 5.5</small></span><span class="r">within 5%</span><span class="v"><span class="tagv level">level</span>semver-range-and, toml-eof-error-line, toml-inline-table-comma, tomli-key-parts-limit: time +0 to +5%, cost 25 to 29% lower</span></li>
             <li><span class="t">semver-range-and<small>GPT 6.3 Astra · Gemini 4 Neon</small></span><span class="r">within 3%</span><span class="v"><span class="tagv level">level</span>time +3% and +1%, cost 11% and 13% lower</span></li>
@@ -520,7 +521,7 @@ footer a { color: var(--muted); }
           <p class="p">At list price, for tasks like these 13, on <b id="calc-model" style="color:var(--ink)">Opus 5.5</b>. Your tasks will differ; the ratio is what was measured.</p>
           <div class="range"><label for="tasks">Tasks a working day</label><input type="range" id="tasks" min="1" max="60" value="20"><output id="tasks-out" for="tasks">20</output></div>
           <div class="out">
-            <div>agenticc<b id="calc-a">$0</b></div>
+            <div><span id="calc-aname">agenticc</span><b id="calc-a">$0</b></div>
             <div><span id="calc-oname">Claude Code</span><b id="calc-o">$0</b></div>
             <div class="save"><span id="calc-sl">Saved in 21 working days</span><b id="calc-s">$0</b></div>
           </div>
@@ -536,11 +537,11 @@ footer a { color: var(--muted); }
             <tr><td>Opus 5.5</td><td>6 held-out</td><td class="a">$0.57 <em>18/18 · 194 s</em></td><td>$0.84 <em>18/18 · 202 s</em></td><td>$1.04 <em>18/18 · 320 s</em></td><td>$0.55 <em>18/18 · 161 s</em></td><td>−33%</td><td>−4%</td></tr>
             <tr><td>GPT 6.3 Astra</td><td>7 own</td><td class="a">$2.20 <em>21/21 · 712 s</em></td><td>$4.53 <em>Codex CLI 21/21 · 1,459 s</em></td><td>$4.23 <em>21/21 · 1,461 s</em></td><td>–</td><td>−51%</td><td>−51%</td></tr>
             <tr><td>GPT 6.3 Astra</td><td>6 held-out</td><td class="a">$0.60 <em>18/18 · 185 s</em></td><td>$0.86 <em>18/18 · 238 s</em></td><td>$1.58 <em>18/18 · 347 s</em></td><td>–</td><td>−29%</td><td>−22%</td></tr>
-            <tr><td>Gemini 4 Neon</td><td>7 own</td><td class="a">$4.51 <em>21/21 · 1,390 s</em></td><td>$6.67 <em>Antigravity 19/21 · 2,048 s</em></td><td>$5.91 <em>21/21 · 2,005 s</em></td><td>$7.88 <em>21/21 · 2,380 s</em></td><td>−32%</td><td>−32%</td></tr>
-            <tr><td>Gemini 4 Neon</td><td>6 held-out</td><td class="a">$1.75 <em>18/18 · 546 s</em></td><td>$2.25 <em>18/18 · 629 s</em></td><td>$2.25 <em>18/18 · 680 s</em></td><td>$3.16 <em>17/18 · 1,018 s</em></td><td>−22%</td><td>−13%</td></tr>
+            <tr><td>Gemini 4 Neon</td><td>7 own</td><td class="a">$4.51 <em>21/21 · 1,390 s</em></td><td>$6.67 <em>Antigravity 19/21 · 2,048 s</em></td><td>$5.91 <em>21/21 · 2,005 s</em></td><td>$3.76 <em>21/21 · 1,270 s, 19 Dec</em></td><td>−32%</td><td>−32%</td></tr>
+            <tr><td>Gemini 4 Neon</td><td>6 held-out</td><td class="a">$1.75 <em>18/18 · 546 s</em></td><td>$2.25 <em>18/18 · 629 s</em></td><td>$2.25 <em>18/18 · 680 s</em></td><td>$1.66 <em>7/7 · 545 s, 19 Dec</em></td><td>−22%</td><td>−13%</td></tr>
           </tbody>
         </table></div>
-        <p class="note">Sums of per-task median cost; passed runs and summed median time in grey. "Own" tasks are Go repairs from agenticc's history, worked in its 1,500 to 3,400-file repository; "held-out" are six bug fixes from other open-source projects (pflag, semver, toml, tomli), graded by the test the upstream fix added. Each pair ran on 18 Dec on a Linux server, on agenticc 0.9.3's code: Astra and Gemini with both agents in the same run, Opus with Claude Code in the morning and agenticc in the afternoon. Hermes 1.0.7 ran the same day in runs of its own, so its column is indicative, not paired. The API-key column is agenticc alone on its own Anthropic and Gemini clients; Opus's own set counts the rerun of the cells cut on the first pass, and Gemini's one miss is a run the key's spending cap refused. Cost and Time compare agenticc with the provider's agent. Opus and Astra costs are what each agent reported; Antigravity reports no price, so every Gemini figure, Hermes's included, is priced from reported tokens at Gemini's API list price. Antigravity's two misses are both <code class="mono">workspace-resource-fencing</code>. The seven own tasks come from agenticc's history, so the numbers describe these tasks, not every codebase. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Prompts, tokens and raw results →</a></p>
+        <p class="note">Sums of per-task median cost; passed runs and summed median time in grey. "Own" tasks are Go repairs from agenticc's history, worked in its 1,500 to 3,400-file repository; "held-out" are six bug fixes from other open-source projects (pflag, semver, toml, tomli), graded by the test the upstream fix added. Each pair ran on 18 Dec on a Linux server, on agenticc 0.9.3's code: Astra and Gemini with both agents in the same run, Opus with Claude Code in the morning and agenticc in the afternoon. Hermes 1.0.7 ran the same day in runs of its own, so its column is indicative, not paired. The API-key column is agenticc alone on its own Anthropic and Gemini clients; Opus's own set counts the rerun of the cells cut on the first pass, and Gemini's column is the 19 Dec rerun after its thinking-level fix, its time without the waits on the key's spending-cap HTTP 429, with one held-out run a task (two of toml-inline-table-comma): the cap ended the rest. Cost and Time compare agenticc with the provider's agent. Opus and Astra costs are what each agent reported; Antigravity reports no price, so every Gemini figure, Hermes's included, is priced from reported tokens at Gemini's API list price. Antigravity's two misses are both <code class="mono">workspace-resource-fencing</code>. The seven own tasks come from agenticc's history, so the numbers describe these tasks, not every codebase. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Prompts, tokens and raw results →</a></p>
       </div>
     </div>
   </section>
@@ -564,17 +565,16 @@ footer a { color: var(--muted); }
           <p class="note">Sum of per-task medians, all 13 tasks; the large figure is agenticc against the provider's agent, the small one against Hermes. Runs passed: agenticc 117 of 117, the providers' agents 114, Hermes 116 (its miss is one Opus run of <code class="mono">workspace-resource-fencing</code>). Requests: 72 for agenticc on Astra against 136 for Hermes, 101 against 152 on Opus; on Gemini agenticc's route through Antigravity made 295 to Hermes's 177.</p>
         </div>
         <div class="panel">
-          <h3 style="font-size:18px;margin:0 0 6px;letter-spacing:-0.015em">0.9.3 on an API key, 18 Dec</h3>
-          <p class="p">agenticc's own Anthropic and Gemini clients on the owner's keys, all 13 tasks, three runs each, agenticc only.</p>
+          <h3 style="font-size:18px;margin:0 0 6px;letter-spacing:-0.015em">On an API key</h3>
+          <p class="p">agenticc's own Anthropic and Gemini clients on the owner's keys, all 13 tasks, agenticc only: Opus on 18 Dec, three runs each; Gemini on 19 Dec, after its fix.</p>
           <div class="table-scroll"><table class="t" style="margin-top:14px">
             <thead><tr><th>Model</th><th>Passed</th><th>Time</th><th>Cost</th></tr></thead>
             <tbody>
               <tr><td>Opus 5.5</td><td>43/45</td><td>811 s</td><td>$2.78 <em>1 run unpriced</em></td></tr>
-              <tr><td>Gemini 4 Neon</td><td>38/39</td><td>3,398 s</td><td>$11.04 <em>from tokens</em></td></tr>
+              <tr><td>Gemini 4 Neon</td><td>28/28</td><td>1,814 s</td><td>$5.42 <em>from tokens</em></td></tr>
             </tbody>
           </table></div>
-          <p class="note">Gemini on its API key took longer and cost more than the same model through Antigravity ($6.25, 1,936 s): it is the next thing to fix. Its one miss is a run the key's spending cap refused with HTTP 429. Opus missed one run of <code class="mono">summary-on-cached-conversation</code>, and one run ended before it was priced.</p>
-          <p class="note">On the shipping build the cells the last fixes could move ran again: 12 of 12 runs passed, the capped <code class="mono">semver-range-and</code> included. Gemini's medium effort now keeps the model's own thinking default, and reasoned 5 to 15% less on most tasks, in about the same time.</p>
+          <p class="note">On 18 Dec Gemini on its key cost $11.04 and took 3,398 s, more than through Antigravity: Gemini 4 takes a named thinking level, agenticc sent none at medium, and the model thought at its own default, HIGH. With the level sent it costs half as much and is cheaper than both Antigravity ($8.92) and agenticc through it ($6.25). Time leaves out 1,904 s five runs waited on the key's spending-cap HTTP 429; the cap then refused every request, so held-out has one run a task, two of toml-inline-table-comma. Opus missed one run of <code class="mono">summary-on-cached-conversation</code>, and one run ended before it was priced.</p>
         </div>
       </div>
     </div>
@@ -592,7 +592,7 @@ footer a { color: var(--muted); }
         <div class="new reveal"><span class="stat">More judged</span><h3>The approval judge sees more</h3><p>Inline scripts whose whole code is in the call, and ssh to hosts you named this turn, go to the judge instead of a card. After three declines in a row it pauses for the rest of the turn, not the session.</p></div>
         <div class="new reveal"><span class="stat">−34%<small>cost</small></span><h3>Cheaper than each model's own agent</h3><p>Against Claude Code, Codex CLI and agy on Opus 5.5, GPT 6.3 Astra and Gemini 4 Neon, on Linux: 117 of 117 runs passed, at 34% lower cost and in 32% less time.</p></div>
         <div class="new reveal"><span class="stat">429</span><h3>Rate limits waited out</h3><p>A 429 that names a rate limit is waited out with backoff, for up to ten minutes, and the transcript says so with the provider's words. A spent quota or billing limit stops at once.</p></div>
-        <div class="new reveal"><span class="stat">Gemini</span><h3>Medium effort thinks less</h3><p>On a Gemini API key, Vertex or a compatible server, medium effort keeps the model's own thinking default instead of a 16k-token budget.</p></div>
+        <div class="new reveal"><span class="stat">Gemini</span><h3>Gemini 4 thinks at the level asked</h3><p>On a Gemini API key, Vertex or a compatible server, Gemini 4 gets the thinking level each effort means, never a budget it refuses: on its key it cost half as much.</p></div>
         <div class="new reveal"><span class="stat">Clean</span><h3>Provider errors without your secrets</h3><p>Error text that is shown or journaled has keys, tokens, URL credentials and home paths replaced, including errors that arrive with HTTP 200.</p></div>
         <div class="new reveal"><span class="stat">64 MiB</span><h3>Lighter logs</h3><p>A background job's log is capped at 64 MiB, and the monthly maintenance pass clears an idle session's torn copies.</p></div>
       </div>
@@ -817,9 +817,12 @@ footer a { color: var(--muted); }
     { name: 'Hermes', cls: 'her', tot: [39, 39, 2686, 8.16], req: 177, tok: [1030701, 11327779, 219211],
       rows: [[3,3,80,.190],[3,3,37,.111],[3,3,266,.613],[3,3,327,.725],[3,3,169,.545],[3,3,594,1.921],[3,3,533,1.802],
              [3,3,59,.148],[3,3,91,.269],[3,3,135,.518],[3,3,174,.617],[3,3,111,.359],[3,3,109,.339]] },
-    { name: 'agenticc, API key', cls: 'key', tot: [38, 39, 3398, 11.04], req: 163, tok: [1076143, 10627341, 410096],
-      rows: [[3,3,34,.118],[3,3,28,.089],[3,3,390,1.192],[3,3,236,.848],[3,3,338,1.022],[3,3,696,2.235],[3,3,656,2.377],
-             [3,3,47,.157],[3,3,116,.328],[2,3,308,.902],[3,3,259,.888],[3,3,117,.383],[3,3,171,.506]] }
+    // 19 Dec, after the Gemini 4 thinking-level fix (docs/BENCHMARKS.md, "After 0.9.3"): seconds leave out the
+    // waits on the key's spending-cap HTTP 429 (1,904 s over five runs, from their journals); held-out has one run
+    // a task, the cap ended the rest.
+    { name: 'agenticc, API key', cls: 'key', tot: [28, 28, 1814, 5.42], req: 146, tok: [638904, 4419096, 188682], note: '19 Dec · held-out 1 run a task, 2 of one · spend-cap waits left out',
+      rows: [[3,3,37,.105],[3,3,17,.055],[3,3,150,.476],[3,3,134,.378],[3,3,142,.391],[3,3,390,1.085],[3,3,399,1.268],
+             [1,1,28,.070],[1,1,66,.202],[1,1,124,.412],[1,1,152,.464],[2,2,103,.264],[1,1,72,.247]] }
   ];
   // Published deltas [time %, cost %] from docs/BENCHMARKS.md, computed there from unrounded medians.
   var D = {
@@ -862,11 +865,18 @@ footer a { color: var(--muted); }
     });
   }
   function rel(a, b) { return Math.round((a / b - 1) * 100); }
+  // What the panel compares: agenticc on the login against the picked lane, or, for the API-key lane, agenticc on
+  // its own API-key client against the provider's agent (agenticc against itself said nothing about the others).
+  function view(m) {
+    var L = m.lanes[state.lane];
+    if (L.cls !== 'key') return { a: m.tot.a, arows: m.arows, tok: m.tok.a, req: m.req, route: m.route, L: L, published: state.lane === 0 };
+    return { a: L.tot, arows: L.rows, tok: L.tok, req: L.req, route: 'its own API-key client', L: m.lanes[0], published: false };
+  }
   // Published per-task deltas for the provider's agent; the other lanes from their medians.
   function taskDelta(m, i, isCost) {
-    var l = m.lanes[state.lane];
-    if (l.d) return l.d[i][isCost ? 1 : 0];
-    var k = isCost ? 3 : 2; return rel(m.arows[i][k], l.rows[i][k]);
+    var v = view(m);
+    if (v.published) return v.L.d[i][isCost ? 1 : 0];
+    var k = isCost ? 3 : 2; return rel(v.arows[i][k], v.L.rows[i][k]);
   }
 
   function money(v) { return v >= 1 ? '$' + v.toFixed(2) : '$' + v.toFixed(3); }
@@ -875,21 +885,21 @@ footer a { color: var(--muted); }
   function pct(v) { return (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v) + '%'; }
 
   function renderSummary(m) {
-    var a = m.tot.a, L = m.lanes[state.lane], o = L.tot;
-    var all = [a].concat(m.lanes.map(function (l) { return l.tot; }));
+    var v = view(m), a = v.a, L = v.L, o = L.tot;
+    var all = [m.tot.a].concat(m.lanes.map(function (l) { return l.tot; }));
     var max = Math.max.apply(null, all.map(function (t) { return t[3]; }));
     var bar = function (cls, name, t, note, on) {
       return '<div class="mb ' + cls + (on ? '' : ' dim') + '"><div class="row"><span>' + name + ' <small>' + t[0] + '/' + t[1] + '</small></span><b>' + money2(t[3]) + ' · ' + fmtS(t[2]) + '</b></div>' +
         '<div class="track"><i style="width:' + (t[3] / max * 100) + '%"></i></div>' + (note ? '<div class="mb-note">' + note + '</div>' : '') + '</div>';
     };
-    var dc = state.lane === 0 ? m.d.cost : rel(a[3], o[3]), dt = state.lane === 0 ? m.d.time : rel(a[2], o[2]);
-    var ta = m.tok.a, to = L.tok;
+    var dc = v.published ? m.d.cost : rel(a[3], o[3]), dt = v.published ? m.d.time : rel(a[2], o[2]);
+    var ta = v.tok, to = L.tok, picked = m.lanes[state.lane];
     var key = m.lanes.some(function (l) { return l.cls === 'key'; });
     document.getElementById('summary').innerHTML =
-      '<p class="vs">agenticc on ' + m.route + ' against ' + L.vs + ' on <b>' + m.name + '</b>, all 13 tasks</p>' +
+      '<p class="vs">agenticc on ' + v.route + ' against ' + L.vs + ' on <b>' + m.name + '</b>, all 13 tasks</p>' +
       '<div class="headline"><span class="big ' + (dc <= 0 ? 'acc' : '') + '"' + (dc > 0 ? ' style="color:var(--lose)"' : '') + '>' + pct(dc) + '</span><span class="l">cost</span></div>' +
-      '<div class="mini-bars">' + bar('a', 'agenticc', a, '', true) +
-        m.lanes.map(function (l, j) { return bar(l.cls === 'oth' ? '' : l.cls, l.name, l.tot, l.note, j === state.lane); }).join('') +
+      '<div class="mini-bars">' + bar('a', 'agenticc', m.tot.a, '', picked.cls !== 'key') +
+        m.lanes.map(function (l) { return bar(l.cls === 'oth' ? '' : l.cls, l.name, l.tot, l.note, l === picked || l === L); }).join('') +
       '</div>' +
       '<div class="deltas">' +
         '<div class="delta"><b>' + pct(dt) + '</b>time</div>' +
@@ -897,7 +907,7 @@ footer a { color: var(--muted); }
         '<div class="delta"><b>' + pct(rel(ta[0], to[0])) + '</b>new input tokens</div>' +
         '<div class="delta"><b>' + pct(rel(ta[1], to[1])) + '</b>cached input tokens</div>' +
         '<div class="delta"><b>' + pct(rel(ta[2], to[2])) + '</b>output tokens</div>' +
-        '<div class="delta"><b>' + (L.req ? pct(rel(m.req, L.req)) : '–') + '</b>requests' + (L.req ? ' <span style="color:var(--faint)">(' + m.req + ' vs ' + L.req + ')</span>' : ', not reported') + '</div>' +
+        '<div class="delta"><b>' + (L.req && v.req ? pct(rel(v.req, L.req)) : '–') + '</b>requests' + (L.req && v.req ? ' <span style="color:var(--faint)">(' + v.req + ' vs ' + L.req + ')</span>' : ', not reported') + '</div>' +
       '</div>' +
       '<p class="note">' + m.when.charAt(0).toUpperCase() + m.when.slice(1) + '. Medium effort, three runs per task. Hermes ran in runs of its own the same day' +
       (key ? '; the API-key lane is agenticc alone, on agenticc\'s own client' : '') + '.</p>';
@@ -928,7 +938,8 @@ footer a { color: var(--muted); }
     var rowH = narrow ? 62 : 34, groupH = 30, top = 24;
     var isCost = state.metric === 'cost', k = isCost ? 3 : 2;
     var lo = isCost ? 0.008 : 5, hi = isCost ? 3.2 : 1000;
-    var plotW = W - padL - padR, L = m.lanes[state.lane];
+    var v = view(m), L = v.L, A = m.lanes[state.lane].cls === 'key' ? m.lanes[state.lane] : null;
+    var plotW = W - padL - padR - (narrow ? 0 : 50);  // room for the right-hand value label
     var x = function (v) { return padL + (Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) * plotW; };
     var fv = function (v) { return isCost ? money(v) : Math.round(v) + ' s'; };
     var H = top + groupH * 2 + rowH * 13 + 8;
@@ -953,22 +964,25 @@ footer a { color: var(--muted); }
         svg.appendChild(el('text', { x: 0, y: y + 20, class: 'grp' }, i === 0 ? 'Seven own tasks' : 'Six held-out tasks'));
         y += groupH;
       }
-      var av = m.arows[i][k], lv = L.rows[i][k], diff = taskDelta(m, i, isCost), win = diff <= 0;
+      var av = v.arows[i][k], lv = L.rows[i][k], diff = taskDelta(m, i, isCost), win = diff <= 0;
       var col = win ? 'var(--win)' : 'var(--lose)';
       var g = el('g', { class: 'rowg', tabindex: 0 });
       g.appendChild(el('rect', { x: 0, y: y, width: W, height: rowH, rx: 8, class: 'rowbg' }));
       var cy = narrow ? y + 48 : y + rowH / 2;
       if (narrow) g.appendChild(el('text', { x: 4, y: y + 14, class: 'tname' }, name));
       else g.appendChild(el('text', { x: 8, y: cy + 4.5, class: 'tname' }, name));
-      m.lanes.forEach(function (l, j) { if (j !== state.lane) mark(g, l, l.rows[i][k], cy, false); });
       var x1 = x(av), x2 = x(lv);
+      // a faint lane inside the labelled span (both marks and their numbers) only clutters it; the tooltip still has it
+      var span0 = Math.min(x1, x2) - (narrow ? 9 : 14 + 7 * fv(Math.min(av, lv)).length), span1 = Math.max(x1, x2) + (narrow ? 9 : 14 + 7 * fv(Math.max(av, lv)).length);
+      m.lanes.forEach(function (l) { var fx = x(l.rows[i][k]); if (l !== L && l !== A && (fx < span0 || fx > span1)) mark(g, l, l.rows[i][k], cy, false); });
       g.appendChild(el('line', { x1: x1, x2: x2, y1: cy, y2: cy, stroke: col, 'stroke-width': 3, 'stroke-linecap': 'round', opacity: .55 }));
       mark(g, L, lv, cy, true);
-      g.appendChild(el('circle', { cx: x1, cy: cy, r: 6.5, fill: col, stroke: 'var(--surface)', 'stroke-width': 2 }));
+      if (A) g.appendChild(el('rect', { x: x1 - 6, y: cy - 6, width: 12, height: 12, rx: 2, fill: col, stroke: 'var(--surface)', 'stroke-width': 2, transform: 'rotate(45 ' + x1 + ' ' + cy + ')' }));
+      else g.appendChild(el('circle', { cx: x1, cy: cy, r: 6.5, fill: col, stroke: 'var(--surface)', 'stroke-width': 2 }));
       // the two numbers, each on the outer side of its own mark
       if (narrow) {
         var t = el('text', { x: 4, y: y + 31, class: 'dval' });
-        var s1 = el('tspan', { fill: col }, 'agenticc ' + fv(av)), s2 = el('tspan', { fill: 'var(--muted)' }, '  ·  ' + L.name + ' ' + fv(lv));
+        var s1 = el('tspan', { fill: col }, (A ? 'API key ' : 'agenticc ') + fv(av)), s2 = el('tspan', { fill: 'var(--muted)' }, '  ·  ' + L.name + ' ' + fv(lv));
         t.appendChild(s1); t.appendChild(s2); g.appendChild(t);
       } else {
         var left = av <= lv;
@@ -984,7 +998,7 @@ footer a { color: var(--muted); }
       g.addEventListener('mouseleave', hideTip);
       g.addEventListener('focus', function () { var b = g.getBoundingClientRect(); showTip({ clientX: b.left + 40, clientY: b.bottom }, html); });
       g.addEventListener('blur', hideTip);
-      g.setAttribute('aria-label', name + ': agenticc ' + fv(av) + ', ' + L.name + ' ' + fv(lv) + ', ' + pct(diff));
+      g.setAttribute('aria-label', name + ': agenticc' + (A ? ' on an API key ' : ' ') + fv(av) + ', ' + L.name + ' ' + fv(lv) + ', ' + pct(diff));
       svg.appendChild(g);
       y += rowH;
     });
@@ -995,18 +1009,19 @@ footer a { color: var(--muted); }
         : '<i style="background:var(--other)"></i>';
     };
     document.getElementById('chart-legend').innerHTML =
-      '<span><i style="background:var(--win)"></i>agenticc</span>' +
-      m.lanes.map(function (l, j) { return '<span' + (j === state.lane ? '' : ' style="opacity:.5"') + '>' + sw(l) + l.name + '</span>'; }).join('');
+      '<span' + (A ? ' style="opacity:.5"' : '') + '><i style="background:var(--win)"></i>agenticc</span>' +
+      m.lanes.map(function (l) { return '<span' + (l === L || l === A ? '' : ' style="opacity:.5"') + '>' + sw(l) + l.name + '</span>'; }).join('');
   }
 
   // monthly calculator
   var range = document.getElementById('tasks');
   function renderCalc(m) {
-    var n = +range.value, days = 21, L = m.lanes[state.lane];
+    var n = +range.value, days = 21, v = view(m), L = v.L;
     document.getElementById('tasks-out').textContent = n;
-    var a = m.tot.a[3] / 13 * n * days, o = L.tot[3] / 13 * n * days;
+    var a = v.a[3] / 13 * n * days, o = L.tot[3] / 13 * n * days;
     document.getElementById('calc-model').textContent = m.name;
-    document.getElementById('calc-oname').textContent = L.cls === 'key' ? 'agenticc, API key' : L.name;
+    document.getElementById('calc-oname').textContent = L.name;
+    document.getElementById('calc-aname').textContent = m.lanes[state.lane].cls === 'key' ? 'agenticc, API key' : 'agenticc';
     var f = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
     document.getElementById('calc-a').textContent = f(a);
     document.getElementById('calc-o').textContent = f(o);
