@@ -202,6 +202,10 @@ h2 { font-size: clamp(30px, 3.8vw, 44px); line-height: 1.06; letter-spacing: -0.
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 .dumb { width: 100%; display: block; }
 .dumb text { font-family: inherit; }
+.lane-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 16px; font-size: 13.5px; color: var(--muted); }
+.dval { font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+.rowg:hover .dval { stroke: var(--bg-2); }
+.mb.dim { opacity: .45; }
 .grp { fill: var(--faint); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .tname { fill: var(--ink); font-size: 13.5px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 .tval { font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 600; }
@@ -481,7 +485,8 @@ footer a { color: var(--muted); }
         </div>
       </div>
 
-      <div class="seg" role="group" aria-label="Model" id="model-seg" style="margin-bottom:16px"></div>
+      <div class="seg" role="group" aria-label="Model" id="model-seg" style="margin-bottom:12px"></div>
+      <div class="lane-pick"><span>Compare agenticc with</span><div class="seg small" role="group" aria-label="Compare with" id="lane-seg"></div></div>
 
       <div class="bench-grid">
         <div class="panel" id="summary"></div>
@@ -494,7 +499,7 @@ footer a { color: var(--muted); }
             </div>
           </div>
           <svg class="dumb" id="dumb" role="img" aria-label="Per-task comparison"></svg>
-          <p class="note">Median of three runs per task, log scale. A blue line means agenticc was lower; an amber one, higher. Hover a row for passes, time and cost.</p>
+          <p class="note">Median of three runs per task, log scale. Pick the lane to compare above: its numbers are labelled, the other lanes stay faint. A blue line means agenticc was lower; an amber one, higher. Hover a row for every lane's passes, time and cost.</p>
         </div>
       </div>
 
@@ -517,7 +522,7 @@ footer a { color: var(--muted); }
           <div class="out">
             <div>agenticc<b id="calc-a">$0</b></div>
             <div><span id="calc-oname">Claude Code</span><b id="calc-o">$0</b></div>
-            <div class="save">Saved in 21 working days<b id="calc-s">$0</b></div>
+            <div class="save"><span id="calc-sl">Saved in 21 working days</span><b id="calc-s">$0</b></div>
           </div>
         </div>
       </div>
@@ -789,24 +794,30 @@ footer a { color: var(--muted); }
   };
   // The other lanes of 18 Dec, not paired with agenticc's run: Hermes 1.0.7 in runs of its own, and agenticc on an
   // API key. tot: [passed, runs, seconds, $]; rows: per task [passed, runs, seconds, $], medians of the runs.
+  // How agenticc itself was connected, and token sums [new input, cached input, output] over all 13 tasks.
+  M.opus.req = 101; M.astra.req = 72; M.gemini.req = 295;
+  M.opus.route = 'the Claude login'; M.astra.route = 'the Codex login'; M.gemini.route = 'Antigravity';
+  M.opus.tok = { a: [245893, 3182674, 70313], o: [278739, 4733821, 79110] };
+  M.astra.tok = { a: [178466, 1202966, 24647], o: [233309, 5865356, 30564] };
+  M.gemini.tok = { a: [703101, 5774858, 209436], o: [1044993, 14906690, 227426] };
   M.opus.extra = [
-    { name: 'Hermes', cls: 'her', tot: [38, 39, 2118, 4.81],
+    { name: 'Hermes', cls: 'her', tot: [38, 39, 2118, 4.81], req: 152, tok: [370253, 7160284, 96131],
       rows: [[3,3,18,.040],[3,3,16,.034],[3,3,554,.460],[3,3,267,.329],[3,3,156,.388],[3,3,484,1.535],[2,3,303,.991],
              [3,3,32,.105],[3,3,45,.117],[3,3,92,.334],[3,3,48,.149],[3,3,56,.183],[3,3,47,.149]] },
-    { name: 'agenticc, API key', cls: 'key', tot: [43, 45, 811, 2.78], note: '1 run unpriced',
+    { name: 'agenticc, API key', cls: 'key', tot: [43, 45, 811, 2.78], req: 92, tok: [224996, 2489215, 68686], note: '1 run unpriced',
       rows: [[3,3,9,.027],[3,3,7,.022],[3,3,61,.238],[5,6,45,.179],[3,3,54,.169],[5,6,288,.855],[3,3,184,.738],
              [3,3,12,.040],[3,3,19,.062],[3,3,44,.147],[3,3,26,.111],[3,3,35,.107],[3,3,25,.079]] }
   ];
   M.astra.extra = [
-    { name: 'Hermes', cls: 'her', tot: [39, 39, 1808, 5.81],
+    { name: 'Hermes', cls: 'her', tot: [39, 39, 1808, 5.81], req: 136, tok: [380378, 3925631, 29499],
       rows: [[3,3,26,.134],[3,3,22,.126],[3,3,321,.656],[3,3,222,.414],[3,3,88,.355],[3,3,492,1.398],[3,3,290,1.144],
              [3,3,43,.186],[3,3,46,.201],[3,3,73,.321],[3,3,75,.362],[3,3,62,.269],[3,3,48,.241]] }
   ];
   M.gemini.extra = [
-    { name: 'Hermes', cls: 'her', tot: [39, 39, 2686, 8.16],
+    { name: 'Hermes', cls: 'her', tot: [39, 39, 2686, 8.16], req: 177, tok: [1030701, 11327779, 219211],
       rows: [[3,3,80,.190],[3,3,37,.111],[3,3,266,.613],[3,3,327,.725],[3,3,169,.545],[3,3,594,1.921],[3,3,533,1.802],
              [3,3,59,.148],[3,3,91,.269],[3,3,135,.518],[3,3,174,.617],[3,3,111,.359],[3,3,109,.339]] },
-    { name: 'agenticc, API key', cls: 'key', tot: [38, 39, 3398, 11.04],
+    { name: 'agenticc, API key', cls: 'key', tot: [38, 39, 3398, 11.04], req: 163, tok: [1076143, 10627341, 410096],
       rows: [[3,3,34,.118],[3,3,28,.089],[3,3,390,1.192],[3,3,236,.848],[3,3,338,1.022],[3,3,696,2.235],[3,3,656,2.377],
              [3,3,47,.157],[3,3,116,.328],[2,3,308,.902],[3,3,259,.888],[3,3,117,.383],[3,3,171,.506]] }
   ];
@@ -817,7 +828,17 @@ footer a { color: var(--muted); }
     gemini: [[-13,-11],[-30,-28],[-33,-25],[-50,-32],[-25,-26],[-39,-41],[-19,-29],[-21,-35],[-18,-22],[1,-13],[-18,-16],[-8,-33],[-20,-30]]
   };
   var ORDER = ['opus', 'astra', 'gemini'];
-  var state = { model: 'opus', metric: 'cost' };
+  // Every lane as [passed, runs, seconds, $] per task: agenticc first, then the lanes it can be compared with.
+  ORDER.forEach(function (k) {
+    var m = M[k];
+    m.arows = m.rows.map(function (r) { return [r[0], 3, r[1], r[2]]; });
+    m.lanes = [{ name: m.other, cls: 'oth', tot: m.tot.o, tok: m.tok.o, d: D[k], req: { opus: 122, astra: 200, gemini: 0 }[k], vs: '<b>' + m.other + '</b>',
+                 rows: m.rows.map(function (r) { return [r[3], 3, r[4], r[5]]; }) }]
+      .concat((m.extra || []).map(function (l) {
+        l.vs = l.cls === 'her' ? '<b>Hermes</b>' : 'agenticc on <b>its own API-key client</b>'; return l;
+      }));
+  });
+  var state = { model: 'opus', metric: 'cost', lane: 0 };
 
   var seg = document.getElementById('model-seg');
   ORDER.forEach(function (k) {
@@ -829,6 +850,24 @@ footer a { color: var(--muted); }
   document.querySelectorAll('#metric-seg button').forEach(function (b) {
     b.addEventListener('click', function () { state.metric = b.dataset.m; render(); });
   });
+  var laneSeg = document.getElementById('lane-seg');
+  function renderLaneSeg(m) {
+    laneSeg.innerHTML = '';
+    m.lanes.forEach(function (l, j) {
+      var b = document.createElement('button'); b.type = 'button';
+      b.textContent = l.cls === 'key' ? 'agenticc on an API key' : l.name;
+      b.setAttribute('aria-pressed', j === state.lane);
+      b.addEventListener('click', function () { state.lane = j; render(); });
+      laneSeg.appendChild(b);
+    });
+  }
+  function rel(a, b) { return Math.round((a / b - 1) * 100); }
+  // Published per-task deltas for the provider's agent; the other lanes from their medians.
+  function taskDelta(m, i, isCost) {
+    var l = m.lanes[state.lane];
+    if (l.d) return l.d[i][isCost ? 1 : 0];
+    var k = isCost ? 3 : 2; return rel(m.arows[i][k], l.rows[i][k]);
+  }
 
   function money(v) { return v >= 1 ? '$' + v.toFixed(2) : '$' + v.toFixed(3); }
   function money2(v) { return '$' + v.toFixed(2); }
@@ -836,29 +875,32 @@ footer a { color: var(--muted); }
   function pct(v) { return (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v) + '%'; }
 
   function renderSummary(m) {
-    var a = m.tot.a, o = m.tot.o, ex = m.extra || [];
-    var max = Math.max.apply(null, [a[3], o[3]].concat(ex.map(function (l) { return l.tot[3]; })));
-    var bar = function (cls, name, t, note) {
-      return '<div class="mb ' + cls + '"><div class="row"><span>' + name + ' <small>' + t[0] + '/' + t[1] + '</small></span><b>' + money2(t[3]) + ' · ' + fmtS(t[2]) + '</b></div>' +
+    var a = m.tot.a, L = m.lanes[state.lane], o = L.tot;
+    var all = [a].concat(m.lanes.map(function (l) { return l.tot; }));
+    var max = Math.max.apply(null, all.map(function (t) { return t[3]; }));
+    var bar = function (cls, name, t, note, on) {
+      return '<div class="mb ' + cls + (on ? '' : ' dim') + '"><div class="row"><span>' + name + ' <small>' + t[0] + '/' + t[1] + '</small></span><b>' + money2(t[3]) + ' · ' + fmtS(t[2]) + '</b></div>' +
         '<div class="track"><i style="width:' + (t[3] / max * 100) + '%"></i></div>' + (note ? '<div class="mb-note">' + note + '</div>' : '') + '</div>';
     };
-    var her = ex.filter(function (l) { return l.cls === 'her'; })[0];
+    var dc = state.lane === 0 ? m.d.cost : rel(a[3], o[3]), dt = state.lane === 0 ? m.d.time : rel(a[2], o[2]);
+    var ta = m.tok.a, to = L.tok;
+    var key = m.lanes.some(function (l) { return l.cls === 'key'; });
     document.getElementById('summary').innerHTML =
-      '<p class="vs">agenticc against <b>' + m.other + '</b> on <b>' + m.name + '</b>, all 13 tasks</p>' +
-      '<div class="headline"><span class="big acc">' + pct(m.d.cost) + '</span><span class="l">cost</span></div>' +
-      '<div class="mini-bars">' + bar('a', 'agenticc', a) + bar('', m.other, o) +
-        ex.map(function (l) { return bar(l.cls, l.name, l.tot, l.note); }).join('') +
+      '<p class="vs">agenticc on ' + m.route + ' against ' + L.vs + ' on <b>' + m.name + '</b>, all 13 tasks</p>' +
+      '<div class="headline"><span class="big ' + (dc <= 0 ? 'acc' : '') + '"' + (dc > 0 ? ' style="color:var(--lose)"' : '') + '>' + pct(dc) + '</span><span class="l">cost</span></div>' +
+      '<div class="mini-bars">' + bar('a', 'agenticc', a, '', true) +
+        m.lanes.map(function (l, j) { return bar(l.cls === 'oth' ? '' : l.cls, l.name, l.tot, l.note, j === state.lane); }).join('') +
       '</div>' +
       '<div class="deltas">' +
-        '<div class="delta"><b>' + pct(m.d.time) + '</b>time</div>' +
+        '<div class="delta"><b>' + pct(dt) + '</b>time</div>' +
         '<div class="delta"><b>' + a[0] + '/' + a[1] + '</b>passed <span style="color:var(--faint)">(' + o[0] + '/' + o[1] + ')</span></div>' +
-        '<div class="delta"><b>' + pct(m.d.input) + '</b>new input tokens</div>' +
-        '<div class="delta"><b>' + pct(m.d.cached) + '</b>cached input tokens</div>' +
-        (her ? '<div class="delta"><b>' + pct(Math.round((a[3] / her.tot[3] - 1) * 100)) + '</b>cost against Hermes</div>' +
-               '<div class="delta"><b>' + pct(Math.round((a[2] / her.tot[2] - 1) * 100)) + '</b>time against Hermes</div>' : '') +
+        '<div class="delta"><b>' + pct(rel(ta[0], to[0])) + '</b>new input tokens</div>' +
+        '<div class="delta"><b>' + pct(rel(ta[1], to[1])) + '</b>cached input tokens</div>' +
+        '<div class="delta"><b>' + pct(rel(ta[2], to[2])) + '</b>output tokens</div>' +
+        '<div class="delta"><b>' + (L.req ? pct(rel(m.req, L.req)) : '–') + '</b>requests' + (L.req ? ' <span style="color:var(--faint)">(' + m.req + ' vs ' + L.req + ')</span>' : ', not reported') + '</div>' +
       '</div>' +
       '<p class="note">' + m.when.charAt(0).toUpperCase() + m.when.slice(1) + '. Medium effort, three runs per task. Hermes ran in runs of its own the same day' +
-      (ex.some(function (l) { return l.cls === 'key'; }) ? '; the API-key lane is agenticc alone, on agenticc\'s own client' : '') + '.</p>';
+      (key ? '; the API-key lane is agenticc alone, on agenticc\'s own client' : '') + '.</p>';
   }
 
   var NS = 'http://www.w3.org/2000/svg';
@@ -883,11 +925,12 @@ footer a { color: var(--muted); }
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var W = svg.clientWidth || 700, narrow = W < 560;
     var labelW = narrow ? 0 : 236, valW = 58, padL = labelW + 8, padR = valW + 6;
-    var rowH = narrow ? 44 : 30, groupH = 30, top = 24;
-    var isCost = state.metric === 'cost', ai = isCost ? 2 : 1, oi = isCost ? 5 : 4;
-    var lo = isCost ? 0.008 : 5, hi = isCost ? 3 : 1000;
-    var plotW = W - padL - padR, ex = m.extra || [];
+    var rowH = narrow ? 62 : 34, groupH = 30, top = 24;
+    var isCost = state.metric === 'cost', k = isCost ? 3 : 2;
+    var lo = isCost ? 0.008 : 5, hi = isCost ? 3.2 : 1000;
+    var plotW = W - padL - padR, L = m.lanes[state.lane];
     var x = function (v) { return padL + (Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) * plotW; };
+    var fv = function (v) { return isCost ? money(v) : Math.round(v) + ' s'; };
     var H = top + groupH * 2 + rowH * 13 + 8;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('height', H);
 
@@ -897,6 +940,12 @@ footer a { color: var(--muted); }
       svg.appendChild(el('line', { x1: x(t[0]), x2: x(t[0]), y1: top - 6, y2: H - 4, class: 'gridline' }));
       svg.appendChild(el('text', { x: x(t[0]), y: 12, 'text-anchor': 'middle', class: 'axis' }, t[1]));
     });
+    var mark = function (g, l, v, cy, on) {
+      var o = on ? 1 : .28, cx = x(v);
+      if (l.cls === 'her') g.appendChild(el('circle', { cx: cx, cy: cy, r: on ? 5.5 : 4.5, fill: 'var(--surface)', stroke: 'var(--other)', 'stroke-width': 2, opacity: o }));
+      else if (l.cls === 'key') g.appendChild(el('rect', { x: cx - 5, y: cy - 5, width: 10, height: 10, rx: 2, fill: 'var(--accent-2)', opacity: o, transform: 'rotate(45 ' + cx + ' ' + cy + ')' }));
+      else g.appendChild(el('circle', { cx: cx, cy: cy, r: on ? 6 : 5, fill: 'var(--other)', opacity: o }));
+    };
 
     var y = top;
     TASKS.forEach(function (name, i) {
@@ -904,55 +953,65 @@ footer a { color: var(--muted); }
         svg.appendChild(el('text', { x: 0, y: y + 20, class: 'grp' }, i === 0 ? 'Seven own tasks' : 'Six held-out tasks'));
         y += groupH;
       }
-      var r = m.rows[i], av = r[ai], ov = r[oi], diff = D[state.model][i][isCost ? 1 : 0], win = diff < 0;
+      var av = m.arows[i][k], lv = L.rows[i][k], diff = taskDelta(m, i, isCost), win = diff <= 0;
+      var col = win ? 'var(--win)' : 'var(--lose)';
       var g = el('g', { class: 'rowg', tabindex: 0 });
       g.appendChild(el('rect', { x: 0, y: y, width: W, height: rowH, rx: 8, class: 'rowbg' }));
-      var cy = narrow ? y + 30 : y + rowH / 2;
+      var cy = narrow ? y + 48 : y + rowH / 2;
       if (narrow) g.appendChild(el('text', { x: 4, y: y + 14, class: 'tname' }, name));
       else g.appendChild(el('text', { x: 8, y: cy + 4.5, class: 'tname' }, name));
-      var x1 = x(av), x2 = x(ov);
-      g.appendChild(el('line', { x1: x1, x2: x2, y1: cy, y2: cy, stroke: win ? 'var(--win)' : 'var(--lose)', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: .55 }));
-      ex.forEach(function (l) {
-        var lv = l.rows[i][isCost ? 3 : 2];
-        if (l.cls === 'her') g.appendChild(el('circle', { cx: x(lv), cy: cy, r: 4.5, fill: 'var(--surface)', stroke: 'var(--other)', 'stroke-width': 2 }));
-        else g.appendChild(el('rect', { x: x(lv) - 4.5, y: cy - 4.5, width: 9, height: 9, rx: 2, fill: 'var(--accent-2)', transform: 'rotate(45 ' + x(lv) + ' ' + cy + ')' }));
-      });
-      g.appendChild(el('circle', { cx: x2, cy: cy, r: 5.5, fill: 'var(--other)' }));
-      g.appendChild(el('circle', { cx: x1, cy: cy, r: 6.5, fill: win ? 'var(--win)' : 'var(--lose)', stroke: 'var(--surface)', 'stroke-width': 2 }));
-      g.appendChild(el('text', { x: W - 2, y: cy + 4.5, 'text-anchor': 'end', class: 'tval', fill: win ? 'var(--win)' : 'var(--lose)' }, pct(diff)));
+      m.lanes.forEach(function (l, j) { if (j !== state.lane) mark(g, l, l.rows[i][k], cy, false); });
+      var x1 = x(av), x2 = x(lv);
+      g.appendChild(el('line', { x1: x1, x2: x2, y1: cy, y2: cy, stroke: col, 'stroke-width': 3, 'stroke-linecap': 'round', opacity: .55 }));
+      mark(g, L, lv, cy, true);
+      g.appendChild(el('circle', { cx: x1, cy: cy, r: 6.5, fill: col, stroke: 'var(--surface)', 'stroke-width': 2 }));
+      // the two numbers, each on the outer side of its own mark
+      if (narrow) {
+        var t = el('text', { x: 4, y: y + 31, class: 'dval' });
+        var s1 = el('tspan', { fill: col }, 'agenticc ' + fv(av)), s2 = el('tspan', { fill: 'var(--muted)' }, '  ·  ' + L.name + ' ' + fv(lv));
+        t.appendChild(s1); t.appendChild(s2); g.appendChild(t);
+      } else {
+        var left = av <= lv;
+        g.appendChild(el('text', { x: left ? Math.min(x1, x2) - 11 : Math.max(x1, x2) + 11, y: cy + 4, 'text-anchor': left ? 'end' : 'start', class: 'dval', fill: col }, fv(av)));
+        g.appendChild(el('text', { x: left ? Math.max(x1, x2) + 11 : Math.min(x1, x2) - 11, y: cy + 4, 'text-anchor': left ? 'start' : 'end', class: 'dval', fill: 'var(--muted)' }, fv(lv)));
+      }
+      g.appendChild(el('text', { x: W - 2, y: cy + 4.5, 'text-anchor': 'end', class: 'tval', fill: col }, pct(diff)));
+      var r = m.arows[i];
       var html = '<b>' + name + '</b> <span class="d">· ' + m.name + '</span><br>' +
-        'agenticc: ' + r[0] + '/3 · ' + r[1] + ' s · ' + money(r[2]) + '<br>' +
-        m.other + ': ' + r[3] + '/3 · ' + r[4] + ' s · ' + money(r[5]) +
-        ex.map(function (l) { var q = l.rows[i]; return '<br>' + l.name + ': ' + q[0] + '/' + q[1] + ' · ' + q[2] + ' s · ' + money(q[3]); }).join('');
+        'agenticc: ' + r[0] + '/' + r[1] + ' · ' + r[2] + ' s · ' + money(r[3]) +
+        m.lanes.map(function (l, j) { var q = l.rows[i]; return '<br>' + (j === state.lane ? '<b>' + l.name + '</b>' : l.name) + ': ' + q[0] + '/' + q[1] + ' · ' + q[2] + ' s · ' + money(q[3]); }).join('');
       g.addEventListener('mousemove', function (e) { showTip(e, html); });
       g.addEventListener('mouseleave', hideTip);
       g.addEventListener('focus', function () { var b = g.getBoundingClientRect(); showTip({ clientX: b.left + 40, clientY: b.bottom }, html); });
       g.addEventListener('blur', hideTip);
-      g.setAttribute('aria-label', name + ': agenticc ' + (isCost ? money(av) : av + ' s') + ', ' + m.other + ' ' + (isCost ? money(ov) : ov + ' s'));
+      g.setAttribute('aria-label', name + ': agenticc ' + fv(av) + ', ' + L.name + ' ' + fv(lv) + ', ' + pct(diff));
       svg.appendChild(g);
       y += rowH;
     });
 
+    var sw = function (l) {
+      return l.cls === 'her' ? '<i style="border:2px solid var(--other);background:var(--surface);box-sizing:border-box"></i>'
+        : l.cls === 'key' ? '<i style="background:var(--accent-2);border-radius:2px;transform:rotate(45deg) scale(.85)"></i>'
+        : '<i style="background:var(--other)"></i>';
+    };
     document.getElementById('chart-legend').innerHTML =
-      '<span><i style="background:var(--win)"></i>agenticc</span><span><i style="background:var(--other)"></i>' + m.other + '</span>' +
-      ex.map(function (l) {
-        return l.cls === 'her' ? '<span><i style="border:2px solid var(--other);background:var(--surface);box-sizing:border-box"></i>Hermes</span>'
-          : '<span><i style="background:var(--accent-2);border-radius:2px;transform:rotate(45deg) scale(.85)"></i>agenticc, API key</span>';
-      }).join('');
+      '<span><i style="background:var(--win)"></i>agenticc</span>' +
+      m.lanes.map(function (l, j) { return '<span' + (j === state.lane ? '' : ' style="opacity:.5"') + '>' + sw(l) + l.name + '</span>'; }).join('');
   }
 
   // monthly calculator
   var range = document.getElementById('tasks');
   function renderCalc(m) {
-    var n = +range.value, days = 21;
+    var n = +range.value, days = 21, L = m.lanes[state.lane];
     document.getElementById('tasks-out').textContent = n;
-    var a = m.tot.a[3] / 13 * n * days, o = m.tot.o[3] / 13 * n * days;
+    var a = m.tot.a[3] / 13 * n * days, o = L.tot[3] / 13 * n * days;
     document.getElementById('calc-model').textContent = m.name;
-    document.getElementById('calc-oname').textContent = m.other;
+    document.getElementById('calc-oname').textContent = L.cls === 'key' ? 'agenticc, API key' : L.name;
     var f = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
     document.getElementById('calc-a').textContent = f(a);
     document.getElementById('calc-o').textContent = f(o);
-    document.getElementById('calc-s').textContent = f(o - a);
+    document.getElementById('calc-sl').textContent = o >= a ? 'Saved in 21 working days' : 'More in 21 working days';
+    document.getElementById('calc-s').textContent = f(Math.abs(o - a));
   }
   range.addEventListener('input', function () { renderCalc(M[state.model]); });
 
@@ -960,7 +1019,8 @@ footer a { color: var(--muted); }
     var m = M[state.model];
     seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === state.model); });
     document.querySelectorAll('#metric-seg button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.m === state.metric); });
-    renderSummary(m); renderChart(m); renderCalc(m);
+    if (state.lane >= m.lanes.length) state.lane = 0;
+    renderLaneSeg(m); renderSummary(m); renderChart(m); renderCalc(m);
   }
   render();
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { renderChart(M[state.model]); }, 120); });
