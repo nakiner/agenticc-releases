@@ -188,6 +188,10 @@ h2 { font-size: clamp(30px, 3.8vw, 44px); line-height: 1.06; letter-spacing: -0.
 .mb .track { height: 10px; border-radius: 6px; background: var(--bg-2); overflow: hidden; }
 .mb .track i { display: block; height: 100%; border-radius: 6px; background: var(--other); transition: width .6s cubic-bezier(.2,.7,.2,1); }
 .mb.a .track i { background: var(--win); }
+.mb .row small { color: var(--faint); font-size: 12px; margin-left: 4px; }
+.mb.her .track i { background: transparent; box-shadow: inset 0 0 0 2px var(--other); }
+.mb.key .track i { background: var(--accent-2); }
+.mb-note { font-size: 12px; color: var(--faint); margin-top: 4px; }
 .deltas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 .delta { font-size: 13px; color: var(--muted); }
 .delta b { display: block; font-size: 22px; color: var(--ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
@@ -521,17 +525,17 @@ footer a { color: var(--muted); }
       <div class="panel table-card">
         <h3 style="font-size:18px;margin:0 0 14px;letter-spacing:-0.015em">Every set</h3>
         <div class="table-scroll"><table class="t">
-          <thead><tr><th>Model</th><th>Set</th><th>agenticc</th><th>Provider's agent</th><th>Hermes</th><th>Cost</th><th>Time</th></tr></thead>
+          <thead><tr><th>Model</th><th>Set</th><th>agenticc</th><th>Provider's agent</th><th>Hermes</th><th>agenticc on API key</th><th>Cost</th><th>Time</th></tr></thead>
           <tbody>
-            <tr><td>Opus 5.5</td><td>7 own</td><td class="a">$2.49 <em>21/21</em></td><td>$3.11 <em>Claude Code 20/21</em></td><td>$3.78 <em>20/21</em></td><td>−20%</td><td>−23%</td></tr>
-            <tr><td>Opus 5.5</td><td>6 held-out</td><td class="a">$0.57 <em>18/18</em></td><td>$0.84 <em>18/18</em></td><td>$1.04 <em>18/18</em></td><td>−33%</td><td>−4%</td></tr>
-            <tr><td>GPT 6.3 Astra</td><td>7 own</td><td class="a">$2.20 <em>21/21</em></td><td>$4.53 <em>Codex CLI 21/21</em></td><td>$4.23 <em>21/21</em></td><td>−51%</td><td>−51%</td></tr>
-            <tr><td>GPT 6.3 Astra</td><td>6 held-out</td><td class="a">$0.60 <em>18/18</em></td><td>$0.86 <em>18/18</em></td><td>$1.58 <em>18/18</em></td><td>−29%</td><td>−22%</td></tr>
-            <tr><td>Gemini 4 Neon</td><td>7 own</td><td class="a">$4.51 <em>21/21</em></td><td>$6.67 <em>Antigravity 19/21</em></td><td>$5.91 <em>21/21</em></td><td>−32%</td><td>−32%</td></tr>
-            <tr><td>Gemini 4 Neon</td><td>6 held-out</td><td class="a">$1.75 <em>18/18</em></td><td>$2.25 <em>18/18</em></td><td>$2.25 <em>18/18</em></td><td>−22%</td><td>−13%</td></tr>
+            <tr><td>Opus 5.5</td><td>7 own</td><td class="a">$2.49 <em>21/21 · 757 s</em></td><td>$3.11 <em>Claude Code 20/21 · 984 s</em></td><td>$3.78 <em>20/21 · 1,799 s</em></td><td>$2.23 <em>25/27 · 650 s, 1 unpriced</em></td><td>−20%</td><td>−23%</td></tr>
+            <tr><td>Opus 5.5</td><td>6 held-out</td><td class="a">$0.57 <em>18/18 · 194 s</em></td><td>$0.84 <em>18/18 · 202 s</em></td><td>$1.04 <em>18/18 · 320 s</em></td><td>$0.55 <em>18/18 · 161 s</em></td><td>−33%</td><td>−4%</td></tr>
+            <tr><td>GPT 6.3 Astra</td><td>7 own</td><td class="a">$2.20 <em>21/21 · 712 s</em></td><td>$4.53 <em>Codex CLI 21/21 · 1,459 s</em></td><td>$4.23 <em>21/21 · 1,461 s</em></td><td>–</td><td>−51%</td><td>−51%</td></tr>
+            <tr><td>GPT 6.3 Astra</td><td>6 held-out</td><td class="a">$0.60 <em>18/18 · 185 s</em></td><td>$0.86 <em>18/18 · 238 s</em></td><td>$1.58 <em>18/18 · 347 s</em></td><td>–</td><td>−29%</td><td>−22%</td></tr>
+            <tr><td>Gemini 4 Neon</td><td>7 own</td><td class="a">$4.51 <em>21/21 · 1,390 s</em></td><td>$6.67 <em>Antigravity 19/21 · 2,048 s</em></td><td>$5.91 <em>21/21 · 2,005 s</em></td><td>$7.88 <em>21/21 · 2,380 s</em></td><td>−32%</td><td>−32%</td></tr>
+            <tr><td>Gemini 4 Neon</td><td>6 held-out</td><td class="a">$1.75 <em>18/18 · 546 s</em></td><td>$2.25 <em>18/18 · 629 s</em></td><td>$2.25 <em>18/18 · 680 s</em></td><td>$3.16 <em>17/18 · 1,018 s</em></td><td>−22%</td><td>−13%</td></tr>
           </tbody>
         </table></div>
-        <p class="note">Sums of per-task median cost, passed runs in grey. "Own" tasks are Go repairs from agenticc's history, worked in its 1,500 to 3,400-file repository; "held-out" are six bug fixes from other open-source projects (pflag, semver, toml, tomli), graded by the test the upstream fix added. Each pair ran on 18 Dec on a Linux server, on agenticc 0.9.3's code: Astra and Gemini with both agents in the same run, Opus with Claude Code in the morning and agenticc in the afternoon. Hermes 1.0.7 ran the same day in runs of its own, so its column is indicative, not paired. Opus and Astra costs are what each agent reported; Antigravity reports no price, so every Gemini figure, Hermes's included, is priced from reported tokens at Gemini's API list price. Antigravity's two misses are both <code class="mono">workspace-resource-fencing</code>. The seven own tasks come from agenticc's history, so the numbers describe these tasks, not every codebase. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Prompts, tokens and raw results →</a></p>
+        <p class="note">Sums of per-task median cost; passed runs and summed median time in grey. "Own" tasks are Go repairs from agenticc's history, worked in its 1,500 to 3,400-file repository; "held-out" are six bug fixes from other open-source projects (pflag, semver, toml, tomli), graded by the test the upstream fix added. Each pair ran on 18 Dec on a Linux server, on agenticc 0.9.3's code: Astra and Gemini with both agents in the same run, Opus with Claude Code in the morning and agenticc in the afternoon. Hermes 1.0.7 ran the same day in runs of its own, so its column is indicative, not paired. The API-key column is agenticc alone on its own Anthropic and Gemini clients; Opus's own set counts the rerun of the cells cut on the first pass, and Gemini's one miss is a run the key's spending cap refused. Cost and Time compare agenticc with the provider's agent. Opus and Astra costs are what each agent reported; Antigravity reports no price, so every Gemini figure, Hermes's included, is priced from reported tokens at Gemini's API list price. Antigravity's two misses are both <code class="mono">workspace-resource-fencing</code>. The seven own tasks come from agenticc's history, so the numbers describe these tasks, not every codebase. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Prompts, tokens and raw results →</a></p>
       </div>
     </div>
   </section>
@@ -783,6 +787,29 @@ footer a { color: var(--muted); }
       rows: [[3,42,.130,3,49,.146],[3,19,.064,3,27,.088],[3,150,.480,3,224,.638],[3,126,.440,3,253,.644],[3,123,.406,3,164,.549],[3,448,1.378,3,734,2.337],[3,482,1.608,1,597,2.269],
              [3,36,.093,3,45,.143],[3,72,.219,3,88,.280],[3,128,.434,3,127,.501],[3,143,.502,3,174,.599],[3,84,.247,3,91,.368],[3,83,.250,3,104,.359]] }
   };
+  // The other lanes of 18 Dec, not paired with agenticc's run: Hermes 1.0.7 in runs of its own, and agenticc on an
+  // API key. tot: [passed, runs, seconds, $]; rows: per task [passed, runs, seconds, $], medians of the runs.
+  M.opus.extra = [
+    { name: 'Hermes', cls: 'her', tot: [38, 39, 2118, 4.81],
+      rows: [[3,3,18,.040],[3,3,16,.034],[3,3,554,.460],[3,3,267,.329],[3,3,156,.388],[3,3,484,1.535],[2,3,303,.991],
+             [3,3,32,.105],[3,3,45,.117],[3,3,92,.334],[3,3,48,.149],[3,3,56,.183],[3,3,47,.149]] },
+    { name: 'agenticc, API key', cls: 'key', tot: [43, 45, 811, 2.78], note: '1 run unpriced',
+      rows: [[3,3,9,.027],[3,3,7,.022],[3,3,61,.238],[5,6,45,.179],[3,3,54,.169],[5,6,288,.855],[3,3,184,.738],
+             [3,3,12,.040],[3,3,19,.062],[3,3,44,.147],[3,3,26,.111],[3,3,35,.107],[3,3,25,.079]] }
+  ];
+  M.astra.extra = [
+    { name: 'Hermes', cls: 'her', tot: [39, 39, 1808, 5.81],
+      rows: [[3,3,26,.134],[3,3,22,.126],[3,3,321,.656],[3,3,222,.414],[3,3,88,.355],[3,3,492,1.398],[3,3,290,1.144],
+             [3,3,43,.186],[3,3,46,.201],[3,3,73,.321],[3,3,75,.362],[3,3,62,.269],[3,3,48,.241]] }
+  ];
+  M.gemini.extra = [
+    { name: 'Hermes', cls: 'her', tot: [39, 39, 2686, 8.16],
+      rows: [[3,3,80,.190],[3,3,37,.111],[3,3,266,.613],[3,3,327,.725],[3,3,169,.545],[3,3,594,1.921],[3,3,533,1.802],
+             [3,3,59,.148],[3,3,91,.269],[3,3,135,.518],[3,3,174,.617],[3,3,111,.359],[3,3,109,.339]] },
+    { name: 'agenticc, API key', cls: 'key', tot: [38, 39, 3398, 11.04],
+      rows: [[3,3,34,.118],[3,3,28,.089],[3,3,390,1.192],[3,3,236,.848],[3,3,338,1.022],[3,3,696,2.235],[3,3,656,2.377],
+             [3,3,47,.157],[3,3,116,.328],[2,3,308,.902],[3,3,259,.888],[3,3,117,.383],[3,3,171,.506]] }
+  ];
   // Published deltas [time %, cost %] from docs/BENCHMARKS.md, computed there from unrounded medians.
   var D = {
     opus:   [[-6,-41],[12,-48],[-64,-27],[-15,-27],[-37,-23],[-20,-30],[11,5],[-14,-50],[-32,-51],[3,-29],[2,-25],[0,-25],[5,-28]],
@@ -809,21 +836,29 @@ footer a { color: var(--muted); }
   function pct(v) { return (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v) + '%'; }
 
   function renderSummary(m) {
-    var a = m.tot.a, o = m.tot.o, max = Math.max(a[3], o[3]);
+    var a = m.tot.a, o = m.tot.o, ex = m.extra || [];
+    var max = Math.max.apply(null, [a[3], o[3]].concat(ex.map(function (l) { return l.tot[3]; })));
+    var bar = function (cls, name, t, note) {
+      return '<div class="mb ' + cls + '"><div class="row"><span>' + name + ' <small>' + t[0] + '/' + t[1] + '</small></span><b>' + money2(t[3]) + ' · ' + fmtS(t[2]) + '</b></div>' +
+        '<div class="track"><i style="width:' + (t[3] / max * 100) + '%"></i></div>' + (note ? '<div class="mb-note">' + note + '</div>' : '') + '</div>';
+    };
+    var her = ex.filter(function (l) { return l.cls === 'her'; })[0];
     document.getElementById('summary').innerHTML =
       '<p class="vs">agenticc against <b>' + m.other + '</b> on <b>' + m.name + '</b>, all 13 tasks</p>' +
       '<div class="headline"><span class="big acc">' + pct(m.d.cost) + '</span><span class="l">cost</span></div>' +
-      '<div class="mini-bars">' +
-        '<div class="mb a"><div class="row"><span>agenticc</span><b>' + money2(a[3]) + ' · ' + fmtS(a[2]) + '</b></div><div class="track"><i style="width:' + (a[3] / max * 100) + '%"></i></div></div>' +
-        '<div class="mb"><div class="row"><span>' + m.other + '</span><b>' + money2(o[3]) + ' · ' + fmtS(o[2]) + '</b></div><div class="track"><i style="width:' + (o[3] / max * 100) + '%"></i></div></div>' +
+      '<div class="mini-bars">' + bar('a', 'agenticc', a) + bar('', m.other, o) +
+        ex.map(function (l) { return bar(l.cls, l.name, l.tot, l.note); }).join('') +
       '</div>' +
       '<div class="deltas">' +
         '<div class="delta"><b>' + pct(m.d.time) + '</b>time</div>' +
         '<div class="delta"><b>' + a[0] + '/' + a[1] + '</b>passed <span style="color:var(--faint)">(' + o[0] + '/' + o[1] + ')</span></div>' +
         '<div class="delta"><b>' + pct(m.d.input) + '</b>new input tokens</div>' +
         '<div class="delta"><b>' + pct(m.d.cached) + '</b>cached input tokens</div>' +
+        (her ? '<div class="delta"><b>' + pct(Math.round((a[3] / her.tot[3] - 1) * 100)) + '</b>cost against Hermes</div>' +
+               '<div class="delta"><b>' + pct(Math.round((a[2] / her.tot[2] - 1) * 100)) + '</b>time against Hermes</div>' : '') +
       '</div>' +
-      '<p class="note">' + m.when.charAt(0).toUpperCase() + m.when.slice(1) + '. Medium effort, three runs per task.</p>';
+      '<p class="note">' + m.when.charAt(0).toUpperCase() + m.when.slice(1) + '. Medium effort, three runs per task. Hermes ran in runs of its own the same day' +
+      (ex.some(function (l) { return l.cls === 'key'; }) ? '; the API-key lane is agenticc alone, on agenticc\'s own client' : '') + '.</p>';
   }
 
   var NS = 'http://www.w3.org/2000/svg';
@@ -851,7 +886,7 @@ footer a { color: var(--muted); }
     var rowH = narrow ? 44 : 30, groupH = 30, top = 24;
     var isCost = state.metric === 'cost', ai = isCost ? 2 : 1, oi = isCost ? 5 : 4;
     var lo = isCost ? 0.008 : 5, hi = isCost ? 3 : 1000;
-    var plotW = W - padL - padR;
+    var plotW = W - padL - padR, ex = m.extra || [];
     var x = function (v) { return padL + (Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) * plotW; };
     var H = top + groupH * 2 + rowH * 13 + 8;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('height', H);
@@ -877,12 +912,18 @@ footer a { color: var(--muted); }
       else g.appendChild(el('text', { x: 8, y: cy + 4.5, class: 'tname' }, name));
       var x1 = x(av), x2 = x(ov);
       g.appendChild(el('line', { x1: x1, x2: x2, y1: cy, y2: cy, stroke: win ? 'var(--win)' : 'var(--lose)', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: .55 }));
+      ex.forEach(function (l) {
+        var lv = l.rows[i][isCost ? 3 : 2];
+        if (l.cls === 'her') g.appendChild(el('circle', { cx: x(lv), cy: cy, r: 4.5, fill: 'var(--surface)', stroke: 'var(--other)', 'stroke-width': 2 }));
+        else g.appendChild(el('rect', { x: x(lv) - 4.5, y: cy - 4.5, width: 9, height: 9, rx: 2, fill: 'var(--accent-2)', transform: 'rotate(45 ' + x(lv) + ' ' + cy + ')' }));
+      });
       g.appendChild(el('circle', { cx: x2, cy: cy, r: 5.5, fill: 'var(--other)' }));
       g.appendChild(el('circle', { cx: x1, cy: cy, r: 6.5, fill: win ? 'var(--win)' : 'var(--lose)', stroke: 'var(--surface)', 'stroke-width': 2 }));
       g.appendChild(el('text', { x: W - 2, y: cy + 4.5, 'text-anchor': 'end', class: 'tval', fill: win ? 'var(--win)' : 'var(--lose)' }, pct(diff)));
       var html = '<b>' + name + '</b> <span class="d">· ' + m.name + '</span><br>' +
         'agenticc: ' + r[0] + '/3 · ' + r[1] + ' s · ' + money(r[2]) + '<br>' +
-        m.other + ': ' + r[3] + '/3 · ' + r[4] + ' s · ' + money(r[5]);
+        m.other + ': ' + r[3] + '/3 · ' + r[4] + ' s · ' + money(r[5]) +
+        ex.map(function (l) { var q = l.rows[i]; return '<br>' + l.name + ': ' + q[0] + '/' + q[1] + ' · ' + q[2] + ' s · ' + money(q[3]); }).join('');
       g.addEventListener('mousemove', function (e) { showTip(e, html); });
       g.addEventListener('mouseleave', hideTip);
       g.addEventListener('focus', function () { var b = g.getBoundingClientRect(); showTip({ clientX: b.left + 40, clientY: b.bottom }, html); });
@@ -893,7 +934,11 @@ footer a { color: var(--muted); }
     });
 
     document.getElementById('chart-legend').innerHTML =
-      '<span><i style="background:var(--win)"></i>agenticc</span><span><i style="background:var(--other)"></i>' + m.other + '</span>';
+      '<span><i style="background:var(--win)"></i>agenticc</span><span><i style="background:var(--other)"></i>' + m.other + '</span>' +
+      ex.map(function (l) {
+        return l.cls === 'her' ? '<span><i style="border:2px solid var(--other);background:var(--surface);box-sizing:border-box"></i>Hermes</span>'
+          : '<span><i style="background:var(--accent-2);border-radius:2px;transform:rotate(45deg) scale(.85)"></i>agenticc, API key</span>';
+      }).join('');
   }
 
   // monthly calculator
