@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>agenticc — the coding agent that asks first, and costs less</title>
-<meta name="description" content="agenticc is a coding agent for your own repositories: a terminal chat, a CLI and a macOS app. It asks before it writes or runs anything, sandboxes every command and journals every step. On 13 graded repair tasks it cost 34% less than the providers' own agents.">
+<meta name="description" content="agenticc is a coding agent for your own repositories: a terminal chat, a CLI and a macOS app. It asks before it writes or runs anything, sandboxes every command and journals every step. On 13 graded repair tasks it cost 31% less than the providers' own agents.">
 <meta name="theme-color" content="#0b0c0f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0c0f'/%3E%3Cpath d='M9 11l6 5-6 5' stroke='%237c9bff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23282C34'/%3E%3Cpath d='M7.25 10.6 12.56 16 7.25 21.4' stroke='%2361AFEF' stroke-width='2.75' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='17.5' cy='20.75' r='1.7' fill='%23C678DD'/%3E%3Ccircle cx='21.9' cy='20.75' r='1.7' fill='%2398C379'/%3E%3Ccircle cx='26.25' cy='20.75' r='1.7' fill='%23E5C07B'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root {
   --bg: #f7f7f5; --bg-2: #efefec; --surface: #ffffff; --ink: #121317; --muted: #555a64; --faint: #858a94;
@@ -50,8 +51,8 @@ code, pre, .mono { font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, 
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 680; letter-spacing: -0.015em; color: var(--ink); font-size: 17px; }
 .brand:hover { text-decoration: none; }
-.mark { width: 28px; height: 28px; border-radius: 8px; background: var(--term-bg); display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
-.mark svg { width: 18px; height: 18px; }
+.mark { width: 28px; height: 28px; border-radius: 8px; background: #282C34; display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+.mark svg { width: 28px; height: 28px; }
 .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14.5px; }
 .nav-links a { color: var(--muted); }
 .nav-links a:hover { color: var(--ink); text-decoration: none; }
@@ -358,7 +359,7 @@ footer a { color: var(--muted); }
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="brand" href="#top">
-      <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 11l6 5-6 5" stroke="#7c9bff" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7.25 10.6 12.56 16 7.25 21.4" stroke="#61AFEF" stroke-width="2.75" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17.5" cy="20.75" r="1.7" fill="#C678DD"/><circle cx="21.9" cy="20.75" r="1.7" fill="#98C379"/><circle cx="26.25" cy="20.75" r="1.7" fill="#E5C07B"/></svg></span>
       agenticc
     </a>
     <nav class="nav-links" aria-label="Sections">
@@ -376,9 +377,9 @@ footer a { color: var(--muted); }
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <a class="pill" href="#new"><span class="dot"></span><span id="version-label">Version 0.9.3</span><span class="tag">What's new →</span></a>
+          <a class="pill" href="#new"><span class="dot"></span><span id="version-label">Version 0.9.4</span><span class="tag">What's new →</span></a>
           <h1>The coding agent that <span class="grad">asks first</span><br><span class="soft">and costs less.</span></h1>
-          <p class="lede">agenticc works in your own repositories from a terminal chat, a CLI or a Mac app. Every write and command waits for your yes, runs in the operating system's sandbox, and lands in a journal you can rewind. On the same model, it did the same graded work for <b style="color:var(--ink)">34% less</b> than the providers' own agents.</p>
+          <p class="lede">agenticc works in your own repositories from a terminal chat, a CLI or a Mac app. Every write and command waits for your yes, runs in the operating system's sandbox, and lands in a journal you can rewind. On the same model, it did the same graded work for <b style="color:var(--ink)">31% less</b> than the providers' own agents.</p>
 
           <div class="install-box" id="get">
             <div class="tabs" role="tablist" aria-label="Install">
@@ -396,18 +397,19 @@ footer a { color: var(--muted); }
               <div class="mac-row">
                 <a class="btn primary" id="dmg-link" href="https://github.com/nakiner/agenticc-releases/releases/latest">
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.54 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.24 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.41 1.2-2.47-.03-.01-2.3-.88-2.3-3.5zM14.2 6.12c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.64-1.05 1.67-.92 2.66.97.07 1.96-.49 2.56-1.21z"/></svg>
-                  Download for Mac <span class="sub" id="dmg-sub">.dmg</span>
+                  Download for Mac <span class="sub" id="dmg-sub">Apple silicon</span>
                 </a>
+                <a class="btn" id="dmg-link-intel" href="https://github.com/nakiner/agenticc-releases/releases/latest">Intel Mac <span class="sub" id="dmg-sub-intel">.dmg</span></a>
                 <a class="btn" href="https://github.com/nakiner/agenticc-releases/releases/latest">Release notes</a>
               </div>
-              <p class="pane-note">macOS 13 or later. Signed with a Developer ID, notarized by Apple, updates itself.</p>
+              <p class="pane-note">macOS 13 or later, one app for Apple silicon (M1 and later) and one for Intel. Signed with a Developer ID, notarized by Apple, updates itself.</p>
             </div>
           </div>
         </div>
 
         <div>
           <div class="term" aria-label="An example agenticc turn">
-            <div class="term-top" aria-hidden="true"><i></i><i></i><i></i><span>~/task</span><span class="model">Opus 5.5</span></div>
+            <div class="term-top" aria-hidden="true"><i></i><i></i><i></i><span>~/task</span><span class="model">Opus 5.6</span></div>
             <div class="term-body" id="term">
               <div class="ln you"><b>›</b>Fix StripLineEnding: remove exactly one trailing "\r\n" or "\n".</div>
               <div class="ln tool"><span class="k">read</span> solution.go <span class="dim">· 1 of 1 file</span></div>
@@ -426,21 +428,21 @@ footer a { color: var(--muted); }
               <div class="ln dim">journal · turn 1 recorded · rewind available</div>
               <div class="ln receipt">
                 <div><small>passed</small><b>3 / 3 runs</b></div>
-                <div><small>time</small><b>10 s</b></div>
-                <div><small>cost</small><b>$0.026</b></div>
-                <div><small>Claude Code</small><b class="dim" style="color:#9aa0ad">$0.050</b></div>
+                <div><small>time</small><b>7 s</b></div>
+                <div><small>cost</small><b>$0.031</b></div>
+                <div><small>Claude Code</small><b class="dim" style="color:#9aa0ad">$0.074</b></div>
               </div>
               <div class="ln" id="caretline"><span class="you"><b>›</b></span><span class="caret"></span></div>
             </div>
           </div>
-          <p class="term-foot">The receipt is the measured median of <code class="mono">strip-line-ending</code> on Opus 5.5.</p>
+          <p class="term-foot">The receipt is the measured median of <code class="mono">strip-line-ending</code> on Opus 5.6.</p>
         </div>
       </div>
 
       <div class="proof reveal">
-        <div><span class="big acc">−34%</span><p>cost against Claude Code, Codex CLI and Antigravity CLI on the same models: $12.11 against $18.26</p></div>
-        <div><span class="big">−32%</span><p>time on the same 13 tasks: 3,784 s against 5,560 s, summed over three models</p></div>
-        <div><span class="big">117<small>/117</small></span><p>runs passed a hidden test the agent never saw. The others passed 114.</p></div>
+        <div><span class="big acc">−31%</span><p>cost against Claude Code, Codex CLI and Antigravity CLI on the same models: $14.16 against $20.56</p></div>
+        <div><span class="big">−41%</span><p>time on the same 13 tasks: 3,823 s against 6,451 s, summed over three models</p></div>
+        <div><span class="big">117<small>/117</small></span><p>runs passed a hidden test the agent never saw. The others passed 116.</p></div>
         <div><span class="big">6<small>/6</small></span><p>task sets cheaper and faster than the provider's own agent, on three models</p></div>
       </div>
     </div>
@@ -480,7 +482,7 @@ footer a { color: var(--muted); }
     <div class="wrap">
       <div class="bench-head">
         <div>
-          <p class="kicker">Benchmarks · 0.9.3 · 18 Dec 2026</p>
+          <p class="kicker">Benchmarks · 0.9.4 · 22 Dec 2026</p>
           <h2>Same model, same account. Less spent.</h2>
           <p class="sub-lede" style="margin-bottom:0">13 repair tasks, each graded by a hidden test in an offline container, three runs each. agenticc against the agent each provider makes for its own models, on the same day on a Linux server.</p>
         </div>
@@ -507,18 +509,20 @@ footer a { color: var(--muted); }
       <div class="honest">
         <div class="panel">
           <h3>Where agenticc was behind</h3>
-          <p class="p">Of 39 model-and-task cells on 18 Dec, agenticc was slower in nine and dearer in one. Each one, as measured:</p>
+          <p class="p">Of 39 model-and-task cells, agenticc was slower in seven and dearer in none. Each one, as measured:</p>
           <ul>
-            <li><span class="t">workspace-resource-fencing<small>Opus 5.5</small></span><span class="r">$0.877 vs $0.835</span><span class="v"><span class="tagv level">behind</span>236 s against 212 s; Claude Code passed 2 of 3. Run again on 19 Dec after two fixes: 219 s and $0.869, inside the spread of Claude Code's own runs</span></li>
-            <li><span class="t">summary-on-cached-conversation<small>GPT 6.3 Astra</small></span><span class="r">$0.885 vs $1.262</span><span class="v"><span class="tagv level">slower</span>304 s against 266 s, and 30% cheaper: 67 s of it is agenticc's own test run of the changed package, which Codex CLI does not do</span></li>
-            <li><span class="t">strip-line-ending<small>Opus 5.5</small></span><span class="r">$0.026 vs $0.050</span><span class="v"><span class="tagv level">slower</span>10 s against 9 s, and half the cost</span></li>
-            <li><span class="t">four held-out tasks<small>Opus 5.5</small></span><span class="r">within 5%</span><span class="v"><span class="tagv level">level</span>semver-range-and, toml-eof-error-line, toml-inline-table-comma, tomli-key-parts-limit: time +0 to +5%, cost 25 to 29% lower</span></li>
-            <li><span class="t">semver-range-and<small>GPT 6.3 Astra · Gemini 4 Neon</small></span><span class="r">within 3%</span><span class="v"><span class="tagv level">level</span>time +3% and +1%, cost 11% and 13% lower</span></li>
+            <li><span class="t">workspace-resource-fencing<small>GPT 6.3 Astra</small></span><span class="r">$0.704 vs $1.008</span><span class="v"><span class="tagv level">level</span>211 s against 210 s, and 30% cheaper</span></li>
+            <li><span class="t">config-port<small>Opus 5.6</small></span><span class="r">$0.073 vs $0.113</span><span class="v"><span class="tagv level">slower</span>19 s against 19 s, and 35% cheaper</span></li>
+            <li><span class="t">strip-line-ending<small>Opus 5.6</small></span><span class="r">$0.031 vs $0.074</span><span class="v"><span class="tagv level">slower</span>7 s against 6 s, and 58% cheaper</span></li>
+            <li><span class="t">workspace-resource-fencing<small>Opus 5.6</small></span><span class="r">$1.129 vs $1.139</span><span class="v"><span class="tagv level">slower</span>221 s against 211 s, and 1% cheaper</span></li>
+            <li><span class="t">pflag-short-dash-value<small>Opus 5.6</small></span><span class="r">$0.147 vs $0.167</span><span class="v"><span class="tagv level">slower</span>23 s against 21 s, and 12% cheaper</span></li>
+            <li><span class="t">tomli-key-parts-limit<small>Opus 5.6</small></span><span class="r">$0.128 vs $0.210</span><span class="v"><span class="tagv level">slower</span>17 s against 15 s, and 39% cheaper</span></li>
+            <li><span class="t">semver-range-and<small>Gemini 4 Neon</small></span><span class="r">$0.413 vs $0.457</span><span class="v"><span class="tagv level">slower</span>136 s against 131 s, and 10% cheaper</span></li>
 </ul>
         </div>
         <div class="panel calc">
           <h3>What it means for a month</h3>
-          <p class="p">At list price, for tasks like these 13, on <b id="calc-model" style="color:var(--ink)">Opus 5.5</b>. Your tasks will differ; the ratio is what was measured.</p>
+          <p class="p">At list price, for tasks like these 13, on <b id="calc-model" style="color:var(--ink)">Opus 5.6</b>. Your tasks will differ; the ratio is what was measured.</p>
           <div class="range"><label for="tasks">Tasks a working day</label><input type="range" id="tasks" min="1" max="60" value="20"><output id="tasks-out" for="tasks">20</output></div>
           <div class="out">
             <div><span id="calc-aname">agenticc</span><b id="calc-a">$0</b></div>
@@ -533,15 +537,34 @@ footer a { color: var(--muted); }
         <div class="table-scroll"><table class="t">
           <thead><tr><th>Model</th><th>Set</th><th>agenticc</th><th>Provider's agent</th><th>Hermes</th><th>agenticc on API key</th><th>Cost</th><th>Time</th></tr></thead>
           <tbody>
-            <tr><td>Opus 5.5</td><td>7 own</td><td class="a">$2.49 <em>21/21 · 757 s</em></td><td>$3.11 <em>Claude Code 20/21 · 984 s</em></td><td>$3.78 <em>20/21 · 1,799 s</em></td><td>$2.23 <em>25/27 · 650 s, 1 unpriced</em></td><td>−20%</td><td>−23%</td></tr>
-            <tr><td>Opus 5.5</td><td>6 held-out</td><td class="a">$0.57 <em>18/18 · 194 s</em></td><td>$0.84 <em>18/18 · 202 s</em></td><td>$1.04 <em>18/18 · 320 s</em></td><td>$0.55 <em>18/18 · 161 s</em></td><td>−33%</td><td>−4%</td></tr>
-            <tr><td>GPT 6.3 Astra</td><td>7 own</td><td class="a">$2.20 <em>21/21 · 712 s</em></td><td>$4.53 <em>Codex CLI 21/21 · 1,459 s</em></td><td>$4.23 <em>21/21 · 1,461 s</em></td><td>–</td><td>−51%</td><td>−51%</td></tr>
-            <tr><td>GPT 6.3 Astra</td><td>6 held-out</td><td class="a">$0.60 <em>18/18 · 185 s</em></td><td>$0.86 <em>18/18 · 238 s</em></td><td>$1.58 <em>18/18 · 347 s</em></td><td>–</td><td>−29%</td><td>−22%</td></tr>
-            <tr><td>Gemini 4 Neon</td><td>7 own</td><td class="a">$4.51 <em>21/21 · 1,390 s</em></td><td>$6.67 <em>Antigravity 19/21 · 2,048 s</em></td><td>$5.91 <em>21/21 · 2,005 s</em></td><td>$3.76 <em>21/21 · 1,270 s, 19 Dec</em></td><td>−32%</td><td>−32%</td></tr>
-            <tr><td>Gemini 4 Neon</td><td>6 held-out</td><td class="a">$1.75 <em>18/18 · 546 s</em></td><td>$2.25 <em>18/18 · 629 s</em></td><td>$2.25 <em>18/18 · 680 s</em></td><td>$1.66 <em>7/7 · 545 s, 19 Dec</em></td><td>−22%</td><td>−13%</td></tr>
+            <tr><td>Opus 5.6</td><td>7 own</td><td class="a">$4.23 <em>21/21 · 880 s</em></td><td>$5.60 <em>Claude Code 21/21 · 2,139 s</em></td><td>$6.18 <em>21/21 · 3,461 s</em></td><td>$4.23 <em>21/21 · 948 s</em></td><td>−25%</td><td>−59%</td></tr>
+            <tr><td>Opus 5.6</td><td>6 held-out</td><td class="a">$0.98 <em>18/18 · 161 s</em></td><td>$1.33 <em>18/18 · 165 s</em></td><td>$1.54 <em>18/18 · 310 s</em></td><td>$0.94 <em>18/18 · 176 s</em></td><td>−26%</td><td>−2%</td></tr>
+            <tr><td>GPT 6.3 Astra</td><td>7 own</td><td class="a">$2.31 <em>21/21 · 669 s</em></td><td>$4.87 <em>Codex CLI 21/21 · 1,396 s</em></td><td>$4.23 <em>21/21 · 1,461 s, 18 Dec</em></td><td>–</td><td>−53%</td><td>−52%</td></tr>
+            <tr><td>GPT 6.3 Astra</td><td>6 held-out</td><td class="a">$0.61 <em>18/18 · 180 s</em></td><td>$0.87 <em>18/18 · 236 s</em></td><td>$1.58 <em>18/18 · 347 s, 18 Dec</em></td><td>–</td><td>−30%</td><td>−24%</td></tr>
+            <tr><td>Gemini 4 Neon</td><td>7 own</td><td class="a">$4.22 <em>21/21 · 1,376 s</em></td><td>$5.70 <em>Antigravity 20/21 · 1,881 s</em></td><td>$5.91 <em>21/21 · 2,005 s, 18 Dec</em></td><td>$3.76 <em>21/21 · 1,270 s, 19 Dec</em></td><td>−26%</td><td>−27%</td></tr>
+            <tr><td>Gemini 4 Neon</td><td>6 held-out</td><td class="a">$1.81 <em>18/18 · 557 s</em></td><td>$2.18 <em>18/18 · 633 s</em></td><td>$2.25 <em>18/18 · 680 s, 18 Dec</em></td><td>$1.66 <em>7/7 · 545 s, 19 Dec</em></td><td>−17%</td><td>−12%</td></tr>
           </tbody>
         </table></div>
-        <p class="note">Sums of per-task median cost; passed runs and summed median time in grey. "Own" tasks are Go repairs from agenticc's history, worked in its 1,500 to 3,400-file repository; "held-out" are six bug fixes from other open-source projects (pflag, semver, toml, tomli), graded by the test the upstream fix added. Each pair ran on 18 Dec on a Linux server, on agenticc 0.9.3's code: Astra and Gemini with both agents in the same run, Opus with Claude Code in the morning and agenticc in the afternoon. Hermes 1.0.7 ran the same day in runs of its own, so its column is indicative, not paired. The API-key column is agenticc alone on its own Anthropic and Gemini clients; Opus's own set counts the rerun of the cells cut on the first pass, and Gemini's column is the 19 Dec rerun after its thinking-level fix, its time without the waits on the key's spending-cap HTTP 429, with one held-out run a task (two of toml-inline-table-comma): the cap ended the rest. Cost and Time compare agenticc with the provider's agent. Opus and Astra costs are what each agent reported; Antigravity reports no price, so every Gemini figure, Hermes's included, is priced from reported tokens at Gemini's API list price. Antigravity's two misses are both <code class="mono">workspace-resource-fencing</code>. The seven own tasks come from agenticc's history, so the numbers describe these tasks, not every codebase. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Prompts, tokens and raw results →</a></p>
+        <p class="note">Sums of per-task median cost; passed runs and summed median time in grey. "Own" tasks are Go repairs from agenticc's history, worked in its 1,500 to 3,400-file repository; "held-out" are six bug fixes from other open-source projects (pflag, semver, toml, tomli), graded by the test the upstream fix added. All ran on one Linux server on 22 and 23 Dec, on agenticc 0.9.4's code; Astra and Opus on the released build, Gemini and the API key on builds of the day before it. Hermes 1.0.7 ran in runs of its own, Opus on 22 Dec and the others on 18 Dec, so its column is indicative, not paired. The API-key column is agenticc alone on its own Anthropic and Gemini clients; Gemini's is from 19 Dec, its time without the waits on the key's spending-cap HTTP 429, with one held-out run a task (two of toml-inline-table-comma): the cap ended the rest. Cost and Time compare agenticc with the provider's agent. Opus and Astra costs are from the tokens each agent reported, at list price; Antigravity reports no price, so every Gemini figure, Hermes's included, is priced from reported tokens at Gemini's API list price. Most of the time lead on Opus is one task: Claude Code took 990 s on <code class="mono">mcp-added-tools</code>, agenticc 94 s; without it Opus is −28% in time. Antigravity's miss is one run of <code class="mono">workspace-resource-fencing</code>. The seven own tasks come from agenticc's history, so the numbers describe these tasks, not every codebase. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Prompts, tokens and raw results →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== OTHER PROJECTS ===================== -->
+  <section id="projects">
+    <div class="wrap">
+      <p class="kicker">Outside our own tasks · 22–23 Dec 2026</p>
+      <h2>32 bug fixes in projects it had never seen.</h2>
+      <p class="sub-lede">Real fixes in Go, Python, JavaScript and Rust, one a project, picked by a script and graded by the test the upstream fix added. Three runs each, every agent starting cold.</p>
+      <div class="panel table-card">
+        <div class="table-scroll"><table class="t">
+          <thead><tr><th>Model</th><th>agenticc</th><th>Provider's agent</th><th>Cost</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td>GPT 6.3 Astra</td><td class="a">$6.38 <em>67/96 · 2,754 s</em></td><td>$10.69 <em>Codex CLI 69/96 · 2,871 s</em></td><td>−40%</td><td>−4%</td></tr>
+            <tr><td>Opus 5.6</td><td class="a">$9.79 <em>69/96 · 2,917 s</em></td><td>$12.31 <em>Claude Code 71/96 · 2,354 s</em></td><td>−20%</td><td>+24%</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Sums of per-task medians, medium effort, on Linux. agenticc's time includes a final check of the project's tests, on top of the tests the model runs itself as the other two do. No agent passed 8 of the tasks; they stay in the figures. On Terminal-Bench 4.1, 63 tasks with one attempt each, agenticc passed 37 on GPT 6.3 Astra at $0.81 a task and 40 on Opus 5.6 at $1.39, at medium effort. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Every task and run →</a></p>
       </div>
     </div>
   </section>
@@ -549,32 +572,32 @@ footer a { color: var(--muted); }
   <!-- ===================== PROGRESS ===================== -->
   <section id="progress">
     <div class="wrap">
-      <p class="kicker">Three agents on each model · 18 Dec</p>
+      <p class="kicker">Three agents on each model</p>
       <h2>Ahead of the provider's agent, and of Hermes.</h2>
-      <p class="sub-lede">The same 13 tasks, three runs each, with Hermes 1.0.7 on the same three models the same day. Hermes ran in runs of its own, so its figures are indicative, not paired.</p>
+      <p class="sub-lede">The same 13 tasks, three runs each, with Hermes 1.0.7 on the same three models. Hermes ran in runs of its own, Opus on 22 Dec and the others on 18 Dec, so its figures are indicative, not paired.</p>
       <div class="prog">
         <div class="panel">
           <div class="chart-head">
-            <div class="prog-legend" style="margin-bottom:0"><span><i style="background:var(--accent)"></i>agenticc 0.9.3</span><span><i style="background:var(--other)"></i>provider's agent</span><span><i style="border:2px solid var(--other);background:var(--surface)"></i>Hermes 1.0.7</span></div>
+            <div class="prog-legend" style="margin-bottom:0"><span><i style="background:var(--accent)"></i>agenticc</span><span><i style="background:var(--other)"></i>provider's agent</span><span><i style="border:2px solid var(--other);background:var(--surface)"></i>Hermes 1.0.7</span></div>
             <div class="seg small" role="group" aria-label="Measure" id="track-seg">
               <button type="button" data-m="cost" aria-pressed="true">Cost</button>
               <button type="button" data-m="time" aria-pressed="false">Time</button>
             </div>
           </div>
           <div id="tracks"></div>
-          <p class="note">Sum of per-task medians, all 13 tasks; the large figure is agenticc against the provider's agent, the small one against Hermes. Runs passed: agenticc 117 of 117, the providers' agents 114, Hermes 116 (its miss is one Opus run of <code class="mono">workspace-resource-fencing</code>). Requests: 72 for agenticc on Astra against 136 for Hermes, 101 against 152 on Opus; on Gemini agenticc's route through Antigravity made 295 to Hermes's 177.</p>
+          <p class="note">Sum of per-task medians, all 13 tasks; the large figure is agenticc against the provider's agent, the small one against Hermes. Runs passed: agenticc 117 of 117, the providers' agents 116, Hermes 117. Requests: 75 for agenticc on Astra against 136 for Hermes, 67 against 95 on Opus; on Gemini agenticc's route through Antigravity made 291 to Hermes's 177.</p>
         </div>
         <div class="panel">
           <h3 style="font-size:18px;margin:0 0 6px;letter-spacing:-0.015em">On an API key</h3>
-          <p class="p">agenticc's own Anthropic and Gemini clients on the owner's keys, all 13 tasks, agenticc only: Opus on 18 Dec, three runs each; Gemini on 19 Dec, after its fix.</p>
+          <p class="p">agenticc's own Anthropic and Gemini clients on the owner's keys, all 13 tasks, agenticc only, three runs each: Opus on 22 Dec, Gemini on 19 Dec.</p>
           <div class="table-scroll"><table class="t" style="margin-top:14px">
             <thead><tr><th>Model</th><th>Passed</th><th>Time</th><th>Cost</th></tr></thead>
             <tbody>
-              <tr><td>Opus 5.5</td><td>43/45</td><td>811 s</td><td>$2.78 <em>1 run unpriced</em></td></tr>
+              <tr><td>Opus 5.6</td><td>39/39</td><td>1,124 s</td><td>$5.17</td></tr>
               <tr><td>Gemini 4 Neon</td><td>28/28</td><td>1,814 s</td><td>$5.42 <em>from tokens</em></td></tr>
             </tbody>
           </table></div>
-          <p class="note">On 18 Dec Gemini on its key cost $11.04 and took 3,398 s, more than through Antigravity: Gemini 4 takes a named thinking level, agenticc sent none at medium, and the model thought at its own default, HIGH. With the level sent it costs half as much and is cheaper than both Antigravity ($8.92) and agenticc through it ($6.25). Time leaves out 1,904 s five runs waited on the key's spending-cap HTTP 429; the cap then refused every request, so held-out has one run a task, two of toml-inline-table-comma. Opus missed one run of <code class="mono">summary-on-cached-conversation</code>, and one run ended before it was priced.</p>
+          <p class="note">On the same tasks Claude Code on its login cost $6.93 and took 2,304 s, and Antigravity cost $7.88. Gemini's time leaves out 1,904 s five runs waited on the key's spending-cap HTTP 429; the cap then refused every request, so held-out has one run a task, two of toml-inline-table-comma.</p>
         </div>
       </div>
     </div>
@@ -583,20 +606,20 @@ footer a { color: var(--muted); }
   <!-- ===================== NEW ===================== -->
   <section id="new">
     <div class="wrap">
-      <p class="kicker">What's new · 0.9.3 · 18 Dec 2026</p>
-      <h2>It keeps working when you step away.</h2>
-      <p class="sub-lede">0.9.3 is about unattended work: Approve for me and Full access no longer stop on a card nobody is there to answer, and a rate limit is waited out instead of ending the run.</p>
+      <p class="kicker">What's new · 0.9.4 · December 2026</p>
+      <h2>Your computers, from any of them.</h2>
+      <p class="sub-lede">0.9.4 opens the chats on one computer from another, with no account and no server of ours in between, and lets agenticc look after the machine itself when you give it full access.</p>
       <div class="new-grid">
-        <div class="new wide reveal"><span class="stat">Unattended</span><h3>Nothing waits for a person who is not there</h3><p>Under Approve for me and Full access a card is shown only while you are at the app or the terminal. Otherwise the call is refused with its reason, the model is told to find a safer way or leave the step and say so, and the turn goes on. Every refusal is listed, newest first: <code class="mono">/approvals</code> in the terminal, Permissions in the Mac app, each with Allow once.</p></div>
-        <div class="new reveal"><span class="stat">Full</span><h3>Full access means full</h3><p>Commands run as you, outside the sandbox, with no escalation to ask for. A short floor still refuses secrets named in a command, a recursive delete of <code class="mono">/</code> or your home, the disk tools, privilege and a forced <code class="mono">git push</code>.</p></div>
-        <div class="new reveal"><span class="stat">More judged</span><h3>The approval judge sees more</h3><p>Inline scripts whose whole code is in the call, and ssh to hosts you named this turn, go to the judge instead of a card. After three declines in a row it pauses for the rest of the turn, not the session.</p></div>
-        <div class="new reveal"><span class="stat">−34%<small>cost</small></span><h3>Cheaper than each model's own agent</h3><p>Against Claude Code, Codex CLI and agy on Opus 5.5, GPT 6.3 Astra and Gemini 4 Neon, on Linux: 117 of 117 runs passed, at 34% lower cost and in 32% less time.</p></div>
-        <div class="new reveal"><span class="stat">429</span><h3>Rate limits waited out</h3><p>A 429 that names a rate limit is waited out with backoff, for up to ten minutes, and the transcript says so with the provider's words. A spent quota or billing limit stops at once.</p></div>
-        <div class="new reveal"><span class="stat">Gemini</span><h3>Gemini 4 thinks at the level asked</h3><p>On a Gemini API key, Vertex or a compatible server, Gemini 4 gets the thinking level each effort means, never a budget it refuses: on its key it cost half as much.</p></div>
-        <div class="new reveal"><span class="stat">Clean</span><h3>Provider errors without your secrets</h3><p>Error text that is shown or journaled has keys, tokens, URL credentials and home paths replaced, including errors that arrive with HTTP 200.</p></div>
-        <div class="new reveal"><span class="stat">64 MiB</span><h3>Lighter logs</h3><p>A background job's log is capped at 64 MiB, and the monthly maintenance pass clears an idle session's torn copies.</p></div>
+        <div class="new wide reveal"><span class="stat">Paired</span><h3>Pick up a chat from another computer</h3><p><code class="mono">agenticc device add</code> shows a QR code and a link; <code class="mono">agenticc remote pair</code> on the other computer takes the link. Then open, start, steer and stop chats there, and answer their cards and questions, from the terminal or the Mac app. The connection is encrypted end to end; a relay only passes it on. Removing a device ends it at once.</p></div>
+        <div class="new reveal"><span class="stat">Always on</span><h3>A daemon for the machine</h3><p><code class="mono">agenticc daemon install</code> sets up one small service that keeps the chats of every workspace reachable and running with no window open.</p></div>
+        <div class="new reveal"><span class="stat">Anywhere</span><h3>Work outside the project</h3><p>Under Full access and Approve for me agenticc can read any path but the secret stores, manage services and scheduled tasks, and find what fills the disk.</p></div>
+        <div class="new reveal"><span class="stat">sudo</span><h3>Your password stays yours</h3><p>When a command needs it, you type it into a masked field; it goes to that one command and is never kept or shown to the model. A root command's card is answered on the computer itself, never from a paired device.</p></div>
+        <div class="new reveal"><span class="stat">Held</span><h3>Deletes you can take back</h3><p>A delete outside the project, build caches aside, goes to a holding folder first. <code class="mono">agenticc held restore</code> puts it back.</p></div>
+        <div class="new reveal"><span class="stat">Any file</span><h3>Large attachments</h3><p>A PDF, an archive or a long log is kept once, as a file, and no longer counts against what a chat can hold.</p></div>
+        <div class="new reveal"><span class="stat">−31%<small>cost</small></span><h3>Cheaper than each model's own agent</h3><p>Against Claude Code, Codex CLI and Antigravity on Opus 5.6, GPT 6.3 Astra and Gemini 4 Neon, on Linux: 117 of 117 runs passed, at 31% lower cost and in 41% less time.</p></div>
+        <div class="new reveal"><span class="stat">Per Mac</span><h3>Two smaller downloads</h3><p>One disk image for Apple silicon, one for Intel. If you have an earlier version, install this one by hand once; it updates itself from then on.</p></div>
       </div>
-      <p class="note" style="margin-top:18px">Also: a chat's own managed worktree counts as your work, plan steps are decided like single calls, and many fixes to the terminal chat, the Mac app and ACP editors. <a href="https://github.com/nakiner/agenticc-releases/releases/latest">Full release notes →</a></p>
+      <p class="note" style="margin-top:18px">Also: switching to Ask stops the approval judge at once, waiting questions show on the dock badge, and many fixes to the Mac app and the browser client. <a href="https://github.com/nakiner/agenticc-releases/releases/latest">Full release notes →</a></p>
     </div>
   </section>
 
@@ -673,7 +696,7 @@ footer a { color: var(--muted); }
         <div class="panel">
           <h3 style="font-size:18px;margin:0;letter-spacing:-0.015em">Requirements</h3>
           <table class="req">
-            <tr><td>macOS</td><td>13 or later, Apple silicon or Intel, one universal binary, signed and notarized</td></tr>
+            <tr><td>macOS</td><td>13 or later, Apple silicon or Intel: one universal CLI, a desktop app for each, signed and notarized</td></tr>
             <tr><td>Linux</td><td>amd64 or arm64, with <code>bubblewrap</code> to run commands</td></tr>
             <tr><td>Windows</td><td>Not supported yet</td></tr>
             <tr><td>A model</td><td>An account with one of the providers above, or a local model</td></tr>
@@ -689,7 +712,7 @@ footer a { color: var(--muted); }
           <button class="copy" type="button" data-copy="install-cmd-2" aria-label="Copy the install command">Copy</button>
         </div>
         <div class="row">
-          <a class="btn" href="https://github.com/nakiner/agenticc-releases/releases/latest" id="dmg-link-2">Download for Mac</a>
+          <a class="btn" href="https://github.com/nakiner/agenticc-releases/releases/latest" id="dmg-link-2">Download for Mac (Apple silicon)</a>
           <a class="btn ghost" href="https://github.com/nakiner/agenticc-releases/releases">All releases</a>
         </div>
       </div>
@@ -699,7 +722,7 @@ footer a { color: var(--muted); }
 
 <footer>
   <div class="wrap">
-    <span>agenticc <span id="foot-version">0.9.3</span> · MIT license</span>
+    <span>agenticc <span id="foot-version">0.9.4</span> · MIT license</span>
     <span><a href="https://github.com/nakiner/agenticc-releases/releases">All releases</a> · <a href="https://github.com/nakiner/agenticc-releases/releases/latest/download/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Benchmarks</a></span>
   </div>
 </footer>
@@ -773,40 +796,35 @@ footer a { color: var(--muted); }
     rev.forEach(function (el) { io.observe(el); });
   } else { rev.forEach(function (el) { el.classList.add('in'); }); }
 
-  // ---------- benchmark data (per-task medians of three runs; 0.9.3, 18 Dec on Linux) ----------
+  // ---------- benchmark data (per-task medians of three runs, on Linux, 0.9.4, 22 Dec) ----------
   // Each task: [name, set, agenticc passed, seconds, $, other passed, seconds, $]
   var TASKS = ['config-port', 'strip-line-ending', 'mcp-added-tools', 'verifier-checks-default', 'local-launcher-scope',
     'summary-on-cached-conversation', 'workspace-resource-fencing',
     'pflag-count-invalid-value', 'pflag-short-dash-value', 'semver-range-and', 'toml-eof-error-line', 'toml-inline-table-comma', 'tomli-key-parts-limit'];
   var M = {
-    opus: { name: 'Opus 5.5', other: 'Claude Code', when: 'the same day, 18 Dec, on Linux (Claude Code in the morning)',
-      tot: { a: [39, 39, 950, 3.06], o: [38, 39, 1186, 3.95] }, d: { cost: -23, time: -20, input: -12, cached: -33, output: -11 },
-      rows: [[3,14,.035,3,15,.058],[3,10,.026,3,9,.050],[3,75,.239,3,206,.326],[3,50,.185,3,59,.253],[3,57,.172,3,91,.222],[3,314,.956,3,391,1.369],[3,236,.877,2,212,.835],
-             [3,16,.041,3,19,.082],[3,20,.061,3,29,.125],[3,49,.134,3,47,.188],[3,49,.150,3,48,.200],[3,33,.101,3,33,.135],[3,26,.079,3,25,.111]] },
-    astra: { name: 'GPT 6.3 Astra', other: 'Codex CLI', when: 'both in the same run, 18 Dec, on Linux',
-      tot: { a: [39, 39, 897, 2.81], o: [39, 39, 1697, 5.38] }, d: { cost: -48, time: -47, input: -24, cached: -79, output: -19 },
-      rows: [[3,15,.027,3,28,.080],[3,13,.025,3,27,.075],[3,54,.220,3,418,.950],[3,42,.141,3,364,.788],[3,57,.202,3,105,.304],[3,304,.885,3,266,1.262],[3,227,.701,3,251,1.068],
-             [3,21,.054,3,33,.105],[3,28,.085,3,37,.128],[3,41,.127,3,40,.143],[3,38,.151,3,61,.232],[3,34,.097,3,39,.139],[3,24,.089,3,28,.108]] },
-    gemini: { name: 'Gemini 4 Neon', other: 'Antigravity CLI', when: 'both in the same run, 18 Dec, on Linux; priced from tokens',
-      tot: { a: [39, 39, 1936, 6.25], o: [37, 39, 2677, 8.92] }, d: { cost: -30, time: -28, input: -33, cached: -61, output: -8 },
-      rows: [[3,42,.130,3,49,.146],[3,19,.064,3,27,.088],[3,150,.480,3,224,.638],[3,126,.440,3,253,.644],[3,123,.406,3,164,.549],[3,448,1.378,3,734,2.337],[3,482,1.608,1,597,2.269],
-             [3,36,.093,3,45,.143],[3,72,.219,3,88,.280],[3,128,.434,3,127,.501],[3,143,.502,3,174,.599],[3,84,.247,3,91,.368],[3,83,.250,3,104,.359]] }
+    opus: { name: 'Opus 5.6', other: 'Claude Code', when: 'the same day, 22 Dec, on Linux',
+      tot: { a: [39, 39, 1041, 5.21], o: [39, 39, 2304, 6.93] }, d: { cost: -25, time: -55, input: -3, cached: -30, output: 15 },
+      rows: [[3,19,.073,3,19,.113],[3,7,.031,3,6,.074],[3,94,.532,3,990,.814],[3,54,.455,3,210,.532],[3,91,.336,3,99,.479],[3,393,1.672,3,604,2.449],[3,221,1.129,3,211,1.139],[3,12,.048,3,13,.101],[3,23,.147,3,21,.167],[3,38,.186,3,40,.261],[3,45,.307,3,47,.385],[3,25,.167,3,29,.208],[3,17,.128,3,15,.210]] },
+    astra: { name: 'GPT 6.3 Astra', other: 'Codex CLI', when: 'the same day, 22 Dec, on Linux',
+      tot: { a: [39, 39, 848, 2.91], o: [39, 39, 1633, 5.74] }, d: { cost: -49, time: -48, input: -25, cached: -80, output: -22 },
+      rows: [[3,17,.052,3,32,.085],[3,13,.024,3,29,.076],[3,56,.208,3,366,.930],[3,44,.148,3,345,.773],[3,48,.174,3,78,.263],[3,279,.994,3,336,1.738],[3,211,.704,3,210,1.008],[3,22,.057,3,30,.104],[3,28,.091,3,37,.131],[3,37,.117,3,40,.142],[3,37,.164,3,64,.242],[3,33,.096,3,40,.143],[3,23,.085,3,26,.107]] },
+    gemini: { name: 'Gemini 4 Neon', other: 'Antigravity CLI', when: 'the same day, 22 Dec, on Linux; priced from tokens',
+      tot: { a: [39, 39, 1933, 6.04], o: [38, 39, 2514, 7.88] }, d: { cost: -23, time: -23, input: -27, cached: -58, output: -2 },
+      rows: [[3,42,.129,3,49,.145],[3,22,.068,3,28,.100],[3,172,.515,3,240,.592],[3,132,.442,3,261,.693],[3,148,.460,3,175,.559],[3,447,1.252,3,626,2.039],[3,414,1.359,2,502,1.575],[3,33,.100,3,34,.131],[3,65,.209,3,88,.287],[3,136,.413,3,131,.457],[3,158,.563,3,174,.611],[3,72,.235,3,98,.329],[3,92,.294,3,108,.366]] }
   };
-  // The other lanes of 18 Dec, not paired with agenticc's run: Hermes 1.0.7 in runs of its own, and agenticc on an
+  // The other lanes, not paired with agenticc's run: Hermes 1.0.7 in runs of its own, and agenticc on an
   // API key. tot: [passed, runs, seconds, $]; rows: per task [passed, runs, seconds, $], medians of the runs.
   // How agenticc itself was connected, and token sums [new input, cached input, output] over all 13 tasks.
-  M.opus.req = 101; M.astra.req = 72; M.gemini.req = 295;
+  M.opus.req = 67; M.astra.req = 75; M.gemini.req = 291;
   M.opus.route = 'the Claude login'; M.astra.route = 'the Codex login'; M.gemini.route = 'Antigravity';
-  M.opus.tok = { a: [245893, 3182674, 70313], o: [278739, 4733821, 79110] };
-  M.astra.tok = { a: [178466, 1202966, 24647], o: [233309, 5865356, 30564] };
-  M.gemini.tok = { a: [703101, 5774858, 209436], o: [1044993, 14906690, 227426] };
+  M.opus.tok = { a: [551826, 2667712, 94450], o: [571372, 3796403, 82278] };
+  M.astra.tok = { a: [178231, 1340339, 23711], o: [238106, 6568652, 30408] };
+  M.gemini.tok = { a: [689247, 4987367, 214925], o: [946655, 11787891, 218872] };
   M.opus.extra = [
-    { name: 'Hermes', cls: 'her', tot: [38, 39, 2118, 4.81], req: 152, tok: [370253, 7160284, 96131],
-      rows: [[3,3,18,.040],[3,3,16,.034],[3,3,554,.460],[3,3,267,.329],[3,3,156,.388],[3,3,484,1.535],[2,3,303,.991],
-             [3,3,32,.105],[3,3,45,.117],[3,3,92,.334],[3,3,48,.149],[3,3,56,.183],[3,3,47,.149]] },
-    { name: 'agenticc, API key', cls: 'key', tot: [43, 45, 811, 2.78], req: 92, tok: [224996, 2489215, 68686], note: '1 run unpriced',
-      rows: [[3,3,9,.027],[3,3,7,.022],[3,3,61,.238],[5,6,45,.179],[3,3,54,.169],[5,6,288,.855],[3,3,184,.738],
-             [3,3,12,.040],[3,3,19,.062],[3,3,44,.147],[3,3,26,.111],[3,3,35,.107],[3,3,25,.079]] }
+    { name: 'Hermes', cls: 'her', tot: [39, 39, 3772, 7.72], req: 95, tok: [866315, 6851566, 139249],
+      rows: [[3,3,27,.086],[3,3,21,.066],[3,3,971,.874],[3,3,873,.739],[3,3,100,.432],[3,3,1109,2.455],[3,3,360,1.524],[3,3,29,.151],[3,3,44,.204],[3,3,60,.275],[3,3,84,.472],[3,3,58,.241],[3,3,35,.198]] },
+    { name: 'agenticc, API key', cls: 'key', tot: [39, 39, 1124, 5.17], req: 64, tok: [549644, 2726649, 94897],
+      rows: [[3,3,14,.047],[3,3,9,.028],[3,3,99,.529],[3,3,64,.481],[3,3,94,.361],[3,3,425,1.621],[3,3,243,1.160],[3,3,15,.054],[3,3,25,.122],[3,3,42,.195],[3,3,47,.298],[3,3,27,.148],[3,3,19,.128]] }
   ];
   M.astra.extra = [
     { name: 'Hermes', cls: 'her', tot: [39, 39, 1808, 5.81], req: 136, tok: [380378, 3925631, 29499],
@@ -826,16 +844,16 @@ footer a { color: var(--muted); }
   ];
   // Published deltas [time %, cost %] from docs/BENCHMARKS.md, computed there from unrounded medians.
   var D = {
-    opus:   [[-6,-41],[12,-48],[-64,-27],[-15,-27],[-37,-23],[-20,-30],[11,5],[-14,-50],[-32,-51],[3,-29],[2,-25],[0,-25],[5,-28]],
-    astra:  [[-47,-66],[-52,-67],[-87,-77],[-89,-82],[-45,-34],[14,-30],[-10,-34],[-36,-48],[-25,-34],[3,-11],[-39,-35],[-13,-30],[-13,-18]],
-    gemini: [[-13,-11],[-30,-28],[-33,-25],[-50,-32],[-25,-26],[-39,-41],[-19,-29],[-21,-35],[-18,-22],[1,-13],[-18,-16],[-8,-33],[-20,-30]]
+    opus: [[2,-35],[14,-58],[-90,-35],[-74,-14],[-8,-30],[-35,-32],[5,-1],[-7,-53],[10,-12],[-4,-29],[-4,-20],[-12,-20],[13,-39]],
+    astra: [[-46,-38],[-55,-68],[-85,-78],[-87,-81],[-38,-34],[-17,-43],[1,-30],[-28,-46],[-24,-31],[-9,-18],[-42,-32],[-18,-33],[-9,-21]],
+    gemini: [[-15,-11],[-21,-31],[-28,-13],[-49,-36],[-16,-18],[-29,-39],[-18,-14],[-3,-23],[-26,-27],[4,-10],[-9,-8],[-26,-28],[-15,-20]]
   };
   var ORDER = ['opus', 'astra', 'gemini'];
   // Every lane as [passed, runs, seconds, $] per task: agenticc first, then the lanes it can be compared with.
   ORDER.forEach(function (k) {
     var m = M[k];
     m.arows = m.rows.map(function (r) { return [r[0], 3, r[1], r[2]]; });
-    m.lanes = [{ name: m.other, cls: 'oth', tot: m.tot.o, tok: m.tok.o, d: D[k], req: { opus: 122, astra: 200, gemini: 0 }[k], vs: '<b>' + m.other + '</b>',
+    m.lanes = [{ name: m.other, cls: 'oth', tot: m.tot.o, tok: m.tok.o, d: D[k], req: { opus: 0, astra: 210, gemini: 0 }[k], vs: '<b>' + m.other + '</b>',
                  rows: m.rows.map(function (r) { return [r[3], 3, r[4], r[5]]; }) }]
       .concat((m.extra || []).map(function (l) {
         l.vs = l.cls === 'her' ? '<b>Hermes</b>' : 'agenticc on <b>its own API-key client</b>'; return l;
@@ -909,7 +927,7 @@ footer a { color: var(--muted); }
         '<div class="delta"><b>' + pct(rel(ta[2], to[2])) + '</b>output tokens</div>' +
         '<div class="delta"><b>' + (L.req && v.req ? pct(rel(v.req, L.req)) : '–') + '</b>requests' + (L.req && v.req ? ' <span style="color:var(--faint)">(' + v.req + ' vs ' + L.req + ')</span>' : ', not reported') + '</div>' +
       '</div>' +
-      '<p class="note">' + m.when.charAt(0).toUpperCase() + m.when.slice(1) + '. Medium effort, three runs per task. Hermes ran in runs of its own the same day' +
+      '<p class="note">' + m.when.charAt(0).toUpperCase() + m.when.slice(1) + '. Medium effort, three runs per task. Hermes ran in runs of its own' +
       (key ? '; the API-key lane is agenticc alone, on agenticc\'s own client' : '') + '.</p>';
   }
 
@@ -1040,12 +1058,12 @@ footer a { color: var(--muted); }
   render();
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { renderChart(M[state.model]); }, 120); });
 
-  // ---------- three agents per model (18 Dec, all 13 tasks, sums of per-task medians) ----------
+  // ---------- three agents per model (22 Dec, Hermes on Astra and Gemini 18 Dec; all 13 tasks, sums of per-task medians) ----------
   // [agenticc, provider's agent, Hermes 1.0.7]; Gemini priced from tokens at its API list price.
   var TR = [
-    { m: 'Opus 5.5', o: 'Claude Code', cost: [3.057, 3.953, 4.814], time: [950, 1186, 2118] },
-    { m: 'GPT 6.3 Astra', o: 'Codex CLI', cost: [2.805, 5.382, 5.809], time: [897, 1697, 1808] },
-    { m: 'Gemini 4 Neon', o: 'Antigravity', cost: [6.252, 8.921, 8.159], time: [1936, 2677, 2686] }
+    { m: 'Opus 5.6', o: 'Claude Code', cost: [5.210, 6.933, 7.717], time: [1041, 2304, 3772] },
+    { m: 'GPT 6.3 Astra', o: 'Codex CLI', cost: [2.913, 5.742, 5.809], time: [848, 1633, 1808] },
+    { m: 'Gemini 4 Neon', o: 'Antigravity', cost: [6.038, 7.885, 8.159], time: [1933, 2514, 2686] }
   ];
   var tracks = document.getElementById('tracks'), tmetric = 'cost';
   function renderTracks() {
@@ -1072,7 +1090,7 @@ footer a { color: var(--muted); }
   });
   renderTracks();
 
-  // ---------- latest release from GitHub; the page keeps 0.9.3 without an answer ----------
+  // ---------- latest release from GitHub; the page keeps 0.9.4 without an answer ----------
   fetch('https://api.github.com/repos/nakiner/agenticc-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rel) {
@@ -1082,11 +1100,19 @@ footer a { color: var(--muted); }
         document.getElementById('version-label').textContent = 'Version ' + version;
         document.getElementById('foot-version').textContent = version;
       }
-      var dmg = (rel.assets || []).filter(function (a) { return /\.dmg$/.test(a.name); })[0];
-      if (dmg) {
-        document.getElementById('dmg-link').href = dmg.browser_download_url;
-        document.getElementById('dmg-link-2').href = dmg.browser_download_url;
-        document.getElementById('dmg-sub').textContent = (dmg.size / 1048576).toFixed(0) + ' MB';
+      // One disk image per CPU: agenticc-<version>-arm64.dmg and -amd64.dmg.
+      var dmgFor = function (arch) {
+        return (rel.assets || []).filter(function (a) { return new RegExp('-' + arch + '\\.dmg$').test(a.name); })[0];
+      };
+      var arm = dmgFor('arm64'), intel = dmgFor('amd64');
+      if (arm) {
+        document.getElementById('dmg-link').href = arm.browser_download_url;
+        document.getElementById('dmg-link-2').href = arm.browser_download_url;
+        document.getElementById('dmg-sub').textContent = 'Apple silicon, ' + (arm.size / 1048576).toFixed(0) + ' MB';
+      }
+      if (intel) {
+        document.getElementById('dmg-link-intel').href = intel.browser_download_url;
+        document.getElementById('dmg-sub-intel').textContent = (intel.size / 1048576).toFixed(0) + ' MB';
       }
     })
     .catch(function () {});

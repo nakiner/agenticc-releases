@@ -1,0 +1,657 @@
+{
+ "note": "Picked by pick_fixes.py: listed projects, newest first since 2026-01-01, tests fail before and pass after the upstream fix.",
+ "tasks": [
+  {
+   "id": "cobra-746ef07",
+   "language": "go",
+   "repo": "https://github.com/spf13/cobra",
+   "commit": "746ef07158728502482cea9f880a6f4b21ef29a9",
+   "parent": "f2878bab8c96afd6e36968af96343b35dbb82a82",
+   "hidden": [
+    "completions_test.go"
+   ],
+   "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-timeout=240s",
+    "-run",
+    "^(TestArgAliasesCompletionInGo|TestArgsNotDetectedAsFlagsCompletionInGo|TestCmdNameCompletionInGo|TestCompleteCmdInBashScript|TestCompleteCmdInZshScript|TestCompleteCompletion|TestCompleteHelp|TestCompleteNoDesCmdInZshScript|TestCompleteWithDisableFlagParsing|TestCompleteWithRootAndLegacyArgs|TestCompletionCobraFlags|TestCompletionDoesNotMutateOsArgs|TestCompletionForGroupedFlags|TestCompletionForMutuallyExclusiveFlags|TestCompletionForOneRequiredGroupFlags|TestCompletionFuncCompatibility|TestCustomDefaultShellCompDirective|TestDefaultCompletionCmd|TestDisableDescriptions|TestFixedCompletions|TestFixedCompletionsWithCompletionHelpers|TestFlagCompletionConcurrentRegistration|TestFlagCompletionForPersistentFlagsCalledFromSubCmd|TestFlagCompletionInGo|TestFlagCompletionInGoWithDesc|TestFlagCompletionWithNotInterspersedArgs|TestFlagCompletionWorksRootCommandAddedAfterFlags|TestFlagDirFilterCompletionInGo|TestFlagFileExtFilterCompletionInGo|TestFlagNameCompletionInGo|TestFlagNameCompletionInGoWithDesc|TestFlagNameCompletionRepeat|TestGetEnvConfig|TestGetFlagCompletion|TestInitDefaultCompletionCmd|TestMultipleShorthandFlagCompletion|TestNoCmdNameCompletionInGo|TestNoValidArgsFuncInBashScript|TestRequiredFlagNameCompletionInGo|TestValidArgsAndCmdCompletionInGo|TestValidArgsCompletionInGo|TestValidArgsFuncAliases|TestValidArgsFuncAndCmdCompletionInGo|TestValidArgsFuncChildCmds|TestValidArgsFuncChildCmdsWithDesc|TestValidArgsFuncCmdContext|TestValidArgsFuncInBashScript|TestValidArgsFuncSingleCmd|TestValidArgsFuncSingleCmdInvalidArg|TestValidArgsNotValidArgsFunc)$",
+    "./."
+   ],
+   "prompt": "This is the cobra repository. Fix the bug described by this change note, and add a test for it:\n\nfix: prevent completions from mutating os.Args via append side effect\n\nWhen getCompletions() checks for interspersed flags, it calls\nappend(finalArgs, \"--\") to temporarily add a \"--\" sentinel. However,\nfinalArgs is a sub-slice of the original args (ultimately derived from\nos.Args[1:] or SetArgs), and if the sub-slice has spare capacity in its\nbacking array, append writes \"--\" into the shared array, corrupting\nthe caller's data.\n\nThis is particularly visible when TraverseChildren is enabled: the\nTraverse method returns sub-slices that share the original backing\narray. A user's ValidArgsFunction inspecting os.Args would then see\n\"--\" where a real argument should be.\n\nCopy trimmedArgs at the top of getCompletions to prevent any future\nappend from accidentally mutating the caller's backing array."
+  },
+  {
+   "id": "gin-ea9fab9",
+   "language": "go",
+   "repo": "https://github.com/gin-gonic/gin",
+   "commit": "ea9fab99e01d55a5e4f8daacc0d11ccffaee0a15",
+   "parent": "e8f24969d59611428b03d02424b8f4bb55a1ef91",
+   "hidden": [
+    "routes_test.go"
+   ],
+   "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-timeout=240s",
+    "-run",
+    "^(TestEngineHandleMethodNotAllowedCornerCase|TestIssue4818_MethodNotAllowedManyTrees|TestIssue4818_MethodNotAllowedStillWorks|TestIssue4818_skippedNodesOverflow_Panic|TestLateRouteRegistrationSkippedNodes|TestMiddlewareCalledOnceByRouterStaticFSNotFound|TestQueryRoutesInterface|TestRouteContextHoldsFullPath|TestRouteNotAllowedDisabled|TestRouteNotAllowedEnabled|TestRouteNotAllowedEnabled2|TestRouteNotAllowedEnabled3|TestRouteNotOK|TestRouteNotOK2|TestRouteParamsByName|TestRouteParamsByNameWithExtraSlash|TestRouteParamsNotEmpty|TestRouteQuery|TestRouteQueryRegisteredByAny|TestRouteRawPath|TestRouteRawPathNoUnescape|TestRouteRedirectFixedPath|TestRouteRedirectTrailingSlash|TestRouteServeErrorWithWriteHeader|TestRouteStaticFile|TestRouteStaticFileFS|TestRouteStaticListingDir|TestRouteStaticNoListing|TestRouterGroupRouteOK|TestRouterMethod|TestRouterMiddlewareAndStatic|TestRouterNotFound|TestRouterNotFoundWithRemoveExtraSlash|TestRouterStaticFSFileNotFound|TestRouterStaticFSNotFound)$",
+    "./."
+   ],
+   "prompt": "This is the gin repository. Fix the bug described by this change note, and add a test for it:\n\nfix(tree): grow skippedNodes when pooled capacity is stale\n\ngetValue resliced the backtrack stack to index+1 on the assumption that\nits capacity equals Engine.maxSections. The pool captures that capacity\nat allocation. Routes registered afterwards raise maxSections without\nresizing the pooled slice. The next request that needs one more frame\npanics inside the router, before Recovery.\n\nappend grows the slice when the captured capacity is short and preserves\nthe existing backtrack behaviour when it is already sufficient. The reset\nat entry stays: getValue still runs once per method tree on the same stack."
+  },
+  {
+   "id": "chi-7a71d40",
+   "language": "go",
+   "repo": "https://github.com/go-chi/chi",
+   "commit": "7a71d40988a63728d8a700c0667325ed29fd3933",
+   "parent": "a13852e080eae0ce6855d94aaab2a3e0ce92f23b",
+   "hidden": [
+    "middleware/compress_test.go"
+   ],
+   "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-timeout=240s",
+    "-run",
+    "^(TestCompressor|TestCompressorAcceptEncoding|TestCompressorBlankRegistration|TestCompressorDefaultTextTypes|TestCompressorRegistrationNormalization|TestCompressorWildcards|TestMatchAcceptEncoding)$",
+    "./middleware"
+   ],
+   "prompt": "This is the chi repository. Fix the bug described by this change note, and add a test for it:\n\nfix: parse Accept-Encoding tokens and quality values\n\n* fix: parse Accept-Encoding tokens and quality values\n\n* fix: treat x-gzip as an alias for gzip in Accept-Encoding\n\n* Honor valid Accept-Encoding weights across field lines\n\n---------"
+  },
+  {
+   "id": "chroma-fdbe541",
+   "language": "go",
+   "repo": "https://github.com/alecthomas/chroma",
+   "commit": "fdbe541147982ab0e89ad6d856e18e0430dcb507",
+   "parent": "f941777b2358df6df97ae2baafca8cb3bb4f953f",
+   "hidden": [
+    "colour_test.go",
+    "formatters/svg/svg_test.go"
+   ],
+   "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-timeout=240s",
+    "-run",
+    "^(TestColourBrighten|TestColourBrightess|TestColourClampBrightness|TestColourRGB|TestColourString|TestFontFamilyIsEscaped|TestParseColourInvalid|TestUnsetColoursAreOmitted|TestWriteFontStyle)$",
+    "./.",
+    "./formatters/svg"
+   ],
+   "prompt": "This is the chroma repository. Fix the bug described by this change note, and add a test for it:\n\nfix: render unset colours as empty instead of #-00001\n\nColour stores RGB+1 so that zero means unset, and String did not\naccount for that. The SVG formatter printed the background and text\ncolour unconditionally, so styles without them produced\nfill=\"#-00001\"; it now omits the attribute instead."
+  },
+  {
+   "id": "validator-a2209a9",
+   "language": "go",
+   "repo": "https://github.com/go-playground/validator",
+   "commit": "a2209a9744c150a2948fc9245fe507de0c825c55",
+   "parent": "5349a48c619c3c6e7ef9b7a4e44fba1a9e13199f",
+   "hidden": [
+    "validator_test.go"
+   ],
+   "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-timeout=240s",
+    "-run",
+    "^(TestASCIIValidation|TestAbilityToValidateNils|TestAddFunctions|TestAliasTags|TestAliasWithOrOperator|TestAlpha|TestAlphaNumeric|TestAlphaNumericSpace|TestAlphaSpace|TestAlphaUnicodeValidation|TestAlphanumericUnicodeValidation|TestAnonymous|TestAnonymousSameStructDifferentTags|TestArrayDiveValidation|TestArrayStructNamespace|TestBCP47LanguageTagValidation|TestBCP47StrictDuplicateVariants|TestBCP47StrictLanguageTagValidation|TestBCP47StrictMultipleExtensions|TestBadFieldTypePanics|TestBadKeyValidation|TestBadParams|TestBase32Validation|TestBase64RawURLValidation|TestBase64URLValidation|TestBase64Validation|TestBicIso2014FormatValidation|TestBicIso2022FormatValidation|TestBitcoinAddressValidation|TestBitcoinBech32AddressValidation|TestBlankTagNameFuncOmitsNamespace|TestBoolEqual|TestBoolean|TestCIDRValidation|TestCIDRv4Validation|TestCIDRv6Validation|TestChangeTag|TestCmyk|TestCommaAndPipeObfuscationValidation|TestContainsAndExcludes|TestContainsAnyValidation|TestContainsRuneValidation|TestContainsValidation|TestCountryCodeValidation|TestCreditCardFormatValidation|TestCronExpressionValidation|TestCrossNamespaceFieldValidation|TestCrossStructEqFieldValidation|TestCrossStructGtFieldValidation|TestCrossStructGteFieldValidation|TestCrossStructLtFieldValidation|TestCrossStructLteFieldValidation|TestCrossStructNeFieldValidation|TestCustomFieldName|TestCveFormatValidation|TestDataURIValidation|TestDatePtrValidationIssueValidation|TestDatetimeValidation|TestDirPathValidation|TestDirValidation|TestDuration|TestDurationType|TestE164|TestEINStringValidation|TestEUCountryCodeValidation|TestEmail|TestEndsNotWithValidation|TestEndsWithValidation|TestEthereumAddressChecksumValidation|TestEthereumAddressValidation|TestExcludedIf|TestExcludedUnless|TestExcludedWith|TestExcludedWithAll|TestExcludedWithout|TestExcludedWithoutAll|TestExcludesAllValidation|TestExcludesRuneValidation|TestExcludesValidation|TestExistsValidation|TestFQDNValidation|TestFieldContains|TestFieldExcludes|TestFieldLevelGetStructFieldOK2|TestFieldLevelGetStructFieldOKAdvanced|TestFieldLevelName|TestFilePathAndDirPathTrailingSeparator|TestFilePathValidation|TestFileValidation|TestGetTag|TestGtField|TestGteField|TestHTMLEncodedValidation|TestHTMLValidation|TestHexColor|TestHexadecimal|TestHostnameLabelValidation|TestHostnameRFC1123AliasValidation|TestHostnameRFC1123Validation|TestHostnameRFC952Validation|TestHsl|TestHsla|TestHttpUrl|TestHttpsUrl|TestIP4AddrValidation|TestIP6AddrValidation|TestIPAddrValidation|TestIPValidation|TestIPv4Validation|TestIPv6Validation|TestISBN10Validation|TestISBN13Validation|TestISBNValidation|TestISSNValidation|TestImageValidation|TestInterfaceErrValidation|TestInvalidStruct|TestInvalidValidatorFunction|TestIsDefault|TestIsEqFieldValidation|TestIsEqFieldValidationWithAliasTime|TestIsEqIgnoreCaseValidation|TestIsEqValidation|TestIsGt|TestIsGte|TestIsIso31662Validation|TestIsIso3166Alpha2EUValidation|TestIsIso3166Alpha2Validation|TestIsIso3166Alpha3EUValidation|TestIsIso3166Alpha3Validation|TestIsIso3166AlphaNumericEUValidation|TestIsIso3166AlphaNumericValidation|TestIsIso4217NumericValidation|TestIsIso4217Validation|TestIsLt|TestIsLte|TestIsNeFieldValidation|TestIsNeIgnoreCaseValidation|TestIsNeValidation|TestIsoNumericUintValidation|TestJSONValidation|TestJWTValidation|TestKeyOrs|TestKeys|TestKeysCustomValidation|TestLatitudeValidation|TestLenValidation|TestLength|TestLongitudeValidation|TestLookup|TestLowercaseValidation|TestLtField|TestLteField|TestLuhnChecksumValidation|TestMACValidation|TestMD4Validation|TestMD5Validation|TestMIMETypeValidation|TestMapDiveValidation|TestMapEmptyPointerStructValueNoError|TestMapEmptyStructValueNoError|TestMapEmptyValueMap|TestMapNestedEmptyStructs|TestMapNonStructValueSkipsFallback|TestMapPointerStructFallback|TestMapPointerStructWithNilValue|TestMapSliceValueNoFallback|TestMapStructBasicValidation|TestMapStructFallbackWithKeysOnly|TestMapStructNamespace|TestMapStructPointerValidation|TestMapStructWithKeyAndValueValidation|TestMapStructWithKeyValidationOnly|TestMaxValidation|TestMinMaxValidation|TestMinValidation|TestMongoDBConnectionStringFormatValidation|TestMongoDBObjectIDFormatValidation|TestMultiOrOperatorGroup|TestMultibyteValidation|TestMultipleRecursiveExtractStructCache|TestNameNamespace|TestNeFieldNamedTimeValidation|TestNestedStructValidation|TestNilStructPointerValidation|TestNilValidator|TestNoStructLevelValidation|TestNoneOfCIValidation|TestNoneOfValidation|TestNumber|TestNumeric|TestOmitNilAndRequired|TestOmitNilNilableKinds|TestOmitZero|TestOmitZeroNilableKindsValidation|TestOmitZeroWithMaps|TestOmitZeroWithSlices|TestOneOfCIValidation|TestOneOfValidation|TestOrTag|TestOrigin|TestPointerAndOmitEmpty|TestPostCodeByIso3166Alpha2|TestPostCodeByIso3166Alpha2Field|TestPostCodeByIso3166Alpha2Field_InvalidKind|TestPostCodeByIso3166Alpha2Field_MissingParam|TestPostCodeByIso3166Alpha2Field_WrongField|TestPrintableASCIIValidation|TestPrivateFieldsStruct|TestRFC1035LabelFormatValidation|TestRIPEMD128Validation|TestRIPEMD160Validation|TestRegisterStructValidationMapRules|TestRequired|TestRequiredIf|TestRequiredIfDuplicateParams|TestRequiredIfFloat64FieldValidation|TestRequiredIfWithArrays|TestRequiredIfWithMaps|TestRequiredIfWithNilBytesSlice|TestRequiredPtr|TestRequiredUnless|TestRequiredWith|TestRequiredWithAll|TestRequiredWithout|TestRequiredWithoutAll|TestRequiredWithoutAllPointers|TestRequiredWithoutPointers|TestRgb|TestRgba|TestSHA256Validation|TestSHA384Validation|TestSHA512Validation|TestSQLValue2Validation|TestSQLValueValidation|TestSSNValidation|TestSemverFormatValidation|TestSkipUnless|TestSliceMapArrayChanFuncPtrInterfaceRequiredValidation|TestSpiceDBValueFormatValidation|TestStartsNotWithValidation|TestStartsWithValidation|TestStructFiltered|TestStructFloat64Validation|TestStructInt32Validation|TestStructLevelInvalidError|TestStructLevelReturnValidationErrors|TestStructLevelReturnValidationErrorsWithJSON|TestStructLevelValidations|TestStructLevelValidationsPointerPassing|TestStructOnlyValidation|TestStructPartial|TestStructSliceValidation|TestStructStringValidation|TestStructUint64Validation|TestTCP4AddrValidation|TestTCP6AddrValidation|TestTCPAddrValidation|TestTIGER128Validation|TestTIGER160Validation|TestTIGER192Validation|TestThreeLevelNestedStructs|TestTimeRequired|TestTimeZoneValidation|TestTranslationErrors|TestTranslations|TestUDP4AddrValidation|TestUDP6AddrValidation|TestUDPAddrValidation|TestULIDRangeValidation|TestULIDValidation|TestURLEncodedValidation|TestUUID3RFC4122Validation|TestUUID3Validation|TestUUID4RFC4122Validation|TestUUID4Validation|TestUUID5RFC4122Validation|TestUUID5Validation|TestUUID7Validation|TestUUIDNonStringNonStringer|TestUUIDRFC4122Validation|TestUUIDValidation|TestUnexposedStruct|TestUniqueBadFieldPanics|TestUniqueValidation|TestUniqueValidationNilPtrSlice|TestUniqueValidationStructPtrSlice|TestUniqueValidationStructSlice|TestUnixAddrValidation|TestUnixDomainSocketExistsValidation|TestUppercaseValidation|TestUri|TestUrl|TestUrnRFC2141|TestUrnRFC8141|TestValidateByTagAndValue|TestValidateFn|TestValidateFnNonErrorInterfaceReturn|TestValidateMapWithCrossFieldValidators|TestValidateStructRegisterCtx|TestValidate_ValidateMapCtx|TestValidate_ValidateMapCtxWithKeys|TestValidate_VarWithKey|TestValidate_VarWithKeyCtx|TestValuerInInterfaceField|TestValuerInterface|TestVarWithKeySkipTags|Test_hostnameport_validator|Test_port_validator|Test_port_validator_unsupported_types)$",
+    "./."
+   ],
+   "prompt": "This is the validator repository. Fix the bug described by this change note, and add a test for it:\n\nfix: accept host addresses in cidrv4 validation\n\n`cidrv4` rejected valid CIDR notation like `10.60.23.201/24` because it\nrequired the address to equal the network address. The `cidr` and\n`cidrv6` validators already accept that form, and `net.ParseCIDR` parses\nit fine, so this drops the equality check and aligns `cidrv4` with them.\nUpdated the `TestCIDRv4Validation` cases that expected host addresses to\nfail.\n\nAI assistance was used to help prepare this change; I reviewed and\ntested it.\n\n- [x] Tests exist or have been written that cover this particular\nchange.\n\n@go-playground/validator-maintainers"
+  },
+  {
+   "id": "common-3eb5e58",
+   "language": "go",
+   "repo": "https://github.com/prometheus/common",
+   "commit": "3eb5e5888b0a667411d37ab17eea5e5d80824b0c",
+   "parent": "a8c86db62219f86a08ffadab48513a9e52d2c70c",
+   "hidden": [
+    "config/headers_test.go",
+    "config/http_config_test.go"
+   ],
+   "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-timeout=240s",
+    "-run",
+    "^(TestBasicAuthNoPassword|TestBasicAuthNoUsername|TestBasicAuthPasswordFile|TestBasicAuthSecretManager|TestBasicAuthSecretManagerNotFound|TestBasicUsernameFile|TestBearerAuthFileRoundTripper|TestBearerAuthRoundTripper|TestCloneRequest|TestCrossHostRedirectDropsCredentials|TestCustomDialContextFunc|TestCustomIdleConnTimeout|TestDefaultFollowRedirect|TestHTTPClientConfig_Marshal|TestHeaders|TestHeadersRoundTripperCrossHostRedirect|TestHeadersRoundTripperReusedRequest|TestHeadersRoundTripperSameHost|TestHeadersRoundTripperSameHostRedirect|TestHideHTTPClientConfigSecrets|TestHost|TestInvalidHTTPConfigs|TestIsDomainOrSubdomain|TestLoadHTTPConfigFileResolvesPathsRelativeToConfigFile|TestMarshalURL|TestMarshalURLWithSecret|TestMarshalURLWrapperWithNilValue|TestMissingBearerAuthFile|TestModifyTLSCertificates|TestMultiHopCrossHostRedirectDropsCredentials|TestMultipleHeaders|TestNewClientFromConfig|TestNewClientFromInvalidConfig|TestOAuth2|TestOAuth2CrossHostRedirectDropsCredentials|TestOAuth2DialContextFunc|TestOAuth2Proxy|TestOAuth2UserAgent|TestOAuth2WithFile|TestOAuth2WithJWTAuth|TestPortChangeRedirectKeepsCredentials|TestProxyConfig_Proxy|TestProxyConfiguration|TestRedirectBackToOriginalHostKeepsCredentialsStripped|TestReservedHeaders|TestRoundTripperCrossHostRedirectDropsCredentials|TestSameHostRedirectKeepsCredentials|TestTLSConfig|TestTLSConfigEmpty|TestTLSConfigInvalidCA|TestTLSRoundTripper|TestTLSRoundTripperRaces|TestTLSRoundTripper_Inline|TestTLSRoundTripper_NoCAConfigured|TestUnmarshalEmptyURL|TestUnmarshalNullURL|TestUnmarshalURL|TestValidateHTTPConfig)$",
+    "./config"
+   ],
+   "prompt": "This is the common repository. Fix the bug described by this change note, and add a test for it:\n\nfix(config): deep copy the header in cloneRequest\n\n* fix(config): deep copy the header in cloneRequest\n\nThe shallow struct copy leaves r2.Header aliasing r.Header, so\nmaps.Copy(r.Header, r2.Header) copies the map onto itself and the clone\nshares the caller's header map.\n\nEvery round tripper that adds a header therefore mutates the request it\nwas given. headersRoundTripper uses Header.Add, so a reused request\naccumulates another copy of every configured header on each round trip,\nwithout bound, until the server rejects the request.\n\nClone the header instead, keeping the map non-nil so round trippers that\ncall Header.Set on a request built without one still work.\n\n* test(config): cover cloneRequest header copying\n\nCovers both halves of the clone: the copy must not be shared with the\ncaller, and a request built without a header must still be usable\nafterwards, which previously panicked with \"assignment to entry in nil\nmap\" on the first Header.Set.\n\n* test(config): use the formatted require variants\n\ntestifylint requires the f-suffixed assertions when a message is passed.\n\n---------"
+  },
+  {
+   "id": "echo-3973c3c",
+   "language": "go",
+   "repo": "https://github.com/labstack/echo",
+   "commit": "3973c3c0f9fea4864d873f9b73b62f559611e7f1",
+   "parent": "d54fac44c4a53f90fe77cdc3b93a6d081ae760bc",
+   "hidden": [
+    "context_json_header_test.go"
+   ],
+   "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-timeout=240s",
+    "-run",
+    "^(TestContextJSONRestoresContentTypeOnSerializationError|TestContextJSONSerializerPanic)$",
+    "./."
+   ],
+   "prompt": "This is the echo repository. Fix the bug described by this change note, and add a test for it:\n\nfix(context): restore Content-Type when JSON serialization fails before writing\n\n* fix(context): restore Content-Type when JSON serialization fails before writing\n\n* fix(context): restore Content-Type only on uncommitted serialize error\n\n* fix(context): restore Content-Type when JSON serialization panics before writing"
+  },
+  {
+   "id": "fiber-eb6c500",
+   "language": "go",
+   "repo": "https://github.com/gofiber/fiber",
+   "commit": "eb6c500e515debba231df3ac3e2c95484b5b5cc7",
+   "parent": "b4807fad2f4f92520d5b4e0049dd79a55e53439f",
+   "hidden": [
+    "bind_test.go",
+    "binder/binder_test.go",
+    "binder/cookie_test.go",
+    "binder/fileheader_test.go",
+    "binder/form_test.go"
+   ],
+   "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-timeout=240s",
+    "-run",
+    "^(Test_AcquireBindData_ReservesPairs|Test_AcquireReleaseBind|Test_BindError_All|Test_BindError_ErrorFormat|Test_BindError_FieldExtraction|Test_BindError_Sources|Test_BindError_Unwrap|Test_Bind_All|Test_Bind_All_CustomPrecedence|Test_Bind_All_CustomPrecedence_DoesNotReadOmittedBody|Test_Bind_All_CustomPrecedence_Duplicates|Test_Bind_All_CustomPrecedence_InvalidTags|Test_Bind_All_CustomPrecedence_OmittedSources|Test_Bind_All_Query_Precedence|Test_Bind_All_StreamedBodyWithoutContentType|Test_Bind_All_StructValidator|Test_Bind_All_Uri_Precedence|Test_Bind_Body|Test_Bind_Body_ContentTypeNormalization|Test_Bind_Body_FormKeyTooDeep|Test_Bind_Body_MapField|Test_Bind_Cookie_ExactName|Test_Bind_CustomBinder|Test_Bind_CustomBinder_CustomCtx|Test_Bind_CustomBinder_Source|Test_Bind_CustomBinder_Validation|Test_Bind_Form_ContentEncoding|Test_Bind_Form_ContentTypeNormalization|Test_Bind_Form_Map_SkipsStructValidator|Test_Bind_Query|Test_Bind_Query_ConverterE|Test_Bind_Query_Map|Test_Bind_Query_MapField|Test_Bind_Query_Schema|Test_Bind_RepeatParserWithSameStruct|Test_Bind_SkipValidation|Test_Bind_SkipValidation_Usage|Test_Bind_Sources|Test_Bind_Sources_Map|Test_Bind_Sources_Schema|Test_Bind_StreamedBodyLimit|Test_Bind_StreamedBodyReadError|Test_Bind_StructValidator|Test_Bind_TabBeforeParameters|Test_Bind_URI|Test_Bind_URI_Map|Test_Bind_ValidateStruct_NilTarget|Test_Bind_WithAutoHandling|Test_Bind_WithSetParserDecoder|Test_Binders_ErrorPaths|Test_Binders_NameAndReset|Test_CookieBinder_Bind_ExactName|Test_CookieBinder_Bind_FirstWins|Test_FileHeaders_AliasOfAnUnexportedEmbedded|Test_FileHeaders_Cycles|Test_FileHeaders_EarlierBind|Test_FileHeaders_RestoresAReplacedHeader|Test_FileHeaders_Save|Test_FileHeaders_Shapes|Test_FileHeaders_UnchangedHeaderIsNotWritten|Test_FileHeaders_UnexportedEmbedded|Test_FormBinder_BindMultipart|Test_FormBinder_BindMultipart_BodyLimitExceeded|Test_FormBinder_BindMultipart_KeysOfOneField|Test_FormBinder_BindMultipart_MapsClearedBetweenRequests|Test_FormBinder_BindMultipart_PointerIntoSlice|Test_FormBinder_BindMultipart_RequiredFile|Test_FormBinder_BindMultipart_SameKeyTwice|Test_FormBinder_BindMultipart_SliceCycle|Test_FormBinder_BindMultipart_StreamedFailureIsFinal|Test_FormBinder_BindMultipart_UnexportedEmbeddedPointer|Test_FormBinder_Bind_MapClearedBetweenRequests|Test_FormBinder_Bind_MixedCaseContentType|Test_FormBinder_Bind_StreamedBody|Test_GetAndPutToThePool|Test_GuardFileHeaders_NothingToRecord|Test_HeaderFields|Test_ReleaseBindData|Test_SetParserDecoder_AliasTagIgnored|Test_SetParserDecoder_CustomConverter|Test_SetParserDecoder_UnknownKeys|Test_Unimplemented_ReturnsError|Test_parse_function_maps|Test_returnErr)$",
+    "./.",
+    "./binder"
+   ],
+   "prompt": "This is the fiber repository. Fix the bug described by this change note, and add a test for it:\n\n\ud83d\udc1b bug: bind multipart parts in a fixed order and cookies by their exact name\n\n* \ud83d\udc1b bug: bind multipart parts in a fixed order and cookies by their exact name\n\nA multipart form keeps its parts in maps, so when several names\naddressed one field, the one that won depended on map order and could\ndiffer between two binds of one request. The parts are now filed in\nsorted name order, and a struct decodes the text parts and the files\ntogether through schema's DecodeValues.\n\nThe cookie binder matches a tagged field only by its exact name, as\nc.Cookies does, through schema's ExactNames: with \"token=a; Token=b\" a\n`cookie:\"token\"` field gets \"a\", and \"Token=b\" alone binds nothing.\n\n* \ud83d\udcd2 docs: state which file wins when two file keys address one field\n\nFiles are bound in the sorted order of their keys, not of their part\nnames, so of user.avatar and user[Avatar] the file of user.avatar wins:\nuser.avatar sorts after user.Avatar. The docs gave the text rule for\nboth. Test_FormBinder_BindMultipart_KeysOfOneField now sends a\nuser[Avatar] file, which sorts last by part name and still loses."
+  },
+  {
+   "id": "zerolog-e1976e8",
+   "language": "go",
+   "repo": "https://github.com/rs/zerolog",
+   "commit": "e1976e82240b40389f8307f7ddbfe6e2bfa34a60",
+   "parent": "63cbf12cb9993d681c404c3398cbcbd3c8e5ffd8",
+   "hidden": [
+    "slog_empty_key_test.go"
+   ],
+   "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-timeout=240s",
+    "-run",
+    "^(TestSlogHandler_DropsOnlyZeroAttr|TestSlogHandler_EmptyKeyAttrInsideGroupKeepsBoundary|TestSlogHandler_InlineGroupDoesNotGainALevel|TestSlogHandler_KeepsEmptyKeyAttr)$",
+    "./."
+   ],
+   "prompt": "This is the zerolog repository. Fix the bug described by this change note, and add a test for it:\n\n\ufefffix(slog): keep the group boundary for an attribute with an empty key\n\nUnder a group, a non-zero attribute with an empty key was logged on the\ngroup name itself: WithGroup(\"g\") plus Info(\"msg\", \"\", \"v\") produced\n\"g\":\"v\", which reads as if the group held a value rather than a field\ninside it.\n\nGive leaf attributes their own key builder that keeps the trailing dot, so\nthe same record logs \"g.\":\"v\". Group names still go through joinPrefix,\nso an inline group (slog.Group(\"\", ...)) keeps nesting under the parent\nprefix instead of gaining a level."
+  },
+  {
+   "id": "zap-3532124",
+   "language": "go",
+   "repo": "https://github.com/uber-go/zap",
+   "commit": "3532124e52751881368f661fc4ba7a57dcd2bd42",
+   "parent": "5ae580e125a8d47b8159e37a6e2e33a8f46c2e18",
+   "hidden": [
+    "http_handler_test.go"
+   ],
+   "command": [
+    "go",
+    "test",
+    "-count=1",
+    "-timeout=240s",
+    "-run",
+    "^(TestAtomicLevelServeHTTP|TestAtomicLevelServeHTTPBadLevel|TestAtomicLevelServeHTTPBrokenWriter)$",
+    "./."
+   ],
+   "prompt": "This is the zap repository. Fix the bug described by this change note, and add a test for it:\n\nfix: accept parameters in AtomicLevel form content types\n\nForm-encoded PUT requests with a `charset` parameter or a mixed-case\nmedia type are currently sent to the JSON decoder and return HTTP 400.\nParse the media type before choosing the decoder, matching `net/http`\nform handling.\n\nFour real HTTP-server regression cases cover form bodies, query\nparameters, and body precedence. They fail before the fix. `make test`\n(including race detection across all modules) and `make lint` pass."
+  },
+  {
+   "id": "click-c353590",
+   "language": "pytest",
+   "repo": "https://github.com/pallets/click",
+   "commit": "c3535905c77a29afc84861b29d3ad366ce5451bd",
+   "parent": "bc36cd1a2b3bc18f401a98476154dbc5a2d212c9",
+   "hidden": [
+    "tests/test_shell_completion.py"
+   ],
+   "command": [
+    "env",
+    "PYTHONPATH=src:.",
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "-o",
+    "addopts=",
+    "tests/test_shell_completion.py"
+   ],
+   "prompt": "This is the click repository. Fix the bug described by this change note, and add a test for it:\n\nFix broken fish completion and multiline help string"
+  },
+  {
+   "id": "sqlglot-cabc6cf",
+   "language": "pytest",
+   "repo": "https://github.com/tobymao/sqlglot",
+   "commit": "cabc6cf87ae02904791debae96dfcb55b8726330",
+   "parent": "b7a989c9d33c8761a794496175a4f0ff9389ab7a",
+   "hidden": [
+    "tests/dialects/test_snowflake.py"
+   ],
+   "command": [
+    "env",
+    "PYTHONPATH=src:.",
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "-o",
+    "addopts=",
+    "tests/dialects/test_snowflake.py"
+   ],
+   "prompt": "This is the sqlglot repository. Fix the bug described by this change note, and add a test for it:\n\nfix(snowflake): preserve SEMANTIC_VIEW clause order\n\n* fix(snowflake): preserve SEMANTIC_VIEW clause order\n\n* feedback 1 (trey)"
+  },
+  {
+   "id": "tomlkit-cb9cb4c",
+   "language": "pytest",
+   "repo": "https://github.com/python-poetry/tomlkit",
+   "commit": "cb9cb4c4a434463891592479e1c01cabe5d68e06",
+   "parent": "ce90030aad6f76495469a308547111dd3e5c770e",
+   "hidden": [
+    "tests/test_utils.py"
+   ],
+   "command": [
+    "env",
+    "PYTHONPATH=src:.",
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "-o",
+    "addopts=",
+    "tests/test_utils.py"
+   ],
+   "prompt": "This is the tomlkit repository. Fix the bug described by this change note, and add a test for it:\n\nfix: write the underlying characters of str subclasses in dumps()\n\nescape_string() called str(s), which dispatches to an overridden __str__ on a str subclass. str-based Enum members were therefore serialized as their repr-like Enum form and custom wrappers produced invalid TOML that could not be parsed back. This restores the 0.15.2 behavior lost in the single-pass escaping rewrite.\n\nString itself is unaffected: its __str__ is str.__str__, so the fast path stays as fast as before."
+  },
+  {
+   "id": "pygments-3e7ed6f",
+   "language": "pytest",
+   "repo": "https://github.com/pygments/pygments",
+   "commit": "3e7ed6f779f11d6a571da6b255978070a8c464d0",
+   "parent": "a9181665d369bb52a5e1bee5cf33eb863369fd89",
+   "hidden": [
+    "tests/test_util.py"
+   ],
+   "command": [
+    "env",
+    "PYTHONPATH=src:.",
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "-o",
+    "addopts=",
+    "tests/test_util.py"
+   ],
+   "prompt": "This is the pygments repository. Fix the bug described by this change note, and add a test for it:\n\nFix quadratic running time of the DOCTYPE lookup"
+  },
+  {
+   "id": "boltons-4e5faa3",
+   "language": "pytest",
+   "repo": "https://github.com/mahmoud/boltons",
+   "commit": "4e5faa3d7e4008d89e0d8bf1ea87b6d9a061a16d",
+   "parent": "961dcff3f42e73b245aef65e377fe82763b257bb",
+   "hidden": [
+    "tests/test_ioutils.py"
+   ],
+   "command": [
+    "env",
+    "PYTHONPATH=src:.",
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "-o",
+    "addopts=",
+    "tests/test_ioutils.py"
+   ],
+   "prompt": "This is the boltons repository. Fix the bug described by this change note, and add a test for it:\n\nFix spooled stream write compatibility and backwards text seeks\n\n* Fix spooled stream write contract and buffered writer compatibility\n\n* Fix backwards character seeks in spooled text streams\n\n* Move spooled stream regressions into existing I/O tests"
+  },
+  {
+   "id": "lark-b974cae",
+   "language": "pytest",
+   "repo": "https://github.com/lark-parser/lark",
+   "commit": "b974caecc8fcffa014afa22ee15b1fdb4a24e489",
+   "parent": "e7c2564859ba865618d81db1a5aa0b9a3ce5ec8e",
+   "hidden": [
+    "tests/test_parser.py"
+   ],
+   "command": [
+    "env",
+    "PYTHONPATH=src:.",
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "-o",
+    "addopts=",
+    "tests/test_parser.py"
+   ],
+   "prompt": "This is the lark repository. Fix the bug described by this change note, and add a test for it:\n\nFix InteractiveParser.copy() sharing the lexer thread with the original"
+  },
+  {
+   "id": "tenacity-b6201ec",
+   "language": "pytest",
+   "repo": "https://github.com/jd/tenacity",
+   "commit": "b6201eceedfc719e996dcbc3f6c17f21011fb236",
+   "parent": "4a74682e0186b5f2d25906aa190cd639c705a958",
+   "hidden": [
+    "tests/test_tenacity.py"
+   ],
+   "command": [
+    "env",
+    "PYTHONPATH=src:.",
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "-o",
+    "addopts=",
+    "tests/test_tenacity.py"
+   ],
+   "prompt": "This is the tenacity repository. Fix the bug described by this change note, and add a test for it:\n\nfix: only treat None and 0 as \"no wait\"\n\nBaseRetrying skipped the wait strategy whenever it was falsy, so a\ncallable strategy that is an empty container or defines __bool__ was\nnever called. Match the \"no wait\" values (None, 0, and sum([]) over no\nstrategies) explicitly, and replace them with wait_none() at construction\nso both the sync and async loops just call the strategy. This drops the\ntruthy-bool type: ignore in both _run_wait.\n\nSupersedes #731.\n\nChange-Id: Ic5b013f36c168a6c387ad912840c4ab944c72f4b"
+  },
+  {
+   "id": "packaging-f91ea79",
+   "language": "pytest",
+   "repo": "https://github.com/pypa/packaging",
+   "commit": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+   "parent": "dec6213e562b69ffb680d5b9a82a899fafe4dc02",
+   "hidden": [
+    "tests/test_markers.py",
+    "tests/test_requirements.py"
+   ],
+   "command": [
+    "env",
+    "PYTHONPATH=src:.",
+    "python3",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "-o",
+    "addopts=",
+    "tests/test_markers.py",
+    "tests/test_requirements.py"
+   ],
+   "prompt": "This is the packaging repository. Fix the bug described by this change note, and add a test for it:\n\nfix: defer formatting parse exception messages\n\n* fix: defer formatting parse exception messages\n\nPreserve ValueError construction for subclasses and arguments that cannot be formatted during initialization. Compute the fallback message on first access while keeping the parser-supplied diagnostics.\n\nAssisted-by: OpenAI Codex\n\n* Match functools import style in requirements\n\n---------"
+  },
+  {
+   "id": "express-18e5985",
+   "language": "js",
+   "repo": "https://github.com/expressjs/express",
+   "commit": "18e5985b8a9d5e8423db0a9121f22bdaecd5b120",
+   "parent": "59e205a57a04fced6bb7b8ec0b5dec29461a9996",
+   "hidden": [
+    "test/res.send.js"
+   ],
+   "command": [
+    "npx",
+    "mocha",
+    "--require",
+    "test/support/env",
+    "test/res.send.js"
+   ],
+   "prompt": "This is the express repository. Fix the bug described by this change note, and add a test for it:\n\nfix(res.send): add Content-Length header only if Transfer-Encoding is not present\n\n* fix(respond): add Content-Length header only if Transfer-Encoding is not present\n\n* fix(response): used get('Transfer-Encoding')\n\n* test(res.send): covered Transfer-Encoding and Content-Length headers logic\n\n* chore(response): removed comment\n\n* chore(res.redirect): revert changes to focus on res.send\n\n* test(res.send): added tests for all transfer encodings\n\n* docs: update History.md to include bug fix for HTTP header conflict in res.send()\n\n---------"
+  },
+  {
+   "id": "commander-js-6320660",
+   "language": "js",
+   "repo": "https://github.com/tj/commander.js",
+   "commit": "6320660fcbced18d458eac165f992440d45a1ae2",
+   "parent": "b2be0c76ceb565c0833aaeba8baed1d546f61bae",
+   "hidden": [
+    "tests/incrementNodeInspectorPort.test.cjs"
+   ],
+   "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "tests/incrementNodeInspectorPort.test.cjs"
+   ],
+   "prompt": "This is the commander.js repository. Fix the bug described by this change note, and add a test for it:\n\nfix: increment inspector port for IPv6 hosts\n\n* fix: increment inspector port for IPv6 hosts\n\n* test: separate IPv6 inspector cases and explain host patterns\n\n* Expand comments for inspector port processing.\n\n---------"
+  },
+  {
+   "id": "luxon-aeb7427",
+   "language": "js",
+   "repo": "https://github.com/moment/luxon",
+   "commit": "aeb7427a8d27f9737bf6d93f836296fe964471de",
+   "parent": "f2e767dbc74f0b037683a362571f6ec26df035db",
+   "hidden": [
+    "test/interval/info.test.js"
+   ],
+   "command": [
+    "npx",
+    "jest",
+    "--ci",
+    "test/interval/info.test.js"
+   ],
+   "prompt": "This is the luxon repository. Fix the bug described by this change note, and add a test for it:\n\nfix(interval): respect endpoint zones in hasSame for empty intervals\n\nInterval#hasSame short-circuited to true for any empty interval, ignoring\nthe case where the two endpoints share an instant but sit in different\nzones with differing local unit values. Compare the endpoints directly\ninstead so a zone mismatch is respected."
+  },
+  {
+   "id": "fastify-af612e6",
+   "language": "js",
+   "repo": "https://github.com/fastify/fastify",
+   "commit": "af612e69ae7fcd8bdc797e53922dc11f9066e663",
+   "parent": "303f53c4d5c44a3af4851d854a9fe95e55a9372f",
+   "hidden": [
+    "test/http2/unknown-http-method.test.js"
+   ],
+   "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "test/http2/unknown-http-method.test.js"
+   ],
+   "prompt": "This is the fastify repository. Fix the bug described by this change note, and add a test for it:\n\nfix(404): route unknown HTTP/2 methods to the not-found handler\n\nHTTP/2 accepts any `:method`, but the 404 router only registers the\nstandard methods, so a request with an unknown method (for example `FOO`\nor a lowercase `get`) never matched a not-found route. It fell through\nto the router fallback, which skips the `onRequest`/`onResponse` hooks\nand any `setNotFoundHandler` handler, answers with `FST_ERR_NOT_FOUND`,\nand builds the whole 404 router tree with `prettyPrint()` on every\nrequest, logging it even when `disableRequestLogging` is set. HTTP/1.1\nis not affected because Node.js rejects unknown methods with a 400.\n\nThe fallback now looks the URL up with a known method, since the\nnot-found routes are registered for every method, and dispatches to the\nmatching not-found handler. Unknown methods get the same handling as any\nother unmatched request, including encapsulated not-found handlers and\ntheir hooks. As a consequence, an unknown method with a malformed URL\nnow gets a 400 `FST_ERR_BAD_URL`, as known methods already do, instead\nof a 404. The existing `unknown-http-method` test asserted the old\n`FST_ERR_NOT_FOUND` body and is updated to the regular 404 response."
+  },
+  {
+   "id": "koa-87a1107",
+   "language": "js",
+   "repo": "https://github.com/koajs/koa",
+   "commit": "87a110705c2e108d30cc87bb8e4468eb34904e45",
+   "parent": "72d7954fed60d0c8f3c2fcb3c94597910b004bb5",
+   "hidden": [
+    "tests/unit/application/respond.test.js"
+   ],
+   "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "tests/unit/application/respond.test.js"
+   ],
+   "prompt": "This is the koa repository. Fix the bug described by this change note, and add a test for it:\n\nfix: handle HTTP/2 streams in response.writable and HEAD errors\n\n## Checklist\n\n- [x] I have ensured my pull request is not behind the main or master\nbranch of the original repository.\n- [x] I have rebased all commits where necessary so that reviewing this\npull request can be done without having to merge it first.\n- [x] I have written a commit message that passes commitlint linting.\n- [x] I have ensured that my code changes pass linting tests.\n- [x] I have ensured that my code changes pass unit tests.\n- [x] I have described my pull request and the reasons for code changes\nalong with context if necessary.\n\n## Summary by Sourcery\n\nFix response writability detection and HEAD error handling across HTTP/2\nand HTTP/1.1.\n\nBug Fixes:\n- Correct HTTP/2 response writability checks so HEAD responses retain\nnormal header handling and closed or reset streams are reported as\nnon-writable.\n- End HEAD error responses without a body while preserving the error\nresponse Content-Length, avoiding invalid writes on HTTP/2 and HTTP/1.1.\n\nTests:\n- Add HTTP/2 and HTTP/1.1 coverage for HEAD errors, HTTP/2 response\nwritability states, and reset streams.\n\n<!-- This is an auto-generated comment: release notes by coderabbit.ai\n-->\n<!-- coderabbit-ai-generated:v1 -->\n\n## Summary by CodeRabbit\n\n* **Bug Fixes**\n* Improved cleanup of streaming responses over HTTP/2, including when a\nstream closes before or after cleanup is scheduled.\n* Ensured unused response bodies are cancelled on stream closure and\ncompleted GET responses are sent before cleanup.\n<!-- end of auto-generated comment: release notes by coderabbit.ai -->\n\n## Checklist\n\n- [ ] I have ensured my pull request is not behind the main or master\nbranch of the original repository.\n- [ ] I have rebased all commits where necessary so that reviewing this\npull request can be done without having to merge it first.\n- [ ] I have written a commit message that passes commitlint linting.\n- [ ] I have ensured that my code changes pass linting tests.\n- [ ] I have ensured that my code changes pass unit tests.\n- [ ] I have described my pull request and the reasons for code changes\nalong with context if necessary."
+  },
+  {
+   "id": "yaml-9fa8098",
+   "language": "js",
+   "repo": "https://github.com/eemeli/yaml",
+   "commit": "9fa8098fa40e318b260884f3e7b853ddb3b9f023",
+   "parent": "6c13734af8dac735644d9c137c6d1c79987d97db",
+   "hidden": [
+    "tests/doc/anchors.ts"
+   ],
+   "command": [
+    "npx",
+    "vitest",
+    "run",
+    "tests/doc/anchors.ts"
+   ],
+   "prompt": "This is the yaml repository. Fix the bug described by this change note, and add a test for it:\n\nfix: JS type of self-referential mappings when used as merge sources"
+  },
+  {
+   "id": "execa-ed80079",
+   "language": "js",
+   "repo": "https://github.com/sindresorhus/execa",
+   "commit": "ed80079bc4e21a259fdc521c5a4b27126b308c9a",
+   "parent": "0ba2b6ebaecfb68140817839863fa12c96d2b587",
+   "hidden": [
+    "test/transform/encoding-multibyte.js"
+   ],
+   "command": [
+    "node",
+    "--test",
+    "--test-reporter=spec",
+    "test/transform/encoding-multibyte.js"
+   ],
+   "prompt": "This is the execa repository. Fix the bug described by this change note, and add a test for it:\n\nFix synchronous transforms reordering mixed text and byte chunks\n\nStrings were not encoded before the next transform decoded them, so the chunks of a split character were reordered. Synchronous methods now encode strings like `Transform`'s `decodeStrings` option does."
+  },
+  {
+   "id": "jsdom-00a6211",
+   "language": "js",
+   "repo": "https://github.com/jsdom/jsdom",
+   "commit": "00a6211d4e2406110b349fd27f5ec726bf5ce8b0",
+   "parent": "f6fa642e9523a1c80bbb84b6a3fbce4c29b35683",
+   "hidden": [
+    "test/api/resources-dispatcher.js"
+   ],
+   "command": [
+    "npx",
+    "mocha",
+    "test/api/resources-dispatcher.js"
+   ],
+   "prompt": "This is the jsdom repository. Fix the bug described by this change note, and add a test for it:\n\nFix undici v6/v7 cross-version global dispatcher compatibility\n\nWhen Node's built-in fetch() runs before jsdom is imported, a v6 undici Agent becomes the global dispatcher. jsdom (using v7) then passes new-style handlers to it, which v6 rejects because it expects old-style methods (onConnect, onError, etc.).\n\nUse undici's UnwrapHandler to convert handlers to old-style before passing them to the base dispatcher. Old-style handlers are accepted by both v6 and v7."
+  },
+  {
+   "id": "ripgrep-3e85c6c",
+   "language": "rust",
+   "repo": "https://github.com/BurntSushi/ripgrep",
+   "commit": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+   "parent": "4a51093f78bfbef86d89275f4916fd6b6039fe9e",
+   "hidden": [
+    "tests/feature.rs"
+   ],
+   "command": [
+    "cargo",
+    "test",
+    "--offline",
+    "-p",
+    "ripgrep"
+   ],
+   "prompt": "This is the ripgrep repository. Fix the bug described by this change note, and add a test for it:\n\nfix: clear trailing backgrounds after colored matches\n\nWhen a background-colored match wraps while the terminal scrolls, the\nnewly exposed row inherits that background. Resetting SGR leaves the\nunused cells colored after the match. Emit erase-to-end-of-line after\nthe reset, matching GNU grep's behavior.\n\nOnly emit the escape for a background color and an ANSI-capable writer, and\nbypass the byte counter for this control sequence."
+  },
+  {
+   "id": "bat-cb8b637",
+   "language": "rust",
+   "repo": "https://github.com/sharkdp/bat",
+   "commit": "cb8b6375747241e45ac129278b0fc8f8e0979699",
+   "parent": "391e7ff072e9349dd7d2f695d84f0650e895a183",
+   "hidden": [
+    "tests/integration_tests.rs"
+   ],
+   "command": [
+    "cargo",
+    "test",
+    "--offline",
+    "-p",
+    "bat"
+   ],
+   "prompt": "This is the bat repository. Fix the bug described by this change note, and add a test for it:\n\nfix(cache): allow --help flag for cache subcommand\n\n* fix(cache): allow --help flag for cache subcommand\n\n* docs: add changelog entry for cache --help fix"
+  },
+  {
+   "id": "regex-4733e28",
+   "language": "rust",
+   "repo": "https://github.com/rust-lang/regex",
+   "commit": "4733e28ba4f281f643ce93e4089eccbb9a9d5a5a",
+   "parent": "5ea3eb1e95f0338e283f5f0b4681f0891a1cd836",
+   "hidden": [
+    "regex-automata/tests/dfa/onepass/mod.rs",
+    "regex-automata/tests/dfa/onepass/regression.rs",
+    "regex-automata/tests/nfa/thompson/backtrack/mod.rs",
+    "regex-automata/tests/nfa/thompson/backtrack/regression.rs",
+    "regex-automata/tests/nfa/thompson/pikevm/mod.rs",
+    "regex-automata/tests/nfa/thompson/pikevm/regression.rs"
+   ],
+   "command": [
+    "cargo",
+    "test",
+    "--offline",
+    "-p",
+    "regex-automata"
+   ],
+   "prompt": "This is the regex repository. Fix the bug described by this change note, and add a test for it:\n\nautomata: fix `onepass::DFA::try_search_slots` panic when too many slots are given\n\nThe API specifically documents that the caller may provide *any* number\nof slots. But the onepass implementation was panicking when too many\nwere provided. (I had only considered the case when too few were\nprovided when I wrote one-pass implementation I think.)\n\nThis already works for the PikeVM and the bounded backtracker. This\ncommit adds tests covering those as well.\n\nNote that the bug report specifically cites a zero-repetition capture\ngroup as the instigator here. While that may have provided the\ncircumstances for the bug to appear, the actual bug is more general than\nthat. You don't need any capture groups at all to provoke it. You just\nneed to provide more slots than there are in the compiled regex."
+  },
+  {
+   "id": "http-3dd9f5e",
+   "language": "rust",
+   "repo": "https://github.com/hyperium/http",
+   "commit": "3dd9f5e1c3c228c26e6836ee60b36129351bfd3b",
+   "parent": "c6af28bfd8ef171a7f8c61e551d3ee68db4ca577",
+   "hidden": [
+    "tests/header_map.rs"
+   ],
+   "command": [
+    "cargo",
+    "test",
+    "--offline",
+    "-p",
+    "http"
+   ],
+   "prompt": "This is the http repository. Fix the bug described by this change note, and add a test for it:\n\nfix(header): don't panic in OccupiedEntry::insert_mult with 3 or more values"
+  },
+  {
+   "id": "minijinja-158fe08",
+   "language": "rust",
+   "repo": "https://github.com/mitsuhiko/minijinja",
+   "commit": "158fe0854c79469d9aa1d5e60f52aea5fa7deb36",
+   "parent": "be2e333e8ea0627e37a35344a6f0f8ef75764f9a",
+   "hidden": [
+    "minijinja/tests/test_regressions.rs"
+   ],
+   "command": [
+    "cargo",
+    "test",
+    "--offline",
+    "-p",
+    "minijinja"
+   ],
+   "prompt": "This is the minijinja repository. Fix the bug described by this change note, and add a test for it:\n\nfix: evaluate any expression in {% do %}\n\nJinja2's do tag parses a tuple of expressions and discards the result.\nMiniJinja only accepted a call, so a conditional or `{% do a(), b() %}`\nfailed. Calls still run for their side effects."
+  },
+  {
+   "id": "reedline-67c15b6",
+   "language": "rust",
+   "repo": "https://github.com/nushell/reedline",
+   "commit": "67c15b6e6c8996a72eaea8e167c43d3b9ad31411",
+   "parent": "bdde7937d14d13f401a369259429680927463831",
+   "hidden": [
+    "src/painting/frame/tests/place.rs",
+    "src/painting/frame/tests/write.rs"
+   ],
+   "command": [
+    "cargo",
+    "test",
+    "--offline",
+    "-p",
+    "reedline"
+   ],
+   "prompt": "This is the reedline repository. Fix the bug described by this change note, and add a test for it:\n\nfix(painter): clear the screen before a frame is written, to end stale wraps\n\nThe frame writer cleared every row behind its text and the rows below the frame. That leaves the same cells as clearing first, but not the same lines: tmux keeps a wrap with the row it leaves and drops it only when the row is erased from its first column. A buffer that grew onto the row a wrapped status line had started on stayed joined to the row below, for a copy and when a resize reflowed the screen. A full row written over one that had wrapped kept its wrap in the same way.\n\nThe screen is now cleared from the anchor down before the first row, as the streaming painter does it, and nothing is erased after.\n\nThe test screen forgets a wrap on any erase, so the status line case shows only in tmux and is pinned by the bytes sent."
+  }
+ ]
+}
