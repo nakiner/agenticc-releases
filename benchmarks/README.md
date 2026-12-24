@@ -12,7 +12,7 @@ test the upstream fix added. In every cell agenticc comes first.
 
 | Model | Its own agent | Solved | Time | Cost | Measured |
 | --- | --- | --- | --- | --- | --- |
-| Opus 5.6 | Claude Code | 47/64 · 48/64 | 2,366 s · 3,141 s · **-25%** | $8.91 · $12.53 · **-29%** | 24 Dec |
+| Opus 5.6 | Claude Code | 46/64 · 46/64 | 1,735 s · 2,802 s · **-38%** | $8.09 · $12.86 · **-37%** | 24 Dec |
 | Sonnet 5.5 | Claude Code | 35/64 · 37/64 | 1,419 s · 2,000 s · **-29%** | $2.05 · $3.74 · **-45%** | 24 Dec |
 | Haiku 5.5 | Claude Code | 35/64 · 41/64 | 1,868 s · 2,914 s · **-36%** | $0.29 · $0.47 · **-38%** | 24 Dec |
 | Gemini 4 Neon | agy | 23/32 · 24/32 | 5,226 s · 7,085 s · **-26%** | $15.68 · $21.30 · **-26%** | 24 Dec |
@@ -32,10 +32,10 @@ Seven from agenticc's own repository and six from other projects, three runs eac
 
 ## What to know
 
-- **Solved.** On the 32 projects agenticc solves slightly fewer tasks than the other agents, most
-  visibly on Haiku.
+- **Solved.** On the 32 projects agenticc solves as many tasks as Claude Code on Opus and slightly fewer than
+  the other agents elsewhere, most visibly on Haiku.
 - **Cost** is what the tokens cost at the API list price. Claude Code keeps its cache for an hour at a
-  higher price; at one cache price agenticc is 5% cheaper on Opus, 31% on Sonnet and 28% on Haiku
+  higher price; at one cache price agenticc is 16% cheaper on Opus, 31% on Sonnet and 28% on Haiku
   on the 32 projects.
 - **Time and cost** are sums of each task's median, at medium effort. Speed changes with the
   hour and the day, so compare within a row, not between rows.

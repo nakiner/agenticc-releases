@@ -4,13 +4,13 @@
 <text x="24" y="56" font-size="13" fill="#666666">32 bug fixes in projects it had never seen. The dashed line is the other agent; shorter is better.</text>
 <text x="190" y="90" font-size="14" font-weight="600" fill="#191919">Time</text>
 <line x1="190" y1="102" x2="190" y2="332" stroke="#e4e4e4"/>
-<path d="M190 114h199.4a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-199.4z" fill="#257de0"/>
+<path d="M190 114h163.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-163.2z" fill="#257de0"/>
 <path d="M190 160h187.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-187.6z" fill="#257de0"/>
 <path d="M190 206h169.1a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-169.1z" fill="#257de0"/>
 <path d="M190 252h195.2a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-195.2z" fill="#257de0"/>
 <path d="M190 298h255.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-255.0z" fill="#257de0"/>
 <line x1="460" y1="102" x2="460" y2="332" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="470" y="129.0" font-size="14" font-weight="600" fill="#191919">−25%</text>
+<text x="470" y="129.0" font-size="14" font-weight="600" fill="#191919">−38%</text>
 <text x="470" y="175.0" font-size="14" font-weight="600" fill="#191919">−29%</text>
 <text x="470" y="221.0" font-size="14" font-weight="600" fill="#191919">−36%</text>
 <text x="470" y="267.0" font-size="14" font-weight="600" fill="#191919">−26%</text>
@@ -19,13 +19,13 @@
 <text x="460" y="352" font-size="12" text-anchor="middle" fill="#666666">other agent = 100%</text>
 <text x="560" y="90" font-size="14" font-weight="600" fill="#191919">Cost</text>
 <line x1="560" y1="102" x2="560" y2="332" stroke="#e4e4e4"/>
-<path d="M560 114h188.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-188.0z" fill="#257de0"/>
+<path d="M560 114h165.9a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-165.9z" fill="#257de0"/>
 <path d="M560 160h144.0a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-144.0z" fill="#257de0"/>
 <path d="M560 206h162.6a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-162.6z" fill="#257de0"/>
 <path d="M560 252h194.8a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-194.8z" fill="#257de0"/>
 <path d="M560 298h157.1a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-157.1z" fill="#257de0"/>
 <line x1="830" y1="102" x2="830" y2="332" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="840" y="129.0" font-size="14" font-weight="600" fill="#191919">−29%</text>
+<text x="840" y="129.0" font-size="14" font-weight="600" fill="#191919">−37%</text>
 <text x="840" y="175.0" font-size="14" font-weight="600" fill="#191919">−45%</text>
 <text x="840" y="221.0" font-size="14" font-weight="600" fill="#191919">−38%</text>
 <text x="840" y="267.0" font-size="14" font-weight="600" fill="#191919">−26%</text>

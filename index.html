@@ -521,7 +521,7 @@ footer a { color: var(--muted); }
           <div class="legend"><span><i style="background:var(--accent)"></i>agenticc</span><span><i style="background:var(--other)"></i>published</span></div>
         </div>
         <div id="tb"></div>
-        <p class="note">Share of tasks passed. agenticc ran 63 of the 66 tasks (three need a GPU), one attempt each; Opus at medium effort is the average of four such rounds, which gave 55 to 63%. The published figures are other people's runs of all 66 tasks on other machines, by <a href="https://artificialanalysis.ai/agents/coding-agents">Artificial Analysis</a> and, for Opus at high effort, also the <a href="https://llmlearner.com/rankings/terminal-bench-4-1">official board</a>. A few points either way is chance; at high effort agenticc was behind.</p>
+        <p class="note">Share of tasks passed. agenticc ran 63 of the 66 tasks (three need a GPU), one attempt each; Opus at medium effort is the average of four such rounds, which gave 55 to 63%. The published figures are other people's runs of all 66 tasks on other machines, by <a href="https://artificialanalysis.ai/agents/coding-agents">Artificial Analysis</a> and, for Opus at high effort, also the <a href="https://llmlearner.com/rankings/terminal-bench-4-1">official board</a>. In the published Opus runs an older Claude model answers when Opus refuses, about one attempt in ten; here a refusal counts as failed. A few points either way is chance; at high effort agenticc was behind.</p>
       </div>
     </div>
   </section>
@@ -560,7 +560,7 @@ footer a { color: var(--muted); }
       <h2>Faster, and it asks less.</h2>
       <p class="sub-lede">agenticc now reads and sends less, trusts the tests the model has just run, and keeps long work going when something fails on the way.</p>
       <div class="new-grid">
-        <div class="new wide reveal"><span class="stat">−25%<small>time</small></span><h3>Faster than Claude Code on projects it had never seen</h3><p>32 real bug fixes in Go, Python, JavaScript and Rust on Opus 5.6, side by side in the same hour: 47 of 64 runs solved against 48, in 25% less time and at 29% lower cost. On Sonnet 5.5, Haiku 5.5 and Gemini 4 Neon it takes 26 to 36% less time than the model's own agent.</p></div>
+        <div class="new wide reveal"><span class="stat">−38%<small>time</small></span><h3>Faster than Claude Code on projects it had never seen</h3><p>32 real bug fixes in Go, Python, JavaScript and Rust on Opus 5.6, side by side in the same hour: 46 of 64 runs solved against 46, in 38% less time and at 37% lower cost. On Sonnet 5.5, Haiku 5.5 and Gemini 4 Neon it takes 26 to 36% less time than the model's own agent.</p></div>
         <div class="new reveal"><span class="stat">Tests</span><h3>Its own tests count</h3><p>When the model's tests passed on the final files, the project's suite is not run again. A suite that was broken before you came no longer sends it back to work.</p></div>
         <div class="new reveal"><span class="stat">Sandbox</span><h3>Fewer questions</h3><p>Under Approve for me, what stays in the closed sandbox runs without asking. A judge model answers for deletes and for whatever can reach outside it.</p></div>
         <div class="new reveal"><span class="stat">Goes on</span><h3>A failed tool ends nothing</h3><p>An MCP server that crashes, a lost connection or a command cut off in mid-run is told to the model, which checks and carries on in the same turn.</p></div>
@@ -1004,7 +1004,7 @@ footer a { color: var(--muted); }
   // ---------- every model against its own agent: [solved, runs, seconds, $] of agenticc, then of the other ----------
   var VS = {
     projects: [
-      ['Opus 5.6', 'Claude Code', [47, 64, 2366, 8.91], [48, 64, 3141, 12.53]],
+      ['Opus 5.6', 'Claude Code', [46, 64, 1735, 8.09], [46, 64, 2802, 12.86]],
       ['Sonnet 5.5', 'Claude Code', [35, 64, 1419, 2.05], [37, 64, 2000, 3.74]],
       ['Haiku 5.5', 'Claude Code', [35, 64, 1868, .29], [41, 64, 2914, .47]],
       ['Gemini 4 Neon', 'Antigravity', [23, 32, 5226, 15.68], [24, 32, 7085, 21.30]],
@@ -1013,7 +1013,7 @@ footer a { color: var(--muted); }
     tasks: ORDER.map(function (k) { return [M[k].name, M[k].other.replace(' CLI', k === 'gemini' ? '' : ' CLI'), M[k].tot.a, M[k].tot.o]; })
   };
   var VSNOTE = {
-    projects: '32 real bug fixes in Go, Python, JavaScript and Rust, one a project agenticc had never seen, picked by a script and graded by the test the upstream fix added. Shorter is better; the dashed line is the other agent. agenticc solved slightly fewer of them, most visibly on Haiku. Part of the cost gap on the Claude models is Claude Code\'s dearer one-hour cache: at one cache price it is 5% on Opus, 31% on Sonnet and 28% on Haiku.',
+    projects: '32 real bug fixes in Go, Python, JavaScript and Rust, one a project agenticc had never seen, picked by a script and graded by the test the upstream fix added. Shorter is better; the dashed line is the other agent. agenticc solved as many on Opus and slightly fewer elsewhere, most visibly on Haiku. Part of the cost gap on the Claude models is Claude Code\'s dearer one-hour cache: at one cache price it is 16% on Opus, 31% on Sonnet and 28% on Haiku.',
     tasks: 'Seven repairs from agenticc\'s own repository and six bug fixes from other projects, three runs each. Shorter is better; the dashed line is the other agent.'
   };
   function renderVs(set) {
@@ -1038,10 +1038,10 @@ footer a { color: var(--muted); }
 
   // ---------- Terminal-Bench 4.1: % passed, agenticc and what others published ----------
   var TB = [
-    ['Opus 5.6', 'medium effort', 59, [[63, 'Claude Code']]],
-    ['Opus 5.6', 'high effort', 60, [[65, 'Claude Code'], [67.2, 'official board']]],
-    ['GPT 6.3 Astra', 'medium effort', 59, [[61.6, 'Artificial Analysis']]],
-    ['GPT 6.3 Astra', 'high effort', 56, [[68.7, 'Artificial Analysis']]]
+    ['Opus 5.6', 'medium effort', 59, [[62.6, 'Claude Code']]],
+    ['Opus 5.6', 'high effort', 60, [[64.6, 'Claude Code'], [67.2, 'official board']]],
+    ['GPT 6.3 Astra', 'medium effort', 59, [[63.1, 'Codex CLI']]],
+    ['GPT 6.3 Astra', 'high effort', 56, [[67.2, 'Codex CLI']]]
   ];
   (function () {
     var lo = 50, hi = 75, at = function (v) { return ((v - lo) / (hi - lo) * 100).toFixed(1) + '%'; };

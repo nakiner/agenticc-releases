@@ -107,13 +107,13 @@ test fails before it and passes after it, with a change note that says what is w
 note; the hidden check is the upstream test. Every agent starts cold, as in a fresh checkout. Medium
 effort; two runs a task on the Claude models, one on Gemini and three on Astra.
 
-- **Solved, all runs of 24 Dec together:** agenticc 216 of 352, the other agents 230. Chance alone gives such a
-  gap about once in 25.
+- **Solved, all runs of 24 Dec together:** agenticc 262 of 416, the other agents 276, counting both Opus rounds.
 - **A first round of Sonnet and Haiku** the same day, before tests piped into `tail` were counted: Haiku 40/64 ·
   2,190 s · $0.30 against Claude Code 41/64 · 3,216 s · $0.47; Sonnet 36/64 · 1,761 s · $2.12 against 39/64 ·
   1,761 s · $3.51.
-- **Opus once more**, after a repair that reached 16 of the projects: 26/32 · 861 s · $4.48 there, where the
-  table's runs took 1,435 s ($4.92) and Claude Code 1,623 s ($6.79), 26/32 each.
+- **Opus through the day.** The table is the evening round, agenticc and Claude Code side by side. An earlier
+  round that morning, before the last repair to agenticc: 47/64 · 2,366 s · $8.91 against Claude Code
+  48/64 · 3,141 s · $12.53.
 - **Gemini 4 Helium** on 20 of the projects, three runs each: 59/60 · 1,171 s.
 - Seven tasks were passed by no agent in any run (`chi-7a71d40`, `chroma-fdbe541`, `fiber-eb6c500`,
   `minijinja-158fe08`, `packaging-f91ea79`, `reedline-67c15b6`, `validator-a2209a9`); in two of them (chi, fiber)
@@ -123,38 +123,38 @@ effort; two runs a task on the Claude models, one on Gemini and three on Astra.
 
 | Task | agenticc | Claude Code | Time | Cost |
 | --- | --- | --- | --- | --- |
-| `chi-7a71d40` | 0/2 · 55 s · $0.217 | 0/2 · 90 s · $0.306 | -39% | -29% |
-| `chroma-fdbe541` | 0/2 · 32 s · $0.180 | 0/2 · 41 s · $0.242 | -22% | -26% |
-| `cobra-746ef07` | 2/2 · 30 s · $0.115 | 2/2 · 30 s · $0.158 | -1% | -28% |
-| `common-3eb5e58` | 2/2 · 34 s · $0.114 | 2/2 · 37 s · $0.145 | -8% | -21% |
-| `echo-3973c3c` | 2/2 · 60 s · $0.260 | 2/2 · 87 s · $0.347 | -30% | -25% |
-| `fiber-eb6c500` | 0/2 · 140 s · $0.746 | 0/2 · 190 s · $0.969 | -26% | -23% |
-| `gin-ea9fab9` | 2/2 · 60 s · $0.160 | 2/2 · 99 s · $0.218 | -39% | -27% |
-| `validator-a2209a9` | 0/2 · 28 s · $0.112 | 0/2 · 42 s · $0.166 | -34% | -32% |
-| `zap-3532124` | 2/2 · 58 s · $0.118 | 2/2 · 83 s · $0.216 | -31% | -45% |
-| `zerolog-e1976e8` | 1/2 · 52 s · $0.145 | 2/2 · 42 s · $0.205 | +24% | -29% |
-| `boltons-4e5faa3` | 2/2 · 72 s · $0.324 | 2/2 · 63 s · $0.457 | +14% | -29% |
-| `click-c353590` | 2/2 · 43 s · $0.228 | 2/2 · 62 s · $0.366 | -30% | -38% |
-| `lark-b974cae` | 2/2 · 38 s · $0.242 | 2/2 · 33 s · $0.275 | +15% | -12% |
-| `packaging-f91ea79` | 0/2 · 55 s · $0.276 | 0/2 · 65 s · $0.310 | -15% | -11% |
-| `pygments-3e7ed6f` | 2/2 · 128 s · $0.228 | 2/2 · 136 s · $0.284 | -6% | -20% |
-| `sqlglot-cabc6cf` | 0/2 · 136 s · $0.301 | 0/2 · 115 s · $0.296 | +18% | +2% |
-| `tenacity-b6201ec` | 2/2 · 48 s · $0.295 | 2/2 · 44 s · $0.432 | +10% | -32% |
-| `tomlkit-cb9cb4c` | 2/2 · 48 s · $0.234 | 2/2 · 46 s · $0.325 | +4% | -28% |
-| `commander-js-6320660` | 2/2 · 37 s · $0.130 | 2/2 · 44 s · $0.205 | -16% | -37% |
-| `execa-ed80079` | 2/2 · 82 s · $0.255 | 2/2 · 284 s · $0.509 | -71% | -50% |
-| `express-18e5985` | 2/2 · 23 s · $0.106 | 2/2 · 23 s · $0.164 | +0% | -36% |
-| `fastify-af612e6` | 2/2 · 59 s · $0.370 | 2/2 · 86 s · $0.551 | -31% | -33% |
-| `jsdom-00a6211` | 2/2 · 221 s · $0.558 | 2/2 · 119 s · $0.595 | +86% | -6% |
-| `koa-87a1107` | 2/2 · 127 s · $0.390 | 2/2 · 148 s · $0.566 | -14% | -31% |
-| `luxon-aeb7427` | 2/2 · 23 s · $0.091 | 2/2 · 39 s · $0.158 | -39% | -43% |
-| `yaml-9fa8098` | 2/2 · 50 s · $0.215 | 2/2 · 73 s · $0.435 | -32% | -51% |
-| `bat-cb8b637` | 2/2 · 102 s · $0.205 | 2/2 · 104 s · $0.313 | -2% | -34% |
-| `http-3dd9f5e` | 2/2 · 37 s · $0.144 | 2/2 · 36 s · $0.243 | +3% | -41% |
-| `minijinja-158fe08` | 0/2 · 142 s · $0.652 | 0/2 · 172 s · $0.875 | -17% | -26% |
-| `reedline-67c15b6` | 0/2 · 187 s · $0.745 | 0/2 · 244 s · $1.044 | -23% | -29% |
-| `regex-4733e28` | 2/2 · 83 s · $0.388 | 2/2 · 383 s · $0.587 | -78% | -34% |
-| `ripgrep-3e85c6c` | 2/2 · 74 s · $0.365 | 2/2 · 82 s · $0.568 | -9% | -36% |
+| `chi-7a71d40` | 0/2 · 55 s · $0.227 | 0/2 · 79 s · $0.300 | -30% | -24% |
+| `chroma-fdbe541` | 0/2 · 35 s · $0.146 | 0/2 · 28 s · $0.245 | +25% | -41% |
+| `cobra-746ef07` | 2/2 · 25 s · $0.105 | 2/2 · 27 s · $0.162 | -7% | -35% |
+| `common-3eb5e58` | 2/2 · 28 s · $0.098 | 2/2 · 45 s · $0.153 | -38% | -36% |
+| `echo-3973c3c` | 2/2 · 50 s · $0.263 | 2/2 · 73 s · $0.384 | -31% | -32% |
+| `fiber-eb6c500` | 0/2 · 133 s · $0.733 | 0/2 · 234 s · $1.171 | -43% | -37% |
+| `gin-ea9fab9` | 2/2 · 48 s · $0.145 | 2/2 · 103 s · $0.230 | -53% | -37% |
+| `validator-a2209a9` | 0/2 · 24 s · $0.110 | 0/2 · 24 s · $0.172 | -1% | -36% |
+| `zap-3532124` | 2/2 · 50 s · $0.107 | 2/2 · 71 s · $0.219 | -30% | -51% |
+| `zerolog-e1976e8` | 1/2 · 39 s · $0.149 | 0/2 · 37 s · $0.210 | +4% | -29% |
+| `boltons-4e5faa3` | 2/2 · 66 s · $0.313 | 2/2 · 68 s · $0.494 | -3% | -37% |
+| `click-c353590` | 2/2 · 40 s · $0.237 | 2/2 · 72 s · $0.428 | -44% | -45% |
+| `lark-b974cae` | 2/2 · 27 s · $0.211 | 2/2 · 30 s · $0.282 | -10% | -25% |
+| `packaging-f91ea79` | 0/2 · 32 s · $0.187 | 0/2 · 67 s · $0.334 | -53% | -44% |
+| `pygments-3e7ed6f` | 2/2 · 46 s · $0.164 | 2/2 · 136 s · $0.307 | -66% | -47% |
+| `sqlglot-cabc6cf` | 0/2 · 24 s · $0.179 | 0/2 · 46 s · $0.292 | -47% | -39% |
+| `tenacity-b6201ec` | 2/2 · 39 s · $0.266 | 2/2 · 46 s · $0.402 | -14% | -34% |
+| `tomlkit-cb9cb4c` | 2/2 · 32 s · $0.173 | 2/2 · 40 s · $0.340 | -19% | -49% |
+| `commander-js-6320660` | 2/2 · 28 s · $0.130 | 2/2 · 57 s · $0.228 | -50% | -43% |
+| `execa-ed80079` | 1/2 · 65 s · $0.252 | 2/2 · 394 s · $0.575 | -84% | -56% |
+| `express-18e5985` | 2/2 · 21 s · $0.106 | 2/2 · 22 s · $0.165 | -3% | -36% |
+| `fastify-af612e6` | 2/2 · 96 s · $0.420 | 2/2 · 180 s · $0.576 | -47% | -27% |
+| `jsdom-00a6211` | 2/2 · 80 s · $0.457 | 2/2 · 94 s · $0.622 | -15% | -27% |
+| `koa-87a1107` | 2/2 · 78 s · $0.388 | 2/2 · 112 s · $0.522 | -30% | -26% |
+| `luxon-aeb7427` | 2/2 · 19 s · $0.079 | 2/2 · 39 s · $0.173 | -51% | -54% |
+| `yaml-9fa8098` | 2/2 · 66 s · $0.245 | 2/2 · 64 s · $0.370 | +3% | -34% |
+| `bat-cb8b637` | 2/2 · 68 s · $0.206 | 2/2 · 77 s · $0.328 | -12% | -37% |
+| `http-3dd9f5e` | 2/2 · 25 s · $0.153 | 2/2 · 31 s · $0.214 | -20% | -29% |
+| `minijinja-158fe08` | 0/2 · 116 s · $0.526 | 0/2 · 141 s · $0.883 | -18% | -40% |
+| `reedline-67c15b6` | 0/2 · 142 s · $0.631 | 0/2 · 196 s · $1.069 | -28% | -41% |
+| `regex-4733e28` | 2/2 · 79 s · $0.358 | 2/2 · 97 s · $0.490 | -18% | -27% |
+| `ripgrep-3e85c6c` | 2/2 · 59 s · $0.322 | 2/2 · 73 s · $0.520 | -19% | -38% |
 
 #### Sonnet 5.5
 
@@ -344,20 +344,20 @@ host working in each task's container over SSH, so no login enters a container.
 
 | Model | Effort | Passed | Cost a task | Agent time a task | Published elsewhere, 66 tasks |
 | --- | --- | --- | --- | --- | --- |
-| GPT 6.3 Astra | medium | 37/63 (59%) | $0.81 | 9.9 min, median 4.1 | 61.6% (Artificial Analysis) |
-| GPT 6.3 Astra | high | 35/63 (56%) | $1.31 | 13.4 min, median 7.8 | 68.7% (Artificial Analysis) |
-| Opus 5.6 | medium | 40/63 (63%) | $1.49 | 17.5 min, median 5.9 | 63% in Claude Code (Artificial Analysis) |
-| Opus 5.6 | high | 38/63 (60%) | $1.75 | 20.7 min, median 7.7 | 65% in Claude Code (Artificial Analysis); 67.2% on the official board |
+| GPT 6.3 Astra | medium | 37/63 (59%) | $0.81 | 9.9 min, median 4.1 | 63.1% in Codex CLI (Artificial Analysis) |
+| GPT 6.3 Astra | high | 35/63 (56%) | $1.31 | 13.4 min, median 7.8 | 67.2% in Codex CLI (Artificial Analysis) |
+| Opus 5.6 | medium | 40/63 (63%) | $1.49 | 17.5 min, median 5.9 | 62.6% in Claude Code (Artificial Analysis) |
+| Opus 5.6 | high | 38/63 (60%) | $1.75 | 20.7 min, median 7.7 | 64.6% in Claude Code (Artificial Analysis); 67.2% on the official board |
 
 - **One attempt a task.** A few points either way is chance: four tasks changed sides on Astra
   between medium and high. The published figures are other people's runs of all 66 tasks, on other
-  machines, some averaged over several attempts; compare them loosely. Artificial Analysis does not
-  name the agent for its Astra figures.
+  machines, most averaged over three attempts; compare them loosely.
 - **Repeats.** Opus at medium effort was run three more times on 23 Dec, on newer builds: 37 and 38 of 63, and
   34 of 62 (the longest task was stopped). The table keeps the first run.
 - **High effort did not help here.** It cost more and passed no more tasks on either model, below the
   published figures at that effort.
-- **Refusals.** Opus declined 6 tasks at each effort (biology and cryptography), which count as failed.
+- **Refusals.** Opus declined 6 tasks at each effort (biology and cryptography), which count as failed. In the
+  published Opus runs an older Claude model answers after a refusal, in about 10% of the attempts.
 - **The longest task**, `ctr-optimization`, takes nearly five hours; both models finished it unattended.
 - Codex CLI and Claude Code were not run here: they work inside the task's container and would need
   a login in it. Cost: Astra from tokens at the API list price ($8 a million new input,
