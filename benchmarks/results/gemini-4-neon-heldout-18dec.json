@@ -22,7 +22,7 @@
   "output": 2868.0,
   "reasoning": 1613.0,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -47,7 +47,7 @@
   "output": 2894.0,
   "reasoning": 3621.0,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -72,7 +72,7 @@
   "output": 3055.0,
   "reasoning": null,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -97,7 +97,7 @@
   "output": 8222.0,
   "reasoning": 5749.0,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -122,7 +122,7 @@
   "output": 8146.0,
   "reasoning": 15318.0,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -147,7 +147,7 @@
   "output": 8236.0,
   "reasoning": null,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -172,7 +172,7 @@
   "output": 17990.0,
   "reasoning": 15897.0,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -197,7 +197,7 @@
   "output": 17465.0,
   "reasoning": 44949.0,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -222,7 +222,7 @@
   "output": 18679.0,
   "reasoning": null,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -247,7 +247,7 @@
   "output": 18713.0,
   "reasoning": 15568.0,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -272,7 +272,7 @@
   "output": 20424.0,
   "reasoning": 50856.0,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -297,7 +297,7 @@
   "output": 20050.0,
   "reasoning": null,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -322,7 +322,7 @@
   "output": 8508.0,
   "reasoning": 4943.0,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -347,7 +347,7 @@
   "output": 9362.0,
   "reasoning": 18846.0,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -372,7 +372,7 @@
   "output": 9010.0,
   "reasoning": null,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -397,7 +397,7 @@
   "output": 8623.0,
   "reasoning": 6871.0,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -422,7 +422,7 @@
   "output": 11172.0,
   "reasoning": 26778.0,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  },
  {
   "size": "medium",
@@ -447,6 +447,6 @@
   "output": 9690.0,
   "reasoning": null,
   "cold_verifier": false,
-  "source": "0.9.3 cohort r5, 18 Dec 2026; medians of the runs"
+  "source": " cohort r5, 18 Dec 2026; medians of the runs"
  }
 ]

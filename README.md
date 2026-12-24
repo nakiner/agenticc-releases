@@ -27,7 +27,7 @@ Later releases: `agenticc update`; the app updates itself.
 | `agenticc-<version>-macos-<arch>.zip`, `agenticc-update-<arch>.json` | Each app's in-app update and its signed manifest |
 | `SHA256SUMS`, `VERSION`, `install.sh` | Checksums, the version, the installer |
 
-Benchmarks against Claude Code, Codex CLI, Antigravity CLI and Hermes, the tasks and the raw results:
+Benchmarks against Claude Code, Codex CLI, Antigravity CLI and Hermes, the tasks and every run:
 [benchmarks/](benchmarks/).
 
 Released under the MIT license.
