@@ -8,8 +8,9 @@ task is graded by a test the agent never sees, run after it exits; a task passes
 test passes. Cost is computed from the tokens each agent reported, at the model's list price.
 Time is the agent process from start to exit.
 
-There are two task sets, run for 0.9.4 on GPT 6.3 Astra, Opus 5.6 and Gemini 4 Neon; 32 bug fixes
-in other projects, run for 0.9.5 too, and Terminal-Bench 4.1 follow the scores. Earlier rounds are in the git history of this page. The seven own tasks are Go repairs from agenticc's
+There are two task sets, run for 0.9.4 on GPT 6.3 Astra, Opus 5.6 and Gemini 4 Neon. After their scores come
+32 bug fixes in other projects, run for 0.9.5 on Opus 5.6, Sonnet 5.5, Haiku 5.5 and Gemini 4 Neon, with runs on
+Gemini 4 Helium and a local Qwen, and then Terminal-Bench 4.1. Earlier rounds are in the git history of this page. The seven own tasks are Go repairs from agenticc's
 history: two are small standalone functions, the other five are real bugs and one removed
 feature, worked on in agenticc's repository at the commit before the fix (about 1,500 to 3,400 files), so they look
 like everyday work in a large codebase. That repository is not public, so its code is not
@@ -466,6 +467,8 @@ lanes of a row ran in the same hour, each on its own processors.
 - **The round before the second repair** (`1e78eb75`): Haiku 40/64 · 2,190 s · $0.30 against Claude
   Code 41/64 · 3,216 s · $0.47; Sonnet 36/64 · 1,761 s · $2.12 against 39/64 · 1,761 s · $3.51.
 - **Times differ by the hour**, so only lanes of the same hour are compared.
+- **Seven tasks were never passed**, by any agent in any run of either round. The eighth of the 23 Dec list,
+  `sqlglot-cabc6cf`, was solved on Haiku by agenticc and by Claude Code.
 
 Against the released 0.9.4, side by side:
 

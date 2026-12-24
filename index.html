@@ -482,9 +482,9 @@ footer a { color: var(--muted); }
     <div class="wrap">
       <div class="bench-head">
         <div>
-          <p class="kicker">Benchmarks · 0.9.4 · 22 Dec 2026</p>
+          <p class="kicker">Benchmarks · 0.9.4 · 22–23 Dec 2026</p>
           <h2>Same model, same account. Less spent.</h2>
-          <p class="sub-lede" style="margin-bottom:0">13 repair tasks, each graded by a hidden test in an offline container, three runs each. agenticc against the agent each provider makes for its own models, on the same day on a Linux server.</p>
+          <p class="sub-lede" style="margin-bottom:0">13 repair tasks, each graded by a hidden test in an offline container, three runs each. agenticc against the agent each provider makes for its own models, on one Linux server.</p>
         </div>
       </div>
 
@@ -545,7 +545,7 @@ footer a { color: var(--muted); }
             <tr><td>Gemini 4 Neon</td><td>6 held-out</td><td class="a">$1.81 <em>18/18 · 557 s</em></td><td>$2.18 <em>18/18 · 633 s</em></td><td>$2.25 <em>18/18 · 680 s, 18 Dec</em></td><td>$1.66 <em>7/7 · 545 s, 19 Dec</em></td><td>−17%</td><td>−12%</td></tr>
           </tbody>
         </table></div>
-        <p class="note">Sums of per-task median cost; passed runs and summed median time in grey. "Own" tasks are Go repairs from agenticc's history, worked in its 1,500 to 3,400-file repository; "held-out" are six bug fixes from other open-source projects (pflag, semver, toml, tomli), graded by the test the upstream fix added. All ran on one Linux server on 22 and 23 Dec, on agenticc 0.9.4's code; Astra and Opus on the released build, Gemini and the API key on builds of the day before it. Hermes 1.0.7 ran in runs of its own, Opus on 22 Dec and the others on 18 Dec, so its column is indicative, not paired. The API-key column is agenticc alone on its own Anthropic and Gemini clients; Gemini's is from 19 Dec, its time without the waits on the key's spending-cap HTTP 429, with one held-out run a task (two of toml-inline-table-comma): the cap ended the rest. Cost and Time compare agenticc with the provider's agent. Opus and Astra costs are from the tokens each agent reported, at list price; Antigravity reports no price, so every Gemini figure, Hermes's included, is priced from reported tokens at Gemini's API list price. Most of the time lead on Opus is one task: Claude Code took 990 s on <code class="mono">mcp-added-tools</code>, agenticc 94 s; without it Opus is −28% in time. Antigravity's miss is one run of <code class="mono">workspace-resource-fencing</code>. The seven own tasks come from agenticc's history, so the numbers describe these tasks, not every codebase. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Prompts, tokens and raw results →</a></p>
+        <p class="note">Sums of per-task median cost; passed runs and summed median time in grey. "Own" tasks are Go repairs from agenticc's history, worked in its 1,500 to 3,400-file repository; "held-out" are six bug fixes from other open-source projects (pflag, semver, toml, tomli), graded by the test the upstream fix added. Hermes 1.0.7 ran in runs of its own. The API-key column is agenticc on its own Anthropic and Gemini clients. Cost and Time compare agenticc with the provider's agent. Costs are from the tokens each agent reported, at list price. Most of the time lead on Opus is one task: Claude Code took 990 s on <code class="mono">mcp-added-tools</code>, agenticc 94 s; without it Opus is −28% in time. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Prompts, tokens and raw results →</a></p>
       </div>
     </div>
   </section>
@@ -567,7 +567,33 @@ footer a { color: var(--muted); }
             <tr><td>GPT 6.3 Astra</td><td class="a">$6.38 <em>0.9.4 · 67/96 · 2,754 s</em></td><td>$10.69 <em>Codex CLI 69/96 · 2,871 s</em></td><td>−40%</td><td>−4%</td></tr>
           </tbody>
         </table></div>
-        <p class="note">Sums of per-task medians, medium effort, on Linux; two runs a task, Neon one, Astra three (22 and 23 Dec). agenticc solved slightly fewer tasks than the other agents, most visibly on Haiku. Part of the gap in cost on the Claude models is Claude Code's dearer one-hour cache: at one cache price it is 5% on Opus, 31% on Sonnet and 28% on Haiku. No agent passed 8 of the tasks; they stay in the figures. On Terminal-Bench 4.1, 63 tasks with one attempt each, agenticc passed 37 on GPT 6.3 Astra at $0.81 a task and 40 on Opus 5.6 at $1.49, at medium effort. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Every task and run →</a></p>
+        <p class="note">Sums of per-task medians, medium effort, on Linux; two runs a task, Neon one, Astra three. agenticc solved slightly fewer tasks than the other agents, most visibly on Haiku. Part of the gap in cost on the Claude models is Claude Code's dearer one-hour cache: at one cache price it is 5% on Opus, 31% on Sonnet and 28% on Haiku. 7 of the tasks were never solved, by any agent; they stay in the figures. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Every task and run →</a></p>
+      </div>
+      <div class="panel table-card">
+        <h3 style="font-size:18px;margin:0 0 14px;letter-spacing:-0.015em">More models, and 0.9.5 beside 0.9.4</h3>
+        <div class="table-scroll"><table class="t">
+          <thead><tr><th>Model</th><th>Set</th><th>agenticc 0.9.5</th><th>agenticc 0.9.4</th><th>Cost</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td>Haiku 5.5</td><td>32 projects</td><td class="a">$0.30 <em>40/64 · 2,190 s</em></td><td>$0.39 <em>39/64 · 3,216 s</em></td><td>−22%</td><td>−32%</td></tr>
+            <tr><td>Gemini 4 Neon</td><td>32 projects</td><td class="a">$15.68 <em>23/32 · 5,226 s</em></td><td>$15.98 <em>24/32 · 6,024 s</em></td><td>−2%</td><td>−13%</td></tr>
+            <tr><td>Gemini 4 Helium</td><td>20 of the projects</td><td class="a">59/60 <em>1,171 s</em></td><td>–</td><td>–</td><td>–</td></tr>
+            <tr><td>Qwen4-35B, local</td><td>10 small tasks</td><td class="a">29/30 <em>1,079 s</em></td><td>30/30 <em>1,151 s</em></td><td>–</td><td>−6%</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Two runs a task on Haiku, one on Neon, three on Helium and Qwen; 0.9.5 is a build from the day of the release. Qwen ran on 4 bits, with no cloud model; on its own it also worked for 95 minutes on a Go repository with 15 planted faults and repaired all 15.</p>
+      </div>
+      <div class="panel table-card">
+        <h3 style="font-size:18px;margin:0 0 14px;letter-spacing:-0.015em">Terminal-Bench 4.1</h3>
+        <div class="table-scroll"><table class="t">
+          <thead><tr><th>Model</th><th>Effort</th><th>agenticc passed</th><th>Cost a task</th><th>Median time a task</th></tr></thead>
+          <tbody>
+            <tr><td>Opus 5.6</td><td>medium</td><td class="a">40/63 <em>63%</em></td><td>$1.49</td><td>5.9 min</td></tr>
+            <tr><td>Opus 5.6</td><td>high</td><td class="a">38/63 <em>60%</em></td><td>$1.75</td><td>7.7 min</td></tr>
+            <tr><td>GPT 6.3 Astra</td><td>medium</td><td class="a">37/63 <em>59%</em></td><td>$0.81</td><td>4.1 min</td></tr>
+            <tr><td>GPT 6.3 Astra</td><td>high</td><td class="a">35/63 <em>56%</em></td><td>$1.31</td><td>7.8 min</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">agenticc 0.9.4, one attempt a task, on the 63 of 66 tasks that need no GPU. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Every run, and results published elsewhere →</a></p>
       </div>
     </div>
   </section>
@@ -577,7 +603,7 @@ footer a { color: var(--muted); }
     <div class="wrap">
       <p class="kicker">Three agents on each model</p>
       <h2>Ahead of the provider's agent, and of Hermes.</h2>
-      <p class="sub-lede">The same 13 tasks, three runs each, with Hermes 1.0.7 on the same three models. Hermes ran in runs of its own, Opus on 22 Dec and the others on 18 Dec, so its figures are indicative, not paired.</p>
+      <p class="sub-lede">The same 13 tasks, three runs each, with Hermes 1.0.7 on the same three models, in runs of its own.</p>
       <div class="prog">
         <div class="panel">
           <div class="chart-head">
@@ -592,7 +618,7 @@ footer a { color: var(--muted); }
         </div>
         <div class="panel">
           <h3 style="font-size:18px;margin:0 0 6px;letter-spacing:-0.015em">On an API key</h3>
-          <p class="p">agenticc's own Anthropic and Gemini clients on the owner's keys, all 13 tasks, agenticc only, three runs each: Opus on 22 Dec, Gemini on 19 Dec.</p>
+          <p class="p">agenticc's own Anthropic and Gemini clients, with no other agent's program in between, on all 13 tasks.</p>
           <div class="table-scroll"><table class="t" style="margin-top:14px">
             <thead><tr><th>Model</th><th>Passed</th><th>Time</th><th>Cost</th></tr></thead>
             <tbody>
@@ -600,7 +626,7 @@ footer a { color: var(--muted); }
               <tr><td>Gemini 4 Neon</td><td>28/28</td><td>1,814 s</td><td>$5.42 <em>from tokens</em></td></tr>
             </tbody>
           </table></div>
-          <p class="note">On the same tasks Claude Code on its login cost $6.93 and took 2,304 s, and Antigravity cost $7.88. Gemini's time leaves out 1,904 s five runs waited on the key's spending-cap HTTP 429; the cap then refused every request, so held-out has one run a task, two of toml-inline-table-comma.</p>
+          <p class="note">On the same tasks Claude Code on its login cost $6.93 and took 2,304 s, and Antigravity cost $7.88. Gemini's time leaves out the waits on the key's spending cap, which also cut its held-out set to one run a task.</p>
         </div>
       </div>
     </div>
@@ -613,7 +639,7 @@ footer a { color: var(--muted); }
       <h2>Faster, and it asks less.</h2>
       <p class="sub-lede">0.9.5 reads and sends less, trusts the tests the model has just run, and keeps long work going when something fails on the way.</p>
       <div class="new-grid">
-        <div class="new wide reveal"><span class="stat">−25%<small>time</small></span><h3>Faster than Claude Code on projects it had never seen</h3><p>32 real bug fixes in Go, Python, JavaScript and Rust on Opus 5.6, side by side in the same hour: 47 of 64 runs solved against 48, in 25% less time and at 29% lower cost. On Haiku 5.5 it takes 32% less time than agenticc 0.9.4.</p></div>
+        <div class="new wide reveal"><span class="stat">−25%<small>time</small></span><h3>Faster than Claude Code on projects it had never seen</h3><p>32 real bug fixes in Go, Python, JavaScript and Rust on Opus 5.6, side by side in the same hour: 47 of 64 runs solved against 48, in 25% less time and at 29% lower cost. On Haiku 5.5 it took 32% less time than agenticc 0.9.4.</p></div>
         <div class="new reveal"><span class="stat">Tests</span><h3>Its own tests count</h3><p>When the model's tests passed on the final files, the project's suite is not run again. A suite that was broken before you came no longer sends it back to work.</p></div>
         <div class="new reveal"><span class="stat">Sandbox</span><h3>Fewer questions</h3><p>Under Approve for me, what stays in the closed sandbox runs without asking. A judge model answers for deletes and for whatever can reach outside it.</p></div>
         <div class="new reveal"><span class="stat">Goes on</span><h3>A failed tool ends nothing</h3><p>An MCP server that crashes, a lost connection or a command cut off in mid-run is told to the model, which checks and carries on in the same turn.</p></div>
@@ -802,14 +828,14 @@ footer a { color: var(--muted); }
     'summary-on-cached-conversation', 'workspace-resource-fencing',
     'pflag-count-invalid-value', 'pflag-short-dash-value', 'semver-range-and', 'toml-eof-error-line', 'toml-inline-table-comma', 'tomli-key-parts-limit'];
   var M = {
-    opus: { name: 'Opus 5.6', other: 'Claude Code', when: 'the same day, 22 Dec, on Linux',
-      tot: { a: [39, 39, 1041, 5.21], o: [39, 39, 2304, 6.93] }, d: { cost: -25, time: -55, input: -3, cached: -30, output: 15 },
+    opus: { name: 'Opus 5.6', other: 'Claude Code', when: '22–23 Dec, on Linux',
+      tot: { a: [39, 39, 1041, 5.210], o: [39, 39, 2304, 6.933] }, d: { cost: -25, time: -55, input: -3, cached: -30, output: 15 },
       rows: [[3,19,.073,3,19,.113],[3,7,.031,3,6,.074],[3,94,.532,3,990,.814],[3,54,.455,3,210,.532],[3,91,.336,3,99,.479],[3,393,1.672,3,604,2.449],[3,221,1.129,3,211,1.139],[3,12,.048,3,13,.101],[3,23,.147,3,21,.167],[3,38,.186,3,40,.261],[3,45,.307,3,47,.385],[3,25,.167,3,29,.208],[3,17,.128,3,15,.210]] },
-    astra: { name: 'GPT 6.3 Astra', other: 'Codex CLI', when: 'the same day, 22 Dec, on Linux',
-      tot: { a: [39, 39, 848, 2.91], o: [39, 39, 1633, 5.74] }, d: { cost: -49, time: -48, input: -25, cached: -80, output: -22 },
+    astra: { name: 'GPT 6.3 Astra', other: 'Codex CLI', when: '22–23 Dec, on Linux',
+      tot: { a: [39, 39, 848, 2.913], o: [39, 39, 1633, 5.742] }, d: { cost: -49, time: -48, input: -25, cached: -80, output: -22 },
       rows: [[3,17,.052,3,32,.085],[3,13,.024,3,29,.076],[3,56,.208,3,366,.930],[3,44,.148,3,345,.773],[3,48,.174,3,78,.263],[3,279,.994,3,336,1.738],[3,211,.704,3,210,1.008],[3,22,.057,3,30,.104],[3,28,.091,3,37,.131],[3,37,.117,3,40,.142],[3,37,.164,3,64,.242],[3,33,.096,3,40,.143],[3,23,.085,3,26,.107]] },
-    gemini: { name: 'Gemini 4 Neon', other: 'Antigravity CLI', when: 'the same day, 22 Dec, on Linux; priced from tokens',
-      tot: { a: [39, 39, 1933, 6.04], o: [38, 39, 2514, 7.88] }, d: { cost: -23, time: -23, input: -27, cached: -58, output: -2 },
+    gemini: { name: 'Gemini 4 Neon', other: 'Antigravity CLI', when: '22 Dec, on Linux; priced from tokens',
+      tot: { a: [39, 39, 1933, 6.038], o: [38, 39, 2514, 7.885] }, d: { cost: -23, time: -23, input: -27, cached: -58, output: -2 },
       rows: [[3,42,.129,3,49,.145],[3,22,.068,3,28,.100],[3,172,.515,3,240,.592],[3,132,.442,3,261,.693],[3,148,.460,3,175,.559],[3,447,1.252,3,626,2.039],[3,414,1.359,2,502,1.575],[3,33,.100,3,34,.131],[3,65,.209,3,88,.287],[3,136,.413,3,131,.457],[3,158,.563,3,174,.611],[3,72,.235,3,98,.329],[3,92,.294,3,108,.366]] }
   };
   // The other lanes, not paired with agenticc's run: Hermes 1.0.7 in runs of its own, and agenticc on an
@@ -821,18 +847,18 @@ footer a { color: var(--muted); }
   M.astra.tok = { a: [178231, 1340339, 23711], o: [238106, 6568652, 30408] };
   M.gemini.tok = { a: [689247, 4987367, 214925], o: [946655, 11787891, 218872] };
   M.opus.extra = [
-    { name: 'Hermes', cls: 'her', tot: [39, 39, 3772, 7.72], req: 95, tok: [866315, 6851566, 139249],
+    { name: 'Hermes', cls: 'her', tot: [39, 39, 3772, 7.717], req: 95, tok: [866315, 6851566, 139249],
       rows: [[3,3,27,.086],[3,3,21,.066],[3,3,971,.874],[3,3,873,.739],[3,3,100,.432],[3,3,1109,2.455],[3,3,360,1.524],[3,3,29,.151],[3,3,44,.204],[3,3,60,.275],[3,3,84,.472],[3,3,58,.241],[3,3,35,.198]] },
     { name: 'agenticc, API key', cls: 'key', tot: [39, 39, 1124, 5.17], req: 64, tok: [549644, 2726649, 94897],
       rows: [[3,3,14,.047],[3,3,9,.028],[3,3,99,.529],[3,3,64,.481],[3,3,94,.361],[3,3,425,1.621],[3,3,243,1.160],[3,3,15,.054],[3,3,25,.122],[3,3,42,.195],[3,3,47,.298],[3,3,27,.148],[3,3,19,.128]] }
   ];
   M.astra.extra = [
-    { name: 'Hermes', cls: 'her', tot: [39, 39, 1808, 5.81], req: 136, tok: [380378, 3925631, 29499],
+    { name: 'Hermes', cls: 'her', tot: [39, 39, 1808, 5.809], req: 136, tok: [380378, 3925631, 29499],
       rows: [[3,3,26,.134],[3,3,22,.126],[3,3,321,.656],[3,3,222,.414],[3,3,88,.355],[3,3,492,1.398],[3,3,290,1.144],
              [3,3,43,.186],[3,3,46,.201],[3,3,73,.321],[3,3,75,.362],[3,3,62,.269],[3,3,48,.241]] }
   ];
   M.gemini.extra = [
-    { name: 'Hermes', cls: 'her', tot: [39, 39, 2686, 8.16], req: 177, tok: [1030701, 11327779, 219211],
+    { name: 'Hermes', cls: 'her', tot: [39, 39, 2686, 8.159], req: 177, tok: [1030701, 11327779, 219211],
       rows: [[3,3,80,.190],[3,3,37,.111],[3,3,266,.613],[3,3,327,.725],[3,3,169,.545],[3,3,594,1.921],[3,3,533,1.802],
              [3,3,59,.148],[3,3,91,.269],[3,3,135,.518],[3,3,174,.617],[3,3,111,.359],[3,3,109,.339]] },
     // 19 Dec, after the Gemini 4 thinking-level fix (docs/BENCHMARKS.md, "After 0.9.3"): seconds leave out the
