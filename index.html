@@ -377,7 +377,7 @@ footer a { color: var(--muted); }
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <a class="pill" href="#new"><span class="dot"></span><span id="version-label">Version 0.9.4</span><span class="tag">What's new →</span></a>
+          <a class="pill" href="#new"><span class="dot"></span><span id="version-label">Version 0.9.5</span><span class="tag">What's new →</span></a>
           <h1>The coding agent that <span class="grad">asks first</span><br><span class="soft">and costs less.</span></h1>
           <p class="lede">agenticc works in your own repositories from a terminal chat, a CLI or a Mac app. Every write and command waits for your yes, runs in the operating system's sandbox, and lands in a journal you can rewind. On the same model, it did the same graded work for <b style="color:var(--ink)">31% less</b> than the providers' own agents.</p>
 
@@ -553,18 +553,21 @@ footer a { color: var(--muted); }
   <!-- ===================== OTHER PROJECTS ===================== -->
   <section id="projects">
     <div class="wrap">
-      <p class="kicker">Outside our own tasks · 22–23 Dec 2026</p>
+      <p class="kicker">Outside our own tasks · 0.9.5 · 24 Dec 2026</p>
       <h2>32 bug fixes in projects it had never seen.</h2>
-      <p class="sub-lede">Real fixes in Go, Python, JavaScript and Rust, one a project, picked by a script and graded by the test the upstream fix added. Three runs each, every agent starting cold.</p>
+      <p class="sub-lede">Real fixes in Go, Python, JavaScript and Rust, one a project, picked by a script and graded by the test the upstream fix added. Every agent starts cold.</p>
       <div class="panel table-card">
         <div class="table-scroll"><table class="t">
           <thead><tr><th>Model</th><th>agenticc</th><th>Provider's agent</th><th>Cost</th><th>Time</th></tr></thead>
           <tbody>
-            <tr><td>GPT 6.3 Astra</td><td class="a">$6.38 <em>67/96 · 2,754 s</em></td><td>$10.69 <em>Codex CLI 69/96 · 2,871 s</em></td><td>−40%</td><td>−4%</td></tr>
-            <tr><td>Opus 5.6</td><td class="a">$9.79 <em>69/96 · 2,917 s</em></td><td>$12.31 <em>Claude Code 71/96 · 2,354 s</em></td><td>−20%</td><td>+24%</td></tr>
+            <tr><td>Opus 5.6</td><td class="a">$8.91 <em>0.9.5 · 47/64 · 2,366 s</em></td><td>$12.53 <em>Claude Code 48/64 · 3,141 s</em></td><td>−29%</td><td>−25%</td></tr>
+            <tr><td>Sonnet 5.5</td><td class="a">$2.05 <em>0.9.5 · 35/64 · 1,419 s</em></td><td>$3.74 <em>Claude Code 37/64 · 2,000 s</em></td><td>−45%</td><td>−29%</td></tr>
+            <tr><td>Haiku 5.5</td><td class="a">$0.29 <em>0.9.5 · 35/64 · 1,868 s</em></td><td>$0.47 <em>Claude Code 41/64 · 2,914 s</em></td><td>−38%</td><td>−36%</td></tr>
+            <tr><td>Gemini 4 Neon</td><td class="a">$15.68 <em>0.9.5 · 23/32 · 5,226 s</em></td><td>$21.30 <em>Antigravity 24/32 · 7,085 s</em></td><td>−26%</td><td>−26%</td></tr>
+            <tr><td>GPT 6.3 Astra</td><td class="a">$6.38 <em>0.9.4 · 67/96 · 2,754 s</em></td><td>$10.69 <em>Codex CLI 69/96 · 2,871 s</em></td><td>−40%</td><td>−4%</td></tr>
           </tbody>
         </table></div>
-        <p class="note">Sums of per-task medians, medium effort, on Linux. agenticc's time includes a final check of the project's tests, on top of the tests the model runs itself as the other two do. No agent passed 8 of the tasks; they stay in the figures. On Terminal-Bench 4.1, 63 tasks with one attempt each, agenticc passed 37 on GPT 6.3 Astra at $0.81 a task and 40 on Opus 5.6 at $1.39, at medium effort. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Every task and run →</a></p>
+        <p class="note">Sums of per-task medians, medium effort, on Linux; two runs a task, Neon one, Astra three (22 and 23 Dec). agenticc solved slightly fewer tasks than the other agents, most visibly on Haiku. Part of the gap in cost on the Claude models is Claude Code's dearer one-hour cache: at one cache price it is 5% on Opus, 31% on Sonnet and 28% on Haiku. No agent passed 8 of the tasks; they stay in the figures. On Terminal-Bench 4.1, 63 tasks with one attempt each, agenticc passed 37 on GPT 6.3 Astra at $0.81 a task and 40 on Opus 5.6 at $1.49, at medium effort. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Every task and run →</a></p>
       </div>
     </div>
   </section>
@@ -606,20 +609,17 @@ footer a { color: var(--muted); }
   <!-- ===================== NEW ===================== -->
   <section id="new">
     <div class="wrap">
-      <p class="kicker">What's new · 0.9.4 · December 2026</p>
-      <h2>Your computers, from any of them.</h2>
-      <p class="sub-lede">0.9.4 opens the chats on one computer from another, with no account and no server of ours in between, and lets agenticc look after the machine itself when you give it full access.</p>
+      <p class="kicker">What's new · 0.9.5 · December 2026</p>
+      <h2>Faster, and it asks less.</h2>
+      <p class="sub-lede">0.9.5 reads and sends less, trusts the tests the model has just run, and keeps long work going when something fails on the way.</p>
       <div class="new-grid">
-        <div class="new wide reveal"><span class="stat">Paired</span><h3>Pick up a chat from another computer</h3><p><code class="mono">agenticc device add</code> shows a QR code and a link; <code class="mono">agenticc remote pair</code> on the other computer takes the link. Then open, start, steer and stop chats there, and answer their cards and questions, from the terminal or the Mac app. The connection is encrypted end to end; a relay only passes it on. Removing a device ends it at once.</p></div>
-        <div class="new reveal"><span class="stat">Always on</span><h3>A daemon for the machine</h3><p><code class="mono">agenticc daemon install</code> sets up one small service that keeps the chats of every workspace reachable and running with no window open.</p></div>
-        <div class="new reveal"><span class="stat">Anywhere</span><h3>Work outside the project</h3><p>Under Full access and Approve for me agenticc can read any path but the secret stores, manage services and scheduled tasks, and find what fills the disk.</p></div>
-        <div class="new reveal"><span class="stat">sudo</span><h3>Your password stays yours</h3><p>When a command needs it, you type it into a masked field; it goes to that one command and is never kept or shown to the model. A root command's card is answered on the computer itself, never from a paired device.</p></div>
-        <div class="new reveal"><span class="stat">Held</span><h3>Deletes you can take back</h3><p>A delete outside the project, build caches aside, goes to a holding folder first. <code class="mono">agenticc held restore</code> puts it back.</p></div>
-        <div class="new reveal"><span class="stat">Any file</span><h3>Large attachments</h3><p>A PDF, an archive or a long log is kept once, as a file, and no longer counts against what a chat can hold.</p></div>
-        <div class="new reveal"><span class="stat">−31%<small>cost</small></span><h3>Cheaper than each model's own agent</h3><p>Against Claude Code, Codex CLI and Antigravity on Opus 5.6, GPT 6.3 Astra and Gemini 4 Neon, on Linux: 117 of 117 runs passed, at 31% lower cost and in 41% less time.</p></div>
-        <div class="new reveal"><span class="stat">Per Mac</span><h3>Two smaller downloads</h3><p>One disk image for Apple silicon, one for Intel. If you have an earlier version, install this one by hand once; it updates itself from then on.</p></div>
+        <div class="new wide reveal"><span class="stat">−25%<small>time</small></span><h3>Faster than Claude Code on projects it had never seen</h3><p>32 real bug fixes in Go, Python, JavaScript and Rust on Opus 5.6, side by side in the same hour: 47 of 64 runs solved against 48, in 25% less time and at 29% lower cost. On Haiku 5.5 it takes 32% less time than agenticc 0.9.4.</p></div>
+        <div class="new reveal"><span class="stat">Tests</span><h3>Its own tests count</h3><p>When the model's tests passed on the final files, the project's suite is not run again. A suite that was broken before you came no longer sends it back to work.</p></div>
+        <div class="new reveal"><span class="stat">Sandbox</span><h3>Fewer questions</h3><p>Under Approve for me, what stays in the closed sandbox runs without asking. A judge model answers for deletes and for whatever can reach outside it.</p></div>
+        <div class="new reveal"><span class="stat">Goes on</span><h3>A failed tool ends nothing</h3><p>An MCP server that crashes, a lost connection or a command cut off in mid-run is told to the model, which checks and carries on in the same turn.</p></div>
+        <div class="new reveal"><span class="stat">Long chats</span><h3>The cache is kept</h3><p>A chat with thousands of steps keeps its shortened history and its prompt cache, and switching between plan and build no longer sends it all again.</p></div>
       </div>
-      <p class="note" style="margin-top:18px">Also: switching to Ask stops the approval judge at once, waiting questions show on the dock badge, and many fixes to the Mac app and the browser client. <a href="https://github.com/nakiner/agenticc-releases/releases/latest">Full release notes →</a></p>
+      <p class="note" style="margin-top:18px">Also: phones and other computers show why a turn failed and which step runs, and a model waits less for its tools. <a href="https://github.com/nakiner/agenticc-releases/releases/latest">Full release notes →</a></p>
     </div>
   </section>
 
@@ -722,7 +722,7 @@ footer a { color: var(--muted); }
 
 <footer>
   <div class="wrap">
-    <span>agenticc <span id="foot-version">0.9.4</span> · MIT license</span>
+    <span>agenticc <span id="foot-version">0.9.5</span> · MIT license</span>
     <span><a href="https://github.com/nakiner/agenticc-releases/releases">All releases</a> · <a href="https://github.com/nakiner/agenticc-releases/releases/latest/download/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Benchmarks</a></span>
   </div>
 </footer>
@@ -1090,7 +1090,7 @@ footer a { color: var(--muted); }
   });
   renderTracks();
 
-  // ---------- latest release from GitHub; the page keeps 0.9.4 without an answer ----------
+  // ---------- latest release from GitHub; the page keeps 0.9.5 without an answer ----------
   fetch('https://api.github.com/repos/nakiner/agenticc-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rel) {

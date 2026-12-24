@@ -9,7 +9,7 @@ test passes. Cost is computed from the tokens each agent reported, at the model'
 Time is the agent process from start to exit.
 
 There are two task sets, run for 0.9.4 on GPT 6.3 Astra, Opus 5.6 and Gemini 4 Neon; 32 bug fixes
-in other projects and Terminal-Bench 4.1 follow the scores. Earlier rounds are in the git history of this page. The seven own tasks are Go repairs from agenticc's
+in other projects, run for 0.9.5 too, and Terminal-Bench 4.1 follow the scores. Earlier rounds are in the git history of this page. The seven own tasks are Go repairs from agenticc's
 history: two are small standalone functions, the other five are real bugs and one removed
 feature, worked on in agenticc's repository at the commit before the fix (about 1,500 to 3,400 files), so they look
 like everyday work in a large codebase. That repository is not public, so its code is not
@@ -256,6 +256,9 @@ against the other agent: -32% is 32% less.
   23 Dec); the other agents' runs are of 22 Dec. Gemini and the API key ran earlier that day on
   `087ea633` and `dc397b18`, and again on `800603ea` where a fix of the day could reach the task, for
   better or worse; they miss the last fixes, among them a wait of about half a second at each start.
+- **The Opus cost lead is the cache's lifetime.** `agenticc run` keeps text in Claude's cache for five
+  minutes ($5 a million written), Claude Code for an hour ($8). At one rate the two cost the same on
+  these tasks ($5.21 and $5.22); agenticc's own chats write for an hour too.
 - **Cost.** Astra and Opus: from the tokens each agent reported, cache writes included, at the API
   list price; Claude Code's match what the `claude` CLI itself reports. agy reports no price, so
   both Gemini columns are priced from the reported tokens: $3.00 a million new input tokens, $0.15
@@ -292,6 +295,8 @@ Tokens, sum of per-task medians (new input / cached input / output):
 
 Hermes drives the `claude` CLI through its Claude plugin, as agenticc's `claude:sdk` connection does.
 It ran the same day in suites of its own and runs no checks of its own.
+Hermes does not report what it writes to the cache, so its new input is priced at $4 a million; if all
+of it was written for five minutes, its 13 tasks cost $8.60, not $7.72.
 
 | Task set | agenticc | Hermes 1.0.7 | Time | Cost |
 | --- | --- | --- | --- | --- |
@@ -434,6 +439,48 @@ Three runs a task, medium effort, every agent starting cold as in a fresh checko
 
 The tasks: [`results/fixes-32-projects-tasks.json`](results/fixes-32-projects-tasks.json); every run: [`results/fixes-32-projects-23dec.csv`](results/fixes-32-projects-23dec.csv).
 
+### 0.9.5 on the same 32 projects (24 Dec 2026)
+
+agenticc 0.9.5 beside each model's own agent (Claude Code 2.1.355, agy 1.6.3) at medium effort. The
+lanes of a row ran in the same hour, each on its own processors.
+
+| Model | Runs a task | Other agent | agenticc 0.9.5 | Time | Cost |
+| --- | --- | --- | --- | --- | --- |
+| Opus 5.6 | 2 | Claude Code 48/64 · 3,141 s · $12.53 | 47/64 · 2,366 s · $8.91 | -25% | -29% |
+| Sonnet 5.5 | 2 | Claude Code 37/64 · 2,000 s · $3.74 | 35/64 · 1,419 s · $2.05 | -29% | -45% |
+| Haiku 5.5 | 2 | Claude Code 41/64 · 2,914 s · $0.47 | 35/64 · 1,868 s · $0.29 | -36% | -38% |
+| Gemini 4 Neon | 1 | agy 24/32 · 7,085 s · $21.30 | 23/32 · 5,226 s · $15.68 | -26% | -26% |
+
+- **agenticc solved slightly fewer.** With an earlier round of Sonnet and Haiku the same day (below)
+  the four models make 216 of 352 runs against 230, 4 points less; chance alone gives such a gap
+  about once in 25. It is widest on Haiku. Claude Code makes about four test runs a task there,
+  agenticc's Haiku fewer than two, and that is where we look next.
+- **Part of the cost gap is the cache price.** Claude Code writes its prompt cache for an hour, at a
+  higher price than the five minutes agenticc asks for. At one cache price agenticc is 5% cheaper on
+  Opus, which chance can explain, 31% on Sonnet and 28% on Haiku.
+- **Builds.** Sonnet and Haiku ran on the released code (`35ebfbb7`), Opus on `897440e5` and Neon on
+  `1e78eb75`, builds of the same day. Two faults were repaired in between. The first made agenticc
+  run a project's suite again although the model's tests had passed: on the 16 projects it reached,
+  Opus then took 861 s ($4.48, 26/32) where the table's build took 1,435 s and Claude Code 1,623 s
+  ($6.79), 26/32 each. The second did the same for tests piped into `tail`, as Sonnet writes them.
+- **The round before the second repair** (`1e78eb75`): Haiku 40/64 · 2,190 s · $0.30 against Claude
+  Code 41/64 · 3,216 s · $0.47; Sonnet 36/64 · 1,761 s · $2.12 against 39/64 · 1,761 s · $3.51.
+- **Times differ by the hour**, so only lanes of the same hour are compared.
+
+Against the released 0.9.4, side by side:
+
+| Model | Set | 0.9.4 | 0.9.5 | Time | Cost |
+| --- | --- | --- | --- | --- | --- |
+| Haiku 5.5 | 32 projects x 2 | 39/64 · 3,216 s · $0.39 | 40/64 · 2,190 s · $0.30 | -32% | -22% |
+| Gemini 4 Neon | 32 projects x 1 | 24/32 · 6,024 s · $15.98 | 23/32 · 5,226 s · $15.68 | -13% | -2% |
+| Qwen4-35B, local, 4 bits | 10 small tasks x 3 | 30/30 · 1,151 s | 29/30 · 1,079 s | -6% | – |
+
+All three on `1e78eb75`. Qwen also worked alone for 95 minutes on a Go repository with 15 planted
+faults and repaired all 15, with no test file changed. Gemini 4 Helium passed 59/60 on 20 of the projects
+in 1,171 s. GPT 6.3 Astra, the thirteen tasks at the top of this page and Terminal-Bench were not run on 0.9.5.
+
+Every run on the 32 projects: [`results/fixes-32-projects-24dec-0.9.5.csv`](results/fixes-32-projects-24dec-0.9.5.csv).
+
 ## Terminal-Bench 4.1 (22-23 Dec 2026)
 
 63 of the benchmark's 66 tasks (three need a GPU), one attempt a task, agenticc `8f471956` on the
@@ -443,8 +490,8 @@ host working in each task's container over SSH, so no login enters a container.
 | --- | --- | --- | --- | --- | --- |
 | GPT 6.3 Astra | medium | 37/63 (59%) | $0.81 | 9.9 min, median 4.1 | 61.6% (Artificial Analysis) |
 | GPT 6.3 Astra | high | 35/63 (56%) | $1.31 | 13.4 min, median 7.8 | 68.7% (Artificial Analysis) |
-| Opus 5.6 | medium | 40/63 (63%) | $1.39 | 17.5 min, median 5.9 | 63% in Claude Code (Artificial Analysis) |
-| Opus 5.6 | high | 38/63 (60%) | $1.66 | 20.7 min, median 7.7 | 65% in Claude Code (Artificial Analysis); 67.2% on the official board |
+| Opus 5.6 | medium | 40/63 (63%) | $1.49 | 17.5 min, median 5.9 | 63% in Claude Code (Artificial Analysis) |
+| Opus 5.6 | high | 38/63 (60%) | $1.75 | 20.7 min, median 7.7 | 65% in Claude Code (Artificial Analysis); 67.2% on the official board |
 
 - **One attempt a task.** A few points either way is chance: four tasks changed sides on Astra
   between medium and high. The published figures are other people's runs of all 66 tasks, on other
@@ -456,7 +503,8 @@ host working in each task's container over SSH, so no login enters a container.
 - **The longest task**, `ctr-optimization`, takes nearly five hours; both models finished it unattended.
 - Codex CLI and Claude Code were not run here: they work inside the task's container and would need
   the owner's login in it. Cost: Astra from tokens at the API list price ($8 a million new input,
-  $0.40 cached, $40 output), Opus as reported.
+  $0.40 cached, $40 output), Opus from tokens as well ($5 for text written to the cache for five
+  minutes, $0.20 cached, $20 output).
 - Every run: [`results/terminal-bench-4.1-22dec-0.9.4.csv`](results/terminal-bench-4.1-22dec-0.9.4.csv). Sources of the published figures:
   [Artificial Analysis](https://artificialanalysis.ai/agents/coding-agents), [LLMLearner's mirror of the boards](https://llmlearner.com/rankings/terminal-bench-4-1).
 
