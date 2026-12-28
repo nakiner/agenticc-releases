@@ -6,8 +6,8 @@ against the other agent: -32% is 32% less.
 
 ## The 13 tasks
 
-Medium effort, three runs a task, 27 and 28 Dec 2026; agenticc and the model's own agent in the same hours, except
-on GPT 6.3 Astra.
+Medium effort, three runs a task and six where the pair was run again, 27 and 28 Dec 2026; agenticc and the
+model's own agent in the same hours, except on GPT 6.3 Astra.
 
 #### Opus 5.6
 
@@ -19,8 +19,8 @@ on GPT 6.3 Astra.
 | `verifier-checks-default` | 3/3 · 51 s · $0.301 | 3/3 · 538 s · $0.652 | -91% | -54% |
 | `local-launcher-scope` | 3/3 · 63 s · $0.280 | 3/3 · 112 s · $0.486 | -44% | -42% |
 | `summary-on-cached-conversation` | 3/3 · 323 s · $1.555 | 3/3 · 735 s · $2.638 | -56% | -41% |
-| `workspace-resource-fencing` | 3/3 · 200 s · $0.967 | 3/3 · 162 s · $1.293 | +23% | -25% |
-| `pflag-count-invalid-value` | 3/3 · 16 s · $0.121 | 3/3 · 13 s · $0.101 | +17% | +20% |
+| `workspace-resource-fencing` | 6/6 · 219 s · $0.988 | 6/6 · 183 s · $1.348 | +20% | -27% |
+| `pflag-count-invalid-value` | 6/6 · 15 s · $0.103 | 6/6 · 13 s · $0.108 | +14% | -5% |
 | `pflag-short-dash-value` | 3/3 · 18 s · $0.088 | 3/3 · 20 s · $0.148 | -13% | -41% |
 | `semver-range-and` | 3/3 · 38 s · $0.150 | 3/3 · 45 s · $0.307 | -15% | -51% |
 | `toml-eof-error-line` | 3/3 · 44 s · $0.249 | 3/3 · 46 s · $0.400 | -4% | -38% |
@@ -33,7 +33,7 @@ on GPT 6.3 Astra.
 | --- | --- | --- | --- | --- |
 | `config-port` | 3/3 · 5 s · $0.012 | 3/3 · 10 s · $0.042 | -47% | -72% |
 | `strip-line-ending` | 3/3 · 5 s · $0.009 | 3/3 · 7 s · $0.038 | -31% | -78% |
-| `mcp-added-tools` | 3/3 · 33 s · $0.090 | 3/3 · 30 s · $0.134 | +10% | -33% |
+| `mcp-added-tools` | 6/6 · 32 s · $0.089 | 6/6 · 30 s · $0.134 | +5% | -33% |
 | `verifier-checks-default` | 3/3 · 15 s · $0.044 | 3/3 · 29 s · $0.116 | -47% | -62% |
 | `local-launcher-scope` | 3/3 · 19 s · $0.046 | 3/3 · 24 s · $0.093 | -24% | -50% |
 | `summary-on-cached-conversation` | 3/3 · 170 s · $0.276 | 2/3 · 274 s · $0.451 | -38% | -39% |
@@ -51,14 +51,14 @@ on GPT 6.3 Astra.
 | --- | --- | --- | --- | --- |
 | `config-port` | 3/3 · 10 s · $0.001 | 3/3 · 15 s · $0.004 | -37% | -69% |
 | `strip-line-ending` | 3/3 · 6 s · $0.001 | 3/3 · 12 s · $0.004 | -54% | -81% |
-| `mcp-added-tools` | 3/3 · 87 s · $0.016 | 3/3 · 63 s · $0.016 | +37% | +0% |
+| `mcp-added-tools` | 6/6 · 76 s · $0.014 | 6/6 · 62 s · $0.016 | +23% | -14% |
 | `verifier-checks-default` | 3/3 · 47 s · $0.008 | 3/3 · 62 s · $0.014 | -24% | -39% |
 | `local-launcher-scope` | 3/3 · 48 s · $0.009 | 3/3 · 79 s · $0.017 | -39% | -46% |
 | `summary-on-cached-conversation` | 1/3 · 275 s · $0.036 | 1/3 · 334 s · $0.055 | -18% | -35% |
-| `workspace-resource-fencing` | 3/3 · 177 s · $0.034 | 1/3 · 133 s · $0.037 | +33% | -10% |
+| `workspace-resource-fencing` | 3/6 · 156 s · $0.028 | 3/6 · 162 s · $0.040 | -4% | -30% |
 | `pflag-count-invalid-value` | 3/3 · 12 s · $0.002 | 3/3 · 15 s · $0.004 | -19% | -59% |
 | `pflag-short-dash-value` | 3/3 · 20 s · $0.003 | 3/3 · 22 s · $0.007 | -9% | -54% |
-| `semver-range-and` | 3/3 · 48 s · $0.007 | 3/3 · 39 s · $0.011 | +24% | -35% |
+| `semver-range-and` | 6/6 · 49 s · $0.007 | 6/6 · 38 s · $0.011 | +28% | -34% |
 | `toml-eof-error-line` | 3/3 · 29 s · $0.006 | 3/3 · 34 s · $0.011 | -15% | -44% |
 | `toml-inline-table-comma` | 3/3 · 31 s · $0.005 | 3/3 · 43 s · $0.011 | -29% | -57% |
 | `tomli-key-parts-limit` | 3/3 · 18 s · $0.004 | 3/3 · 19 s · $0.007 | -7% | -51% |
@@ -105,12 +105,15 @@ on GPT 6.3 Astra.
 by a rule fixed beforehand: a list of well-known projects, each one's newest fix since January 2026 whose own
 test fails before it and passes after it, with a change note that says what is wrong. The prompt is that
 note; the hidden check is the upstream test. Every agent starts cold, as in a fresh checkout. Medium
-effort; two runs a task, one on Gemini.
+effort; two runs a task, one on Gemini, and three more where the pair was run again.
 
-- **Solved, all runs together:** agenticc 194 of 288, the other agents 189. One Codex run could not be graded and
+- **Solved, all runs together:** agenticc 222 of 351, the other agents 219. One Codex run could not be graded and
   counts as not solved.
 - **Measured** on 27 Dec 2026, agenticc and the model's own agent side by side in the same hours; Astra on 27 and
   28 Dec, the two agents not in the same hours.
+- **Run again** on the evening of 28 Dec, three times each, both agents side by side: the 25 pairs of task and model,
+  here and in the 13 tasks, where agenticc had taken over 10% more time or money, and two with one odd run (`yaml` on
+  Sonnet, `zap` on Haiku). Two tasks at a time instead of four. These cells have five or six runs, on Neon four.
 - **Gemini 4 Helium** on 20 of the projects, three runs each (24 Dec): 59/60 · 1,171 s.
 - Seven tasks were passed by no agent in any run (`chi-7a71d40`, `chroma-fdbe541`, `fiber-eb6c500`,
   `minijinja-158fe08`, `packaging-f91ea79`, `reedline-67c15b6`, `validator-a2209a9`); in two of them (chi, fiber)
@@ -121,11 +124,11 @@ effort; two runs a task, one on Gemini.
 | Task | agenticc | Claude Code | Time | Cost |
 | --- | --- | --- | --- | --- |
 | `chi-7a71d40` | 0/2 · 63 s · $0.194 | 0/2 · 87 s · $0.304 | -27% | -36% |
-| `chroma-fdbe541` | 0/2 · 60 s · $0.147 | 0/2 · 48 s · $0.293 | +24% | -50% |
+| `chroma-fdbe541` | 0/5 · 35 s · $0.164 | 0/5 · 33 s · $0.293 | +8% | -44% |
 | `cobra-746ef07` | 2/2 · 26 s · $0.084 | 2/2 · 39 s · $0.165 | -34% | -49% |
 | `common-3eb5e58` | 2/2 · 39 s · $0.071 | 2/2 · 54 s · $0.160 | -28% | -56% |
 | `echo-3973c3c` | 2/2 · 81 s · $0.265 | 2/2 · 88 s · $0.343 | -8% | -23% |
-| `fiber-eb6c500` | 0/2 · 245 s · $0.746 | 0/2 · 218 s · $1.017 | +13% | -27% |
+| `fiber-eb6c500` | 0/5 · 201 s · $0.794 | 0/5 · 203 s · $1.044 | -1% | -24% |
 | `gin-ea9fab9` | 2/2 · 65 s · $0.114 | 2/2 · 156 s · $0.261 | -58% | -56% |
 | `validator-a2209a9` | 0/2 · 39 s · $0.093 | 0/2 · 42 s · $0.177 | -7% | -47% |
 | `zap-3532124` | 2/2 · 65 s · $0.092 | 2/2 · 108 s · $0.208 | -40% | -56% |
@@ -135,7 +138,7 @@ effort; two runs a task, one on Gemini.
 | `lark-b974cae` | 2/2 · 35 s · $0.200 | 2/2 · 41 s · $0.312 | -14% | -36% |
 | `packaging-f91ea79` | 0/2 · 34 s · $0.175 | 0/2 · 50 s · $0.353 | -32% | -50% |
 | `pygments-3e7ed6f` | 2/2 · 69 s · $0.168 | 2/2 · 222 s · $0.317 | -69% | -47% |
-| `sqlglot-cabc6cf` | 0/2 · 41 s · $0.199 | 0/2 · 33 s · $0.224 | +24% | -11% |
+| `sqlglot-cabc6cf` | 0/5 · 31 s · $0.168 | 0/5 · 31 s · $0.255 | +2% | -34% |
 | `tenacity-b6201ec` | 2/2 · 51 s · $0.248 | 2/2 · 106 s · $0.431 | -52% | -42% |
 | `tomlkit-cb9cb4c` | 2/2 · 51 s · $0.223 | 2/2 · 55 s · $0.311 | -6% | -28% |
 | `commander-js-6320660` | 2/2 · 39 s · $0.090 | 2/2 · 60 s · $0.205 | -36% | -56% |
@@ -158,23 +161,23 @@ effort; two runs a task, one on Gemini.
 | Task | agenticc | Claude Code | Time | Cost |
 | --- | --- | --- | --- | --- |
 | `chi-7a71d40` | 0/2 · 54 s · $0.036 | 0/2 · 75 s · $0.101 | -28% | -64% |
-| `chroma-fdbe541` | 0/2 · 52 s · $0.025 | 0/2 · 41 s · $0.072 | +29% | -65% |
+| `chroma-fdbe541` | 0/5 · 24 s · $0.027 | 0/5 · 29 s · $0.073 | -19% | -64% |
 | `cobra-746ef07` | 2/2 · 29 s · $0.030 | 2/2 · 31 s · $0.065 | -8% | -54% |
-| `common-3eb5e58` | 2/2 · 52 s · $0.027 | 2/2 · 47 s · $0.071 | +11% | -62% |
+| `common-3eb5e58` | 5/5 · 31 s · $0.029 | 5/5 · 41 s · $0.073 | -25% | -61% |
 | `echo-3973c3c` | 1/2 · 47 s · $0.035 | 1/2 · 55 s · $0.093 | -15% | -62% |
 | `fiber-eb6c500` | 0/2 · 134 s · $0.160 | 0/2 · 130 s · $0.201 | +3% | -20% |
 | `gin-ea9fab9` | 2/2 · 63 s · $0.037 | 2/2 · 70 s · $0.074 | -10% | -50% |
-| `validator-a2209a9` | 0/2 · 48 s · $0.037 | 0/2 · 34 s · $0.054 | +43% | -31% |
+| `validator-a2209a9` | 0/5 · 29 s · $0.032 | 0/5 · 26 s · $0.053 | +13% | -41% |
 | `zap-3532124` | 2/2 · 61 s · $0.031 | 2/2 · 88 s · $0.068 | -30% | -55% |
-| `zerolog-e1976e8` | 1/2 · 42 s · $0.039 | 1/2 · 33 s · $0.094 | +27% | -59% |
+| `zerolog-e1976e8` | 1/5 · 25 s · $0.034 | 2/5 · 28 s · $0.085 | -8% | -60% |
 | `boltons-4e5faa3` | 0/2 · 19 s · $0.048 | 0/2 · 22 s · $0.097 | -12% | -51% |
-| `click-c353590` | 0/2 · 62 s · $0.108 | 0/2 · 28 s · $0.106 | +117% | +2% |
+| `click-c353590` | 0/5 · 40 s · $0.060 | 1/5 · 29 s · $0.107 | +39% | -44% |
 | `lark-b974cae` | 2/2 · 23 s · $0.043 | 2/2 · 62 s · $0.129 | -62% | -67% |
 | `packaging-f91ea79` | 0/2 · 21 s · $0.035 | 0/2 · 51 s · $0.099 | -58% | -64% |
-| `pygments-3e7ed6f` | 1/2 · 39 s · $0.036 | 2/2 · 29 s · $0.073 | +33% | -50% |
+| `pygments-3e7ed6f` | 4/5 · 37 s · $0.033 | 5/5 · 26 s · $0.069 | +40% | -52% |
 | `sqlglot-cabc6cf` | 0/2 · 17 s · $0.052 | 0/2 · 26 s · $0.100 | -34% | -48% |
 | `tenacity-b6201ec` | 2/2 · 22 s · $0.058 | 2/2 · 28 s · $0.118 | -24% | -51% |
-| `tomlkit-cb9cb4c` | 2/2 · 26 s · $0.037 | 2/2 · 24 s · $0.069 | +10% | -46% |
+| `tomlkit-cb9cb4c` | 5/5 · 26 s · $0.038 | 5/5 · 20 s · $0.068 | +29% | -43% |
 | `commander-js-6320660` | 2/2 · 16 s · $0.025 | 1/2 · 20 s · $0.072 | -17% | -65% |
 | `execa-ed80079` | 0/2 · 32 s · $0.052 | 0/2 · 232 s · $0.179 | -86% | -71% |
 | `express-18e5985` | 2/2 · 11 s · $0.021 | 2/2 · 18 s · $0.063 | -38% | -66% |
@@ -182,10 +185,10 @@ effort; two runs a task, one on Gemini.
 | `jsdom-00a6211` | 2/2 · 34 s · $0.066 | 2/2 · 55 s · $0.150 | -38% | -56% |
 | `koa-87a1107` | 0/2 · 25 s · $0.047 | 0/2 · 91 s · $0.130 | -72% | -64% |
 | `luxon-aeb7427` | 2/2 · 32 s · $0.028 | 2/2 · 50 s · $0.067 | -35% | -57% |
-| `yaml-9fa8098` | 1/2 · 72 s · $0.086 | 0/2 · 104 s · $0.139 | -30% | -38% |
+| `yaml-9fa8098` | 2/5 · 32 s · $0.064 | 1/5 · 83 s · $0.155 | -62% | -59% |
 | `bat-cb8b637` | 2/2 · 188 s · $0.077 | 2/2 · 285 s · $0.137 | -34% | -44% |
-| `http-3dd9f5e` | 2/2 · 27 s · $0.037 | 2/2 · 22 s · $0.087 | +24% | -57% |
-| `minijinja-158fe08` | 0/2 · 166 s · $0.074 | 0/2 · 134 s · $0.130 | +24% | -43% |
+| `http-3dd9f5e` | 5/5 · 24 s · $0.040 | 5/5 · 23 s · $0.088 | +5% | -54% |
+| `minijinja-158fe08` | 0/5 · 80 s · $0.076 | 0/5 · 95 s · $0.132 | -16% | -43% |
 | `reedline-67c15b6` | 0/2 · 169 s · $0.125 | 0/2 · 332 s · $0.365 | -49% | -66% |
 | `regex-4733e28` | 2/2 · 81 s · $0.042 | 2/2 · 92 s · $0.176 | -11% | -76% |
 | `ripgrep-3e85c6c` | 2/2 · 46 s · $0.045 | 2/2 · 53 s · $0.102 | -14% | -56% |
@@ -195,14 +198,14 @@ effort; two runs a task, one on Gemini.
 | Task | agenticc | Claude Code | Time | Cost |
 | --- | --- | --- | --- | --- |
 | `chi-7a71d40` | 0/2 · 59 s · $0.005 | 0/2 · 84 s · $0.010 | -29% | -45% |
-| `chroma-fdbe541` | 0/2 · 79 s · $0.004 | 0/2 · 53 s · $0.007 | +48% | -36% |
+| `chroma-fdbe541` | 0/5 · 36 s · $0.004 | 0/5 · 41 s · $0.007 | -11% | -38% |
 | `cobra-746ef07` | 2/2 · 30 s · $0.004 | 2/2 · 39 s · $0.007 | -22% | -47% |
 | `common-3eb5e58` | 2/2 · 43 s · $0.003 | 2/2 · 55 s · $0.007 | -22% | -57% |
 | `echo-3973c3c` | 2/2 · 74 s · $0.007 | 1/2 · 77 s · $0.012 | -3% | -42% |
-| `fiber-eb6c500` | 0/2 · 186 s · $0.019 | 0/2 · 140 s · $0.030 | +33% | -36% |
+| `fiber-eb6c500` | 0/5 · 140 s · $0.021 | 0/5 · 134 s · $0.028 | +5% | -25% |
 | `gin-ea9fab9` | 2/2 · 65 s · $0.004 | 2/2 · 92 s · $0.010 | -29% | -57% |
 | `validator-a2209a9` | 0/2 · 53 s · $0.004 | 0/2 · 58 s · $0.007 | -9% | -45% |
-| `zap-3532124` | 2/2 · 85 s · $0.005 | 2/2 · 108 s · $0.010 | -21% | -49% |
+| `zap-3532124` | 5/5 · 81 s · $0.005 | 5/5 · 90 s · $0.011 | -11% | -51% |
 | `zerolog-e1976e8` | 0/2 · 34 s · $0.004 | 0/2 · 47 s · $0.010 | -27% | -60% |
 | `boltons-4e5faa3` | 2/2 · 52 s · $0.010 | 0/2 · 57 s · $0.018 | -10% | -48% |
 | `click-c353590` | 0/2 · 67 s · $0.009 | 0/2 · 80 s · $0.015 | -17% | -37% |
@@ -210,8 +213,8 @@ effort; two runs a task, one on Gemini.
 | `packaging-f91ea79` | 0/2 · 48 s · $0.008 | 0/2 · 83 s · $0.014 | -42% | -43% |
 | `pygments-3e7ed6f` | 2/2 · 65 s · $0.006 | 2/2 · 101 s · $0.012 | -36% | -48% |
 | `sqlglot-cabc6cf` | 0/2 · 36 s · $0.006 | 1/2 · 61 s · $0.010 | -41% | -37% |
-| `tenacity-b6201ec` | 2/2 · 54 s · $0.010 | 2/2 · 28 s · $0.008 | +92% | +24% |
-| `tomlkit-cb9cb4c` | 2/2 · 46 s · $0.004 | 2/2 · 35 s · $0.009 | +29% | -51% |
+| `tenacity-b6201ec` | 5/5 · 46 s · $0.009 | 5/5 · 36 s · $0.010 | +26% | -11% |
+| `tomlkit-cb9cb4c` | 5/5 · 37 s · $0.003 | 5/5 · 38 s · $0.009 | -2% | -63% |
 | `commander-js-6320660` | 2/2 · 32 s · $0.003 | 2/2 · 66 s · $0.010 | -51% | -65% |
 | `execa-ed80079` | 0/2 · 108 s · $0.016 | 1/2 · 400 s · $0.029 | -73% | -44% |
 | `express-18e5985` | 2/2 · 20 s · $0.003 | 2/2 · 28 s · $0.008 | -29% | -64% |
@@ -222,10 +225,10 @@ effort; two runs a task, one on Gemini.
 | `yaml-9fa8098` | 2/2 · 107 s · $0.015 | 2/2 · 147 s · $0.022 | -27% | -34% |
 | `bat-cb8b637` | 2/2 · 206 s · $0.013 | 2/2 · 246 s · $0.017 | -16% | -25% |
 | `http-3dd9f5e` | 2/2 · 57 s · $0.009 | 2/2 · 62 s · $0.013 | -7% | -27% |
-| `minijinja-158fe08` | 0/2 · 121 s · $0.010 | 0/2 · 103 s · $0.015 | +17% | -30% |
+| `minijinja-158fe08` | 0/5 · 97 s · $0.011 | 0/5 · 102 s · $0.014 | -5% | -22% |
 | `reedline-67c15b6` | 0/2 · 217 s · $0.029 | 0/2 · 273 s · $0.049 | -20% | -40% |
 | `regex-4733e28` | 2/2 · 89 s · $0.012 | 2/2 · 204 s · $0.026 | -56% | -54% |
-| `ripgrep-3e85c6c` | 2/2 · 93 s · $0.009 | 2/2 · 55 s · $0.012 | +69% | -23% |
+| `ripgrep-3e85c6c` | 5/5 · 62 s · $0.007 | 5/5 · 51 s · $0.012 | +21% | -38% |
 
 #### Gemini 4 Neon
 
@@ -257,7 +260,7 @@ effort; two runs a task, one on Gemini.
 | `koa-87a1107` | 1/1 · 211 s · $0.687 | 1/1 · 255 s · $0.955 | -17% | -28% |
 | `luxon-aeb7427` | 1/1 · 49 s · $0.120 | 1/1 · 112 s · $0.267 | -56% | -55% |
 | `yaml-9fa8098` | 1/1 · 259 s · $0.676 | 1/1 · 366 s · $1.003 | -29% | -33% |
-| `bat-cb8b637` | 1/1 · 229 s · $0.424 | 1/1 · 195 s · $0.519 | +17% | -18% |
+| `bat-cb8b637` | 4/4 · 170 s · $0.363 | 4/4 · 193 s · $0.513 | -12% | -29% |
 | `http-3dd9f5e` | 1/1 · 70 s · $0.174 | 1/1 · 101 s · $0.307 | -31% | -43% |
 | `minijinja-158fe08` | 0/1 · 282 s · $0.565 | 0/1 · 286 s · $0.819 | -1% | -31% |
 | `reedline-67c15b6` | 0/1 · 403 s · $1.172 | 0/1 · 389 s · $1.406 | +4% | -17% |

@@ -459,9 +459,9 @@ footer a { color: var(--muted); }
       </div>
 
       <div class="proof reveal">
-        <div><span class="big acc">−39%</span><p>cost against Claude Code, Codex CLI and Antigravity CLI on the same models: $29.13 against $47.86</p></div>
-        <div><span class="big">−28%</span><p>time on the same 32 bug fixes in other projects: 13,805 s against 19,225 s, summed over five models</p></div>
-        <div><span class="big">194<small>/288</small></span><p>runs passed a hidden test the agent never saw. The others passed 189.</p></div>
+        <div><span class="big acc">−39%</span><p>cost against Claude Code, Codex CLI and Antigravity CLI on the same models: $29.03 against $47.92</p></div>
+        <div><span class="big">−30%</span><p>time on the same 32 bug fixes in other projects: 13,265 s against 19,064 s, summed over five models</p></div>
+        <div><span class="big">222<small>/351</small></span><p>runs passed a hidden test the agent never saw. The others passed 219.</p></div>
         <div><span class="big">10<small>/10</small></span><p>task sets cheaper and faster than the provider's own agent, two on each of five models</p></div>
       </div>
     </div>
@@ -531,7 +531,7 @@ footer a { color: var(--muted); }
     <div class="wrap">
       <p class="kicker">Task by task</p>
       <h2>The 13 tasks, one by one.</h2>
-      <p class="sub-lede">Seven repairs from agenticc's own repository and six bug fixes from other projects, three runs each.</p>
+      <p class="sub-lede">Seven repairs from agenticc's own repository and six bug fixes from other projects, at least three runs each.</p>
 
       <div class="seg" role="group" aria-label="Model" id="model-seg" style="margin-bottom:12px"></div>
       <div class="lane-pick"><span>Compare agenticc with</span><div class="seg small" role="group" aria-label="Compare with" id="lane-seg"></div></div>
@@ -547,7 +547,7 @@ footer a { color: var(--muted); }
             </div>
           </div>
           <svg class="dumb" id="dumb" role="img" aria-label="Per-task comparison"></svg>
-          <p class="note">Median of three runs per task, log scale. A blue line means agenticc was lower; an amber one, higher. Hover a row for passes, time and cost. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Prompts, every run and the details →</a></p>
+          <p class="note">Median of three runs per task, six where it was run again, log scale. A blue line means agenticc was lower; an amber one, higher. Hover a row for passes, time and cost. <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Prompts, every run and the details →</a></p>
         </div>
       </div>
     </div>
@@ -560,7 +560,7 @@ footer a { color: var(--muted); }
       <h2>Less waiting, in the app and in the work.</h2>
       <p class="sub-lede">0.9.6 says less to the model, starts and answers sooner, and stops what hangs.</p>
       <div class="new-grid">
-        <div class="new wide reveal"><span class="stat">−22 to −41%<small>time</small></span><h3>Faster than each model's own agent</h3><p>32 real bug fixes in projects it had never seen, on Opus 5.6, Sonnet 5.5, Haiku 5.5, Gemini 4 Neon and GPT 6.3 Astra: 22 to 41% less time than Claude Code, Antigravity CLI and Codex CLI, at 32 to 53% lower cost, and as many solved.</p></div>
+        <div class="new wide reveal"><span class="stat">−23 to −41%<small>time</small></span><h3>Faster than each model's own agent</h3><p>32 real bug fixes in projects it had never seen, on Opus 5.6, Sonnet 5.5, Haiku 5.5, Gemini 4 Neon and GPT 6.3 Astra: 23 to 41% less time than Claude Code, Antigravity CLI and Codex CLI, at 32 to 55% lower cost, and as many solved.</p></div>
         <div class="new reveal"><span class="stat">Checks</span><h3>No answer waits for them</h3><p>The project's checks run when you or the model ask, no longer by themselves. The model's own passing tests still mark a change as verified.</p></div>
         <div class="new reveal"><span class="stat">3 min</span><h3>A hang is stopped early</h3><p>A command that prints nothing and uses no processor time ends after three minutes, before ten. A silent build that works is left alone.</p></div>
         <div class="new reveal"><span class="stat">Dev server</span><h3>It can test what it starts</h3><p>A command now reaches a server that a background job of the same chat runs. Your other local services and the network stay closed.</p></div>
@@ -746,41 +746,41 @@ footer a { color: var(--muted); }
     rev.forEach(function (el) { io.observe(el); });
   } else { rev.forEach(function (el) { el.classList.add('in'); }); }
 
-  // ---------- benchmark data (per-task medians of three runs, on Linux) ----------
+  // ---------- benchmark data (per-task medians of three runs, or of the number at the end of a row, on Linux) ----------
   // Each task: [name, set, agenticc passed, seconds, $, other passed, seconds, $]
   var TASKS = ['config-port', 'strip-line-ending', 'mcp-added-tools', 'verifier-checks-default', 'local-launcher-scope',
     'summary-on-cached-conversation', 'workspace-resource-fencing',
     'pflag-count-invalid-value', 'pflag-short-dash-value', 'semver-range-and', 'toml-eof-error-line', 'toml-inline-table-comma', 'tomli-key-parts-limit'];
   var M = {
     opus: { name: 'Opus 5.6', other: 'Claude Code', when: '27–28 Dec, on Linux',
-      tot: { a: [39, 39, 895, 4.427], o: [39, 39, 2349, 7.369] }, d: { cost: -40, time: -62 },
-      rows: [[3,14,.0538,3,13,.0940],[3,5,.0203,3,8,.0742],[3,80,.388,3,612,.795],[3,51,.301,3,538,.652],[3,63,.280,3,112,.486],[3,323,1.555,3,735,2.638],[3,200,.967,3,162,1.293],[3,16,.121,3,13,.101],[3,18,.0876,3,20,.148],[3,38,.150,3,45,.307],[3,44,.249,3,46,.400],[3,29,.156,3,28,.181],[3,15,.0988,3,16,.200]] },
+      tot: { a: [45, 45, 913, 4.430], o: [45, 45, 2369, 7.431] }, d: { cost: -40, time: -61 },
+      rows: [[3,14,.0538,3,13,.0940],[3,5,.0203,3,8,.0742],[3,80,.388,3,612,.795],[3,51,.301,3,538,.652],[3,63,.280,3,112,.486],[3,323,1.555,3,735,2.638],[6,219,.988,6,183,1.348,6],[6,15,.103,6,13,.108,6],[3,18,.0876,3,20,.148],[3,38,.150,3,45,.307],[3,44,.249,3,46,.400],[3,29,.156,3,28,.181],[3,15,.0988,3,16,.200]] },
     sonnet: { name: 'Sonnet 5.5', other: 'Claude Code', when: '27–28 Dec, on Linux',
-      tot: { a: [38, 39, 395, 0.841], o: [36, 39, 556, 1.507] }, d: { cost: -44, time: -29 },
-      rows: [[3,5,.0117,3,10,.0423],[3,5,.0086,3,7,.0383],[3,33,.0903,3,30,.134],[3,15,.0438,3,29,.116],[3,19,.0465,3,24,.0929],[3,170,.276,2,274,.451],[2,74,.157,1,94,.262],[3,8,.0164,3,10,.0448],[3,11,.0216,3,13,.0555],[3,17,.0412,3,22,.0741],[3,15,.0574,3,15,.0692],[3,15,.0392,3,15,.0653],[3,8,.0315,3,13,.0619]] },
+      tot: { a: [41, 42, 394, 0.840], o: [39, 42, 556, 1.507] }, d: { cost: -44, time: -29 },
+      rows: [[3,5,.0117,3,10,.0423],[3,5,.0086,3,7,.0383],[6,32,.0891,6,30,.134,6],[3,15,.0438,3,29,.116],[3,19,.0465,3,24,.0929],[3,170,.276,2,274,.451],[2,74,.157,1,94,.262],[3,8,.0164,3,10,.0448],[3,11,.0216,3,13,.0555],[3,17,.0412,3,22,.0741],[3,15,.0574,3,15,.0692],[3,15,.0392,3,15,.0653],[3,8,.0315,3,13,.0619]] },
     haiku: { name: 'Haiku 5.5', other: 'Claude Code', when: '27–28 Dec, on Linux',
-      tot: { a: [37, 39, 808, 0.131], o: [35, 39, 872, 0.197] }, d: { cost: -34, time: -7 },
-      rows: [[3,10,.0012,3,15,.0039],[3,6,.0007,3,12,.0036],[3,87,.0159,3,63,.0159],[3,47,.0083,3,62,.0136],[3,48,.0090,3,79,.0167],[1,275,.0357,1,334,.0549],[3,177,.0336,1,133,.0375],[3,12,.0018,3,15,.0044],[3,20,.0031,3,22,.0067],[3,48,.0069,3,39,.0106],[3,29,.0061,3,34,.0109],[3,31,.0049,3,43,.0113],[3,18,.0035,3,19,.0072]] },
+      tot: { a: [43, 48, 777, 0.123], o: [43, 48, 899, 0.199] }, d: { cost: -38, time: -14 },
+      rows: [[3,10,.0012,3,15,.0039],[3,6,.0007,3,12,.0036],[6,76,.0136,6,62,.0158,6],[3,47,.0083,3,62,.0136],[3,48,.0090,3,79,.0167],[1,275,.0357,1,334,.0549],[3,156,.0278,3,162,.0398,6],[3,12,.0018,3,15,.0044],[3,20,.0031,3,22,.0067],[6,49,.0069,6,38,.0106,6],[3,29,.0061,3,34,.0109],[3,31,.0049,3,43,.0113],[3,18,.0035,3,19,.0072]] },
     gemini: { name: 'Gemini 4 Neon', other: 'Antigravity CLI', when: '27–28 Dec, on Linux; priced from tokens',
-      tot: { a: [39, 39, 1887, 5.389], o: [39, 39, 2502, 7.8546] }, d: { cost: -31, time: -25 },
+      tot: { a: [39, 39, 1887, 5.389], o: [39, 39, 2502, 7.855] }, d: { cost: -31, time: -25 },
       rows: [[3,38,.0920,3,45,.140],[3,16,.0396,3,30,.102],[3,170,.464,3,209,.494],[3,124,.387,3,237,.565],[3,114,.346,3,151,.482],[3,570,1.306,3,777,2.270],[3,397,1.358,3,449,1.673],[3,31,.0802,3,38,.130],[3,58,.164,3,72,.243],[3,105,.328,3,137,.469],[3,122,.406,3,174,.617],[3,80,.218,3,83,.333],[3,63,.200,3,99,.337]] },
     astra: { name: 'GPT 6.3 Astra', other: 'Codex CLI', when: '27–28 Dec, on Linux',
       tot: { a: [39, 39, 761, 2.292], o: [39, 39, 1675, 5.548] }, d: { cost: -59, time: -55 },
       rows: [[3,10,.0281,3,31,.0882],[3,7,.0225,3,28,.0764],[3,72,.255,3,404,.999],[3,67,.190,3,400,.907],[3,38,.118,3,65,.252],[3,261,.734,3,319,1.443],[3,159,.546,3,187,.937],[3,17,.0276,3,34,.100],[3,26,.0590,3,44,.118],[3,24,.0824,3,42,.145],[3,33,.104,3,54,.234],[3,29,.0788,3,41,.143],[3,17,.0457,3,27,.105]] }
   };
   // How agenticc itself was connected, its requests, and token sums [new input, cached input, output] over all 13 tasks.
-  M.opus.req = 51; M.sonnet.req = 66; M.haiku.req = 64; M.gemini.req = 259; M.astra.req = 63;
+  M.opus.req = 52; M.sonnet.req = 66; M.haiku.req = 64; M.gemini.req = 259; M.astra.req = 63;
   M.opus.route = M.sonnet.route = M.haiku.route = 'the Claude login'; M.astra.route = 'the Codex login'; M.gemini.route = 'Antigravity';
-  M.opus.tok = { a: [466043, 1745209, 86314], o: [591803, 4369477, 85621] };
-  M.sonnet.tok = { a: [155293, 901404, 35973], o: [219275, 2325544, 39977] };
-  M.haiku.tok = { a: [294118, 1197321, 157640], o: [371430, 5657792, 130007] };
+  M.opus.tok = { a: [469070, 1832339, 86255], o: [594587, 4576968, 86485] };
+  M.sonnet.tok = { a: [154664, 901298, 35866], o: [218937, 2325774, 39984] };
+  M.haiku.tok = { a: [286228, 1177712, 148318], o: [373953, 5827228, 131313] };
   M.gemini.tok = { a: [581927, 4767380, 194682], o: [938371, 12060121, 218405] };
   M.astra.tok = { a: [134414, 777969, 22040], o: [238183, 6206648, 29706] };
   // Deltas [time %, cost %] computed from the unrounded medians.
   var D = {
-    opus: [[7,-43],[-38,-73],[-87,-51],[-91,-54],[-44,-42],[-56,-41],[23,-25],[17,20],[-13,-41],[-15,-51],[-4,-38],[2,-14],[-3,-51]],
-    sonnet: [[-47,-72],[-31,-78],[10,-33],[-47,-62],[-24,-50],[-38,-39],[-21,-40],[-14,-63],[-10,-61],[-24,-44],[-2,-17],[-1,-40],[-37,-49]],
-    haiku: [[-37,-69],[-54,-81],[37,0],[-24,-39],[-39,-46],[-18,-35],[33,-10],[-19,-59],[-9,-54],[24,-35],[-15,-44],[-29,-57],[-7,-51]],
+    opus: [[7,-43],[-38,-73],[-87,-51],[-91,-54],[-44,-42],[-56,-41],[20,-27],[14,-5],[-13,-41],[-15,-51],[-4,-38],[2,-14],[-3,-51]],
+    sonnet: [[-47,-72],[-31,-78],[5,-33],[-47,-62],[-24,-50],[-38,-39],[-21,-40],[-14,-63],[-10,-61],[-24,-44],[-2,-17],[-1,-40],[-37,-49]],
+    haiku: [[-37,-69],[-54,-81],[23,-14],[-24,-39],[-39,-46],[-18,-35],[-4,-30],[-19,-59],[-9,-54],[28,-34],[-15,-44],[-29,-57],[-7,-51]],
     gemini: [[-16,-34],[-45,-61],[-19,-6],[-48,-31],[-25,-28],[-27,-42],[-12,-19],[-19,-38],[-20,-33],[-23,-30],[-30,-34],[-4,-34],[-37,-41]],
     astra: [[-66,-68],[-75,-71],[-82,-74],[-83,-79],[-40,-53],[-18,-49],[-15,-42],[-50,-72],[-40,-50],[-42,-43],[-38,-55],[-29,-45],[-37,-57]]
   };
@@ -788,9 +788,9 @@ footer a { color: var(--muted); }
   // Every lane as [passed, runs, seconds, $] per task: agenticc first, then the lanes it can be compared with.
   ORDER.forEach(function (k) {
     var m = M[k];
-    m.arows = m.rows.map(function (r) { return [r[0], 3, r[1], r[2]]; });
+    m.arows = m.rows.map(function (r) { return [r[0], r[6] || 3, r[1], r[2]]; });
     m.lanes = [{ name: m.other, cls: 'oth', tot: m.tot.o, tok: m.tok.o, d: D[k], req: { opus: 0, sonnet: 0, haiku: 0, gemini: 0, astra: 203 }[k], vs: '<b>' + m.other + '</b>',
-                 rows: m.rows.map(function (r) { return [r[3], 3, r[4], r[5]]; }) }]
+                 rows: m.rows.map(function (r) { return [r[3], r[6] || 3, r[4], r[5]]; }) }]
       .concat((m.extra || []).map(function (l) {
         l.vs = l.cls === 'her' ? '<b>Hermes</b>' : 'agenticc on <b>its own API-key client</b>'; return l;
       }));
@@ -864,7 +864,7 @@ footer a { color: var(--muted); }
         '<div class="delta"><b>' + pct(rel(ta[2], to[2])) + '</b>output tokens</div>' +
         '<div class="delta"><b>' + (L.req && v.req ? pct(rel(v.req, L.req)) : '–') + '</b>requests' + (L.req && v.req ? ' <span style="color:var(--faint)">(' + v.req + ' vs ' + L.req + ')</span>' : ', not reported') + '</div>' +
       '</div>' +
-      '<p class="note">' + m.when.charAt(0).toUpperCase() + m.when.slice(1) + '. Medium effort, three runs per task.' +
+      '<p class="note">' + m.when.charAt(0).toUpperCase() + m.when.slice(1) + '. Medium effort, three runs per task, six where it was run again.' +
       (m.lanes.length > 1 ? ' Hermes ran in runs of its own' + (key ? '; the API-key lane is agenticc alone, on agenticc\'s own client' : '') + '.' : '') + '</p>';
   }
 
@@ -983,17 +983,17 @@ footer a { color: var(--muted); }
   // ---------- every model against its own agent: [solved, runs, seconds, $] of agenticc, then of the other ----------
   var VS = {
     projects: [
-      ['Opus 5.6', 'Claude Code', [47, 64, 2360, 7.81], [46, 64, 3419, 12.28]],
-      ['Sonnet 5.5', 'Claude Code', [36, 64, 1744, 1.68], [35, 64, 2391, 3.59]],
-      ['Haiku 5.5', 'Claude Code', [40, 64, 2413, 0.27], [38, 64, 3326, 0.48]],
-      ['Gemini 4 Neon', 'Antigravity', [24, 32, 5461, 13.91], [24, 32, 7003, 20.34]],
-      ['GPT 6.3 Astra', 'Codex CLI', [47, 64, 1827, 5.46], [46, 64, 3085, 11.17]]
+      ['Opus 5.6', 'Claude Code', [47, 73, 2282, 7.841], [46, 73, 3386, 12.333]],
+      ['Sonnet 5.5', 'Claude Code', [49, 94, 1506, 1.601], [50, 94, 2296, 3.596]],
+      ['Haiku 5.5', 'Claude Code', [52, 85, 2248, 0.270], [50, 85, 3296, 0.482]],
+      ['Gemini 4 Neon', 'Antigravity', [27, 35, 5402, 13.851], [27, 35, 7000, 20.334]],
+      ['GPT 6.3 Astra', 'Codex CLI', [47, 64, 1827, 5.464], [46, 64, 3085, 11.174]]
     ],
     tasks: ORDER.map(function (k) { return [M[k].name, M[k].other.replace(' CLI', k === 'gemini' ? '' : ' CLI'), M[k].tot.a, M[k].tot.o]; })
   };
   var VSNOTE = {
-    projects: '32 real bug fixes in Go, Python, JavaScript and Rust, one a project agenticc had never seen, picked by a script and graded by the test the upstream fix added. Shorter is better; the dashed line is the other agent. agenticc solved as many as the other agents or one or two runs more, which is within noise. Part of the cost gap on the Claude models is Claude Code\'s dearer one-hour cache: at one cache price it is 14% on Opus, 41% on Sonnet and 35% on Haiku. The two agents on GPT 6.3 Astra did not run in the same hours; the others did.',
-    tasks: 'Seven repairs from agenticc\'s own repository and six bug fixes from other projects, three runs each. Shorter is better; the dashed line is the other agent. One task, mcp-added-tools, is long for Claude Code on Opus and for Codex CLI, which run the repository\'s whole test cycle there; without it agenticc takes 53% and 46% less time.'
+    projects: '32 real bug fixes in Go, Python, JavaScript and Rust, one a project agenticc had never seen, picked by a script and graded by the test the upstream fix added. Shorter is better; the dashed line is the other agent. agenticc solved as many as the other agents, give or take two runs, which is within noise. The 25 pairs of task and model where agenticc had been over 10% slower or dearer, and two with one odd run, ran three more times with both agents side by side; every run counts. Part of the cost gap on the Claude models is Claude Code\'s dearer one-hour cache: at one cache price it is 14% on Opus, 44% on Sonnet and 35% on Haiku. The two agents on GPT 6.3 Astra did not run in the same hours; the others did.',
+    tasks: 'Seven repairs from agenticc\'s own repository and six bug fixes from other projects, three runs each and six where a pair ran again. Shorter is better; the dashed line is the other agent. One task, mcp-added-tools, is long for Claude Code on Opus and for Codex CLI, which run the repository\'s whole test cycle there; without it agenticc takes 53% and 46% less time.'
   };
   function renderVs(set) {
     var rows = VS[set], top = 1;
