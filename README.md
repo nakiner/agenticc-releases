@@ -29,5 +29,3 @@ Later releases: `agenticc update`; the app updates itself.
 
 Benchmarks against Claude Code, Codex CLI, Antigravity CLI and Hermes, the tasks and every run:
 [benchmarks/](benchmarks/).
-
-Released under the MIT license.

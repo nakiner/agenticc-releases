@@ -396,7 +396,7 @@ footer a { color: var(--muted); }
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <a class="pill" href="#new"><span class="dot"></span><span id="version-label">Version 0.9.6</span><span class="tag">What's new →</span></a>
+          <a class="pill" href="#new"><span class="dot"></span><span id="version-label">Version 0.9.7</span><span class="tag">What's new →</span></a>
           <h1>The coding agent that <span class="grad">asks first</span><br><span class="soft">and costs less.</span></h1>
           <p class="lede">agenticc works in your own repositories from a terminal chat, a CLI or a Mac app. Every write and command waits for your yes, runs in the operating system's sandbox, and lands in a journal you can rewind. On the same model, it did the same graded work for <b style="color:var(--ink)">39% less</b> than the providers' own agents.</p>
 
@@ -556,20 +556,21 @@ footer a { color: var(--muted); }
   <!-- ===================== NEW ===================== -->
   <section id="new">
     <div class="wrap">
-      <p class="kicker">What's new · 0.9.6 · December 2026</p>
-      <h2>Less waiting, in the app and in the work.</h2>
-      <p class="sub-lede">0.9.6 says less to the model, starts and answers sooner, and stops what hangs.</p>
+      <p class="kicker">What's new · 0.9.7 · January 2027</p>
+      <h2>Add only what you need.</h2>
+      <p class="sub-lede">0.9.7 opens agenticc to plugins: a provider, a tool or a panel, there when you want it and out of the way when you don't.</p>
+      <p class="note" style="margin-bottom:20px"><b style="color:var(--ink)">Updating from 0.9.6?</b> This version does not read older data. Copy out what you want to keep, delete <code class="mono">~/.agenticc</code>, then sign in again.</p>
       <div class="new-grid">
-        <div class="new wide reveal"><span class="stat">−23 to −41%<small>time</small></span><h3>Faster than each model's own agent</h3><p>32 real bug fixes in projects it had never seen, on Opus 5.6, Sonnet 5.5, Haiku 5.5, Gemini 4 Neon and GPT 6.3 Astra: 23 to 41% less time than Claude Code, Antigravity CLI and Codex CLI, at 32 to 55% lower cost, and as many solved.</p></div>
-        <div class="new reveal"><span class="stat">Checks</span><h3>No answer waits for them</h3><p>The project's checks run when you or the model ask, no longer by themselves. The model's own passing tests still mark a change as verified.</p></div>
-        <div class="new reveal"><span class="stat">3 min</span><h3>A hang is stopped early</h3><p>A command that prints nothing and uses no processor time ends after three minutes, before ten. A silent build that works is left alone.</p></div>
-        <div class="new reveal"><span class="stat">Dev server</span><h3>It can test what it starts</h3><p>A command now reaches a server that a background job of the same chat runs. Your other local services and the network stay closed.</p></div>
-        <div class="new reveal"><span class="stat">Half</span><h3>Shorter instructions</h3><p>What agenticc itself tells a model is about half as long, and the model works out every edge case of a request before its first edit.</p></div>
-        <div class="new reveal"><span class="stat">Phone</span><h3>Live in the open chat</h3><p>A message sent from the phone shows in the Mac app at once, with thinking, tools and answer as they come, and you can stop or steer it there.</p></div>
-        <div class="new reveal"><span class="stat">Mac app</span><h3>One click is enough</h3><p>Opening a chat, adding a provider and signing in no longer get stuck. A workspace can be removed from the sidebar, with Undo.</p></div>
-        <div class="new reveal"><span class="stat">Terminal</span><h3>Settings while it works</h3><p>Effort, window, model and connection can be changed while a turn runs, and <code class="mono">/connections add</code> sets up a provider of your own.</p></div>
+        <div class="new wide reveal"><span class="stat">Plugins</span><h3>From a store, in a moment</h3><p>Install, update and switch plugins on or off in the app or with <code class="mono">/plugins</code> in the terminal, without a restart. Review comments on a diff, GitHub pull requests, web search, the weather: <a href="https://github.com/nakiner/agenticc-plugins">see the store</a>, or add a store of your own.</p></div>
+        <div class="new reveal"><span class="stat">Verified</span><h3>You know what you switch on</h3><p>The store's list is signed, and its plugins read Verified. Before one runs, you see in plain words what it may do.</p></div>
+        <div class="new reveal"><span class="stat">Providers</span><h3>The programs you already have</h3><p>Claude Code, Antigravity, Muse Code and Gemini CLI connect through plugins, with the sign-in you already have. So does your ChatGPT plan.</p></div>
+        <div class="new reveal"><span class="stat">Your own</span><h3>Easy to write</h3><p>A plugin adds buttons, panels, settings, tools, commands or a connection. JavaScript or WebAssembly, nothing to rebuild.</p></div>
+        <div class="new reveal"><span class="stat">Connections</span><h3>A short list</h3><p>Only what is ready is shown. Everything else waits behind Add connection.</p></div>
+        <div class="new reveal"><span class="stat">/model</span><h3>Opens at once</h3><p>The models listed last are there right away and renewed behind them. Before, the list could take up to eight seconds.</p></div>
+        <div class="new reveal"><span class="stat">Sign-in</span><h3>Works on a server too</h3><p>Sign in to ChatGPT from a terminal with a code you type in a browser on any device.</p></div>
+        <div class="new reveal"><span class="stat">Stop</span><h3>Stops at once</h3><p>With an installed program such as Antigravity, a stop right after sending took up to ten seconds. Now it is immediate.</p></div>
       </div>
-      <p class="note" style="margin-top:18px">Also: a full model server is waited for up to ten minutes, and on Linux the picture of your files is taken about nine times as fast. <a href="https://github.com/nakiner/agenticc-releases/releases/latest">Full release notes →</a></p>
+      <p class="note" style="margin-top:18px">Also: a project opened through a link keeps one set of chats, and settings changed in one window show in the others at once. <a href="https://github.com/nakiner/agenticc-releases/releases/latest">Full release notes →</a></p>
     </div>
   </section>
 
@@ -605,7 +606,7 @@ footer a { color: var(--muted); }
           <ul>
             <li>Skills, lifecycle hooks and custom agents</li>
             <li>MCP servers: tools, resources, prompts and OAuth login</li>
-            <li>WebAssembly plugins limited to the capabilities they declare</li>
+            <li>Plugins in JavaScript or WebAssembly, from a signed store or your own, limited to what you allow</li>
             <li>Sub-agents, and a pair mode with a lead, a sidekick and a reviewer</li>
             <li>Schedules, and long builds kept in the background with a wake-up</li>
           </ul>
@@ -623,8 +624,9 @@ footer a { color: var(--muted); }
       </div>
       <p class="p" style="margin-top:30px">Use the models you already pay for:</p>
       <div class="providers">
-        <span class="chip">OpenAI</span><span class="chip">Codex sign-in</span><span class="chip">Anthropic</span><span class="chip">Claude Code subscription</span><span class="chip">Gemini</span><span class="chip">GitHub Copilot</span><span class="chip">Amazon Bedrock</span><span class="chip">Google Vertex AI</span><span class="chip">Antigravity CLI</span><span class="chip">Gemini CLI</span><span class="chip">OpenAI-compatible and local models</span>
+        <span class="chip">OpenAI</span><span class="chip">ChatGPT plan</span><span class="chip">Anthropic</span><span class="chip">Claude Code subscription</span><span class="chip">Gemini</span><span class="chip">GitHub Copilot</span><span class="chip">Amazon Bedrock</span><span class="chip">Google Vertex AI</span><span class="chip">Antigravity CLI</span><span class="chip">Gemini CLI</span><span class="chip">Muse Code</span><span class="chip">OpenAI-compatible and local models</span>
       </div>
+      <p class="note" style="margin-top:14px">The ChatGPT plan, Claude Code, Antigravity CLI, Gemini CLI and Muse Code each come with <a href="https://github.com/nakiner/agenticc-plugins">a plugin</a> you install once.</p>
     </div>
   </section>
 
@@ -638,7 +640,7 @@ footer a { color: var(--muted); }
           <h3 style="font-size:18px;margin:0;letter-spacing:-0.015em">Get started</h3>
           <ol class="steps">
             <li>Run the install command, or open the <code>.dmg</code> and drag agenticc to Applications.</li>
-            <li>Run <code>agenticc</code> in a project folder and pick a provider.</li>
+            <li>Run <code>agenticc</code> in a project folder and pick a provider. A plugin it needs is offered there.</li>
             <li>Later releases: <code>agenticc update</code>, or let the app update itself. The previous version is kept to roll back to.</li>
           </ol>
           <p class="note">Another install folder: <code class="mono">… | sh -s -- --prefix /opt/agenticc</code></p>
@@ -656,7 +658,7 @@ footer a { color: var(--muted); }
 
       <div class="cta reveal">
         <h2>Let it ask. Then let it work.</h2>
-        <p>MIT licensed. Every release file is listed with its SHA-256.</p>
+        <p>Every release file is listed with its SHA-256.</p>
         <div class="cmd">
           <code><span class="p">$</span><span id="install-cmd-2">curl -fsSL https://github.com/nakiner/agenticc-releases/releases/latest/download/install.sh | sh</span></code>
           <button class="copy" type="button" data-copy="install-cmd-2" aria-label="Copy the install command">Copy</button>
@@ -672,7 +674,7 @@ footer a { color: var(--muted); }
 
 <footer>
   <div class="wrap">
-    <span>agenticc <span id="foot-version">0.9.6</span> · MIT license</span>
+    <span>agenticc <span id="foot-version">0.9.7</span></span>
     <span><a href="https://github.com/nakiner/agenticc-releases/releases">All releases</a> · <a href="https://github.com/nakiner/agenticc-releases/releases/latest/download/SHA256SUMS">SHA256SUMS</a> · <a href="https://github.com/nakiner/agenticc-releases/tree/main/benchmarks">Benchmarks</a></span>
   </div>
 </footer>
